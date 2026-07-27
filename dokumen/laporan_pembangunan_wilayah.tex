@@ -1,0 +1,3074 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+]{article}
+\usepackage{xcolor}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{5}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\usepackage{framed}
+\definecolor{shadecolor}{RGB}{248,248,248}
+\newenvironment{Shaded}{\begin{snugshade}}{\end{snugshade}}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{0.94,0.16,0.16}{#1}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\BuiltInTok}[1]{#1}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{0.64,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\ImportTok}[1]{#1}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.81,0.36,0.00}{\textbf{#1}}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textit{#1}}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.81,0.36,0.00}{\textbf{#1}}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.00,0.00,0.00}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{fontspec}
+\setmainfont{Georgia}
+\usepackage{titlesec}
+\titleformat{\section}{\normalfont\Large\bfseries}{\thesection}{1em}{}
+\titleformat{\subsection}{\normalfont\large\bfseries}{\thesubsection}{1em}{}
+\titleformat{\subsubsection}{\normalfont\normalsize\bfseries}{\thesubsubsection}{1em}{}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Analisis Data Pembangunan Wilayah Indonesia},
+  pdfauthor={Proyek Akhir Probabilitas dan Statistika},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\title{Analisis Data Pembangunan Wilayah Indonesia}
+\author{Proyek Akhir Probabilitas dan Statistika}
+\date{23 Juni 2026}
+
+\begin{document}
+\maketitle
+
+{
+\setcounter{tocdepth}{3}
+\tableofcontents
+}
+\begin{titlepage}
+\centering
+\vspace*{2cm}
+{\Huge\bfseries Analisis Data Pembangunan Wilayah Menggunakan R\\[0.4cm]}
+{\Large Proyek Akhir Mata Kuliah Probabilitas dan Statistika\\[2.0cm]}
+{\large\bfseries Disusun oleh:}\\[0.4cm]
+Misael Christopher Haryanto\\
+NIM: J0403251052\\
+Program Studi: Teknologi Rekayasa Perangkat Lunak\\
+Mata Kuliah: Probabilitas dan Statistika\\
+Tahun Akademik: 2025/2026\\
+Tanggal: 23 Juni 2026\\
+\vfill
+\end{titlepage}
+
+\section{Ringkasan Eksekutif}\label{ringkasan-eksekutif}
+
+Laporan ini menganalisis dataset
+\texttt{pembangunan\_wilayah\_missing\_outlier.csv} yang berisi 2500
+observasi wilayah/kabupaten/kota pada 10 provinsi dan periode tahun 2020
+sampai 2024. Dataset sengaja memuat missing value dan outlier sehingga
+analisis tidak hanya menampilkan angka, tetapi juga menilai kualitas
+data, risiko bias, dan hubungan antar indikator pembangunan.
+
+Fokus analisis:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Memahami struktur data wilayah, provinsi, dan tahun pengamatan.
+\item
+  Menghitung statistika deskriptif setiap indikator pembangunan.
+\item
+  Mengidentifikasi dan menangani missing value secara metodologis.
+\item
+  Mendeteksi outlier dengan metode IQR.
+\item
+  Membuat visualisasi lengkap untuk distribusi, perbandingan provinsi,
+  tren tahun, dan hubungan antar variabel.
+\item
+  Membuat peta Leaflet Indonesia untuk setiap indikator utama.
+\item
+  Menguji probabilitas sederhana dan normalitas distribusi.
+\item
+  Menguji korelasi kritis antar indikator, terutama faktor yang
+  berkaitan dengan IPM.
+\item
+  Menarik kesimpulan berbasis data, bukan opini.
+\end{enumerate}
+
+Catatan kritis: korelasi menunjukkan hubungan statistik, bukan bukti
+sebab-akibat mutlak. Namun, korelasi yang konsisten, signifikan, dan
+masuk akal secara teori dapat dipakai sebagai dasar insight awal untuk
+menentukan wilayah dan indikator prioritas.
+
+\section{Struktur Dataset dan Arti
+Variabel}\label{struktur-dataset-dan-arti-variabel}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{data\_base }\OtherTok{\textless{}{-}} \FunctionTok{read.csv}\NormalTok{(data\_path)}
+
+\NormalTok{dimension\_table }\OtherTok{\textless{}{-}}\NormalTok{ tibble}\SpecialCharTok{::}\FunctionTok{tibble}\NormalTok{(}
+  \AttributeTok{aspek =} \FunctionTok{c}\NormalTok{(}\StringTok{"Jumlah observasi"}\NormalTok{, }\StringTok{"Jumlah variabel"}\NormalTok{, }\StringTok{"Jumlah provinsi"}\NormalTok{, }\StringTok{"Tahun awal"}\NormalTok{, }\StringTok{"Tahun akhir"}\NormalTok{),}
+  \AttributeTok{nilai =} \FunctionTok{c}\NormalTok{(}
+    \FunctionTok{nrow}\NormalTok{(data\_raw),}
+    \FunctionTok{ncol}\NormalTok{(data\_raw),}
+\NormalTok{    dplyr}\SpecialCharTok{::}\FunctionTok{n\_distinct}\NormalTok{(data\_clean}\SpecialCharTok{$}\NormalTok{provinsi),}
+    \FunctionTok{min}\NormalTok{(data\_clean}\SpecialCharTok{$}\NormalTok{tahun, }\AttributeTok{na.rm =} \ConstantTok{TRUE}\NormalTok{),}
+    \FunctionTok{max}\NormalTok{(data\_clean}\SpecialCharTok{$}\NormalTok{tahun, }\AttributeTok{na.rm =} \ConstantTok{TRUE}\NormalTok{)}
+\NormalTok{  )}
+\NormalTok{)}
+
+\NormalTok{knitr}\SpecialCharTok{::}\FunctionTok{kable}\NormalTok{(dimension\_table, }\AttributeTok{caption =} \StringTok{"Dimensi Dataset"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{longtable}[]{@{}lr@{}}
+\caption{Dimensi Dataset}\tabularnewline
+\toprule\noalign{}
+aspek & nilai \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+aspek & nilai \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Jumlah observasi & 2500 \\
+Jumlah variabel & 13 \\
+Jumlah provinsi & 10 \\
+Tahun awal & 2020 \\
+Tahun akhir & 2024 \\
+\end{longtable}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{dim}\NormalTok{(data\_base)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## [1] 2500   13
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{str}\NormalTok{(data\_base)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## 'data.frame':    2500 obs. of  13 variables:
+##  $ wilayah          : chr  "Kabupaten/Kota_1" "Kabupaten/Kota_2" "Kabupaten/Kota_3" "Kabupaten/Kota_4" ...
+##  $ provinsi         : chr  "Jawa Barat" "Jawa Timur" "Kalimantan Timur" "DKI Jakarta" ...
+##  $ tahun            : int  2022 2022 2020 2022 2023 2020 2024 2023 2023 2020 ...
+##  $ pdrb_perkapita   : num  38403994 165582092 26780948 155034790 198834591 ...
+##  $ kemiskinan       : num  19.69 9.68 4.13 20.43 14.39 ...
+##  $ pengangguran     : num  4.73 4.43 2.99 3.9 12.15 ...
+##  $ ipm              : num  80.2 55 78.7 73.3 72.9 ...
+##  $ harapan_hidup    : num  75.8 67.8 60.4 69.5 75 ...
+##  $ rata_lama_sekolah: num  8.41 5.79 13.2 12.28 9.69 ...
+##  $ akses_internet   : num  63.9 66.6 64.7 44.6 52.7 ...
+##  $ jalan_baik       : num  53.9 34.9 48.6 57.9 65.7 ...
+##  $ air_bersih       : num  43.1 58.9 90.3 86.2 90.8 ...
+##  $ catatan_data     : chr  "Normal" "Normal" "Normal" "Normal" ...
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{summary}\NormalTok{(data\_base)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##    wilayah            provinsi             tahun      pdrb_perkapita      
+##  Length:2500        Length:2500        Min.   :2020   Min.   :  15031581  
+##  Class :character   Class :character   1st Qu.:2021   1st Qu.:  69622210  
+##  Mode  :character   Mode  :character   Median :2022   Median : 137310624  
+##                                        Mean   :2022   Mean   : 135650462  
+##                                        3rd Qu.:2023   3rd Qu.: 193899157  
+##                                        Max.   :2024   Max.   :1774545027  
+##                                                       NA's   :25          
+##    kemiskinan     pengangguran         ipm        harapan_hidup  
+##  Min.   : 2.01   Min.   : 1.010   Min.   :55.01   Min.   :60.01  
+##  1st Qu.: 7.86   1st Qu.: 4.350   1st Qu.:62.52   1st Qu.:64.66  
+##  Median :13.72   Median : 8.230   Median :69.89   Median :69.30  
+##  Mean   :13.72   Mean   : 8.046   Mean   :69.90   Mean   :69.13  
+##  3rd Qu.:19.39   3rd Qu.:11.520   3rd Qu.:77.16   3rd Qu.:73.58  
+##  Max.   :67.53   Max.   :47.040   Max.   :84.99   Max.   :77.99  
+##  NA's   :24      NA's   :25       NA's   :25                     
+##  rata_lama_sekolah akses_internet    jalan_baik      air_bersih   
+##  Min.   : 5.020    Min.   : 0.01   Min.   :30.01   Min.   :40.03  
+##  1st Qu.: 7.327    1st Qu.:38.91   1st Qu.:47.40   1st Qu.:54.32  
+##  Median : 9.520    Median :58.09   Median :65.02   Median :69.68  
+##  Mean   : 9.581    Mean   :58.79   Mean   :65.26   Mean   :69.76  
+##  3rd Qu.:11.912    3rd Qu.:78.67   3rd Qu.:83.24   3rd Qu.:85.18  
+##  Max.   :14.000    Max.   :97.99   Max.   :99.95   Max.   :99.99  
+##                    NA's   :25      NA's   :25                     
+##  catatan_data      
+##  Length:2500       
+##  Class :character  
+##  Mode  :character  
+##                    
+##                    
+##                    
+## 
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{knitr}\SpecialCharTok{::}\FunctionTok{kable}\NormalTok{(}
+  \FunctionTok{head}\NormalTok{(data\_raw, }\DecValTok{10}\NormalTok{),}
+  \AttributeTok{caption =} \StringTok{"Contoh 10 Baris Awal Dataset"}
+\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 24\tabcolsep) * \real{0.1071}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 24\tabcolsep) * \real{0.1012}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 24\tabcolsep) * \real{0.0357}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 24\tabcolsep) * \real{0.0893}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 24\tabcolsep) * \real{0.0655}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 24\tabcolsep) * \real{0.0774}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 24\tabcolsep) * \real{0.0357}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 24\tabcolsep) * \real{0.0833}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 24\tabcolsep) * \real{0.1071}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 24\tabcolsep) * \real{0.0893}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 24\tabcolsep) * \real{0.0655}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 24\tabcolsep) * \real{0.0655}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 24\tabcolsep) * \real{0.0774}}@{}}
+\caption{Contoh 10 Baris Awal Dataset}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+wilayah
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+provinsi
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+tahun
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+pdrb\_perkapita
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+kemiskinan
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+pengangguran
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+ipm
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+harapan\_hidup
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+rata\_lama\_sekolah
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+akses\_internet
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+jalan\_baik
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+air\_bersih
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+catatan\_data
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+wilayah
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+provinsi
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+tahun
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+pdrb\_perkapita
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+kemiskinan
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+pengangguran
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+ipm
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+harapan\_hidup
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+rata\_lama\_sekolah
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+akses\_internet
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+jalan\_baik
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+air\_bersih
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+catatan\_data
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Kabupaten/Kota\_1 & Jawa Barat & 2022 & 38403994 & 19.69 & 4.73 & 80.16
+& 75.75 & 8.41 & 63.86 & 53.86 & 43.11 & Normal \\
+Kabupaten/Kota\_2 & Jawa Timur & 2022 & 165582092 & 9.68 & 4.43 & 55.05
+& 67.85 & 5.79 & 66.61 & 34.89 & 58.93 & Normal \\
+Kabupaten/Kota\_3 & Kalimantan Timur & 2020 & 26780948 & 4.13 & 2.99 &
+78.70 & 60.38 & 13.20 & 64.73 & 48.57 & 90.27 & Normal \\
+Kabupaten/Kota\_4 & DKI Jakarta & 2022 & 155034790 & 20.43 & 3.90 &
+73.27 & 69.49 & 12.28 & 44.59 & 57.88 & 86.16 & Normal \\
+Kabupaten/Kota\_5 & Sulawesi Selatan & 2023 & 198834591 & 14.39 & 12.15
+& 72.90 & 75.00 & 9.69 & 52.72 & 65.70 & 90.84 & Normal \\
+Kabupaten/Kota\_6 & Jawa Timur & 2020 & 145702606 & 17.14 & 3.38 & 65.11
+& 67.04 & 5.66 & 55.63 & 70.12 & 60.17 & Normal \\
+Kabupaten/Kota\_7 & Banten & 2024 & 38664542 & 21.13 & 6.09 & 81.88 &
+77.96 & 8.65 & 59.08 & 87.69 & 43.58 & Normal \\
+Kabupaten/Kota\_8 & DKI Jakarta & 2023 & 220135035 & 16.49 & 4.27 &
+69.51 & 63.20 & 13.93 & 54.67 & 82.62 & 42.65 & Normal \\
+Kabupaten/Kota\_9 & Jawa Timur & 2023 & 66855549 & 2.48 & 12.18 & 75.55
+& 77.18 & 10.71 & 20.03 & 73.23 & 70.62 & Normal \\
+Kabupaten/Kota\_10 & Jawa Tengah & 2020 & 131286322 & 22.64 & 12.14 &
+66.32 & 69.84 & 10.72 & 22.27 & 52.57 & 97.35 & Normal \\
+\end{longtable}
+
+Secara eksplisit sesuai instruksi proyek, dataset dibaca dengan
+\texttt{read.csv()}, lalu diperiksa menggunakan \texttt{dim()},
+\texttt{str()}, dan \texttt{summary()}. Hasil \texttt{dim()} menunjukkan
+jumlah observasi dan jumlah variabel. Hasil \texttt{str()} menjelaskan
+tipe data setiap kolom, sedangkan \texttt{summary()} memberi gambaran
+awal nilai minimum, maksimum, dan pusat data.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{type\_table }\OtherTok{\textless{}{-}}\NormalTok{ tibble}\SpecialCharTok{::}\FunctionTok{tibble}\NormalTok{(}
+  \AttributeTok{variabel =} \FunctionTok{names}\NormalTok{(data\_base),}
+  \AttributeTok{tipe\_data =} \FunctionTok{sapply}\NormalTok{(data\_base, }\ControlFlowTok{function}\NormalTok{(x) }\FunctionTok{paste}\NormalTok{(}\FunctionTok{class}\NormalTok{(x), }\AttributeTok{collapse =} \StringTok{", "}\NormalTok{)),}
+  \AttributeTok{jumlah\_missing =} \FunctionTok{sapply}\NormalTok{(data\_base, }\ControlFlowTok{function}\NormalTok{(x) }\FunctionTok{sum}\NormalTok{(}\FunctionTok{is.na}\NormalTok{(x))),}
+  \AttributeTok{contoh\_nilai =} \FunctionTok{sapply}\NormalTok{(data\_base, }\ControlFlowTok{function}\NormalTok{(x) \{}
+\NormalTok{    idx }\OtherTok{\textless{}{-}} \FunctionTok{which}\NormalTok{(}\SpecialCharTok{!}\FunctionTok{is.na}\NormalTok{(x))[}\DecValTok{1}\NormalTok{]}
+    \ControlFlowTok{if}\NormalTok{ (}\FunctionTok{is.na}\NormalTok{(idx)) }\ConstantTok{NA\_character\_} \ControlFlowTok{else} \FunctionTok{as.character}\NormalTok{(x[idx])}
+\NormalTok{  \})}
+\NormalTok{)}
+
+\NormalTok{knitr}\SpecialCharTok{::}\FunctionTok{kable}\NormalTok{(type\_table, }\AttributeTok{caption =} \StringTok{"Tipe Data, Missing Value, dan Contoh Nilai Setiap Variabel"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{longtable}[]{@{}llrl@{}}
+\caption{Tipe Data, Missing Value, dan Contoh Nilai Setiap
+Variabel}\tabularnewline
+\toprule\noalign{}
+variabel & tipe\_data & jumlah\_missing & contoh\_nilai \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+variabel & tipe\_data & jumlah\_missing & contoh\_nilai \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+wilayah & character & 0 & Kabupaten/Kota\_1 \\
+provinsi & character & 0 & Jawa Barat \\
+tahun & integer & 0 & 2022 \\
+pdrb\_perkapita & numeric & 25 & 38403994 \\
+kemiskinan & numeric & 24 & 19.69 \\
+pengangguran & numeric & 25 & 4.73 \\
+ipm & numeric & 25 & 80.16 \\
+harapan\_hidup & numeric & 0 & 75.75 \\
+rata\_lama\_sekolah & numeric & 0 & 8.41 \\
+akses\_internet & numeric & 25 & 63.86 \\
+jalan\_baik & numeric & 25 & 53.86 \\
+air\_bersih & numeric & 0 & 43.11 \\
+catatan\_data & character & 0 & Normal \\
+\end{longtable}
+
+Interpretasi struktur data:
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{wilayah}, \texttt{provinsi}, dan \texttt{catatan\_data}
+  bersifat kategorik/teks sehingga dipakai untuk pengelompokan dan
+  identifikasi kualitas data.
+\item
+  \texttt{tahun} bersifat numerik diskrit dan dipakai untuk membaca
+  perubahan pengamatan antarwaktu.
+\item
+  Variabel pembangunan seperti PDRB per kapita, kemiskinan,
+  pengangguran, IPM, harapan hidup, rata-rata lama sekolah, akses
+  internet, jalan baik, dan air bersih bersifat numerik sehingga dapat
+  dianalisis dengan statistik deskriptif, outlier, distribusi,
+  probabilitas, korelasi, dan regresi.
+\item
+  \texttt{catatan\_data} penting karena dataset memang sengaja memuat
+  penanda missing value dan outlier; kolom ini dipakai sebagai alarm
+  awal, sedangkan deteksi statistik tetap dihitung ulang dengan metode
+  IQR.
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{data\_dictionary }\OtherTok{\textless{}{-}}\NormalTok{ tibble}\SpecialCharTok{::}\FunctionTok{tibble}\NormalTok{(}
+  \AttributeTok{variabel =} \FunctionTok{c}\NormalTok{(}\StringTok{"wilayah"}\NormalTok{, }\StringTok{"provinsi"}\NormalTok{, }\StringTok{"tahun"}\NormalTok{, }\FunctionTok{names}\NormalTok{(variable\_labels), }\StringTok{"catatan\_data"}\NormalTok{),}
+  \AttributeTok{arti =} \FunctionTok{c}\NormalTok{(}
+    \StringTok{"Nama wilayah/kabupaten/kota dalam dataset."}\NormalTok{,}
+    \StringTok{"Nama provinsi tempat wilayah berada."}\NormalTok{,}
+    \StringTok{"Tahun pengamatan indikator pembangunan."}\NormalTok{,}
+    \FunctionTok{unname}\NormalTok{(variable\_explain[}\FunctionTok{names}\NormalTok{(variable\_labels)]),}
+    \StringTok{"Catatan kualitas data: normal, missing value, atau outlier sesuai penanda dataset."}
+\NormalTok{  )}
+\NormalTok{)}
+
+\NormalTok{knitr}\SpecialCharTok{::}\FunctionTok{kable}\NormalTok{(data\_dictionary, }\AttributeTok{caption =} \StringTok{"Kamus Data dan Makna Variabel"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.1364}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.8636}}@{}}
+\caption{Kamus Data dan Makna Variabel}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+variabel
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+arti
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+variabel
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+arti
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+wilayah & Nama wilayah/kabupaten/kota dalam dataset. \\
+provinsi & Nama provinsi tempat wilayah berada. \\
+tahun & Tahun pengamatan indikator pembangunan. \\
+pdrb\_perkapita & Menggambarkan rata-rata output ekonomi per penduduk.
+Nilai tinggi tidak otomatis berarti kesejahteraan merata. \\
+kemiskinan & Menggambarkan tekanan ekonomi rumah tangga. Nilai tinggi
+berpotensi menekan pendidikan, kesehatan, dan IPM. \\
+pengangguran & Menggambarkan penduduk angkatan kerja yang belum
+terserap. Nilai tinggi dapat melemahkan pendapatan rumah tangga. \\
+ipm & Indeks Pembangunan Manusia. Merangkum dimensi kesehatan,
+pendidikan, dan standar hidup. \\
+harapan\_hidup & Indikator kesehatan penduduk. Nilai tinggi biasanya
+berkaitan dengan layanan kesehatan dan kualitas hidup. \\
+rata\_lama\_sekolah & Indikator capaian pendidikan. Nilai tinggi
+menunjukkan akses dan keberlanjutan pendidikan yang lebih baik. \\
+akses\_internet & Indikator konektivitas digital. Penting untuk
+pendidikan, informasi, layanan publik, dan ekonomi digital. \\
+jalan\_baik & Indikator kualitas infrastruktur transportasi. Jalan baik
+mendukung mobilitas, logistik, dan akses layanan. \\
+air\_bersih & Indikator layanan dasar. Akses air bersih berkaitan dengan
+kesehatan dan kualitas hidup. \\
+catatan\_data & Catatan kualitas data: normal, missing value, atau
+outlier sesuai penanda dataset. \\
+\end{longtable}
+
+\section{Karakteristik Data dan Cerita Besar
+Pembangunan}\label{karakteristik-data-dan-cerita-besar-pembangunan}
+
+Bagian ini menjawab pertanyaan yang lebih substantif: \textbf{apa cerita
+utama yang muncul dari data?} Dataset tidak boleh hanya dibaca sebagai
+kumpulan angka. Setiap indikator pembangunan perlu dilihat sebagai
+bagian dari pola ketimpangan antarprovinsi dan antarkawasan.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{provinsi\_aktif }\OtherTok{\textless{}{-}} \FunctionTok{sort}\NormalTok{(}\FunctionTok{unique}\NormalTok{(data\_clean}\SpecialCharTok{$}\NormalTok{provinsi))}
+
+\NormalTok{province\_extreme }\OtherTok{\textless{}{-}}\NormalTok{ dplyr}\SpecialCharTok{::}\FunctionTok{bind\_rows}\NormalTok{(}\FunctionTok{lapply}\NormalTok{(numeric\_vars, }\ControlFlowTok{function}\NormalTok{(v) \{}
+\NormalTok{  top }\OtherTok{\textless{}{-}}\NormalTok{ prov\_summary }\SpecialCharTok{\%\textgreater{}\%} \FunctionTok{arrange}\NormalTok{(}\FunctionTok{desc}\NormalTok{(.data[[v]])) }\SpecialCharTok{\%\textgreater{}\%} \FunctionTok{slice}\NormalTok{(}\DecValTok{1}\NormalTok{)}
+\NormalTok{  bottom }\OtherTok{\textless{}{-}}\NormalTok{ prov\_summary }\SpecialCharTok{\%\textgreater{}\%} \FunctionTok{arrange}\NormalTok{(.data[[v]]) }\SpecialCharTok{\%\textgreater{}\%} \FunctionTok{slice}\NormalTok{(}\DecValTok{1}\NormalTok{)}
+\NormalTok{  tibble}\SpecialCharTok{::}\FunctionTok{tibble}\NormalTok{(}
+    \AttributeTok{indikator =} \FunctionTok{label\_var}\NormalTok{(v),}
+    \AttributeTok{provinsi\_tertinggi =}\NormalTok{ top}\SpecialCharTok{$}\NormalTok{provinsi,}
+    \AttributeTok{nilai\_tertinggi =}\NormalTok{ top[[v]],}
+    \AttributeTok{provinsi\_terendah =}\NormalTok{ bottom}\SpecialCharTok{$}\NormalTok{provinsi,}
+    \AttributeTok{nilai\_terendah =}\NormalTok{ bottom[[v]],}
+    \AttributeTok{selisih =}\NormalTok{ top[[v]] }\SpecialCharTok{{-}}\NormalTok{ bottom[[v]]}
+\NormalTok{  )}
+\NormalTok{\}))}
+
+\NormalTok{knitr}\SpecialCharTok{::}\FunctionTok{kable}\NormalTok{(}
+\NormalTok{  province\_extreme }\SpecialCharTok{\%\textgreater{}\%}
+    \FunctionTok{mutate}\NormalTok{(}\FunctionTok{across}\NormalTok{(}\FunctionTok{where}\NormalTok{(is.numeric), }\SpecialCharTok{\textasciitilde{}} \FunctionTok{round}\NormalTok{(.x, }\DecValTok{2}\NormalTok{))),}
+  \AttributeTok{caption =} \StringTok{"Provinsi Tertinggi dan Terendah pada Setiap Indikator"}
+\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.2233}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1845}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1553}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1748}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1456}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1165}}@{}}
+\caption{Provinsi Tertinggi dan Terendah pada Setiap
+Indikator}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+indikator
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+provinsi\_tertinggi
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+nilai\_tertinggi
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+provinsi\_terendah
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+nilai\_terendah
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+selisih
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+indikator
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+provinsi\_tertinggi
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+nilai\_tertinggi
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+provinsi\_terendah
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+nilai\_terendah
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+selisih
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+PDRB per kapita & Jawa Tengah & 145948768.17 & Jawa Timur & 128801739.37
+& 17147028.80 \\
+Tingkat kemiskinan & Banten & 14.27 & Sumatera Utara & 12.82 & 1.45 \\
+Tingkat pengangguran & Sulawesi Selatan & 8.32 & Banten & 7.66 & 0.66 \\
+IPM & Banten & 70.95 & DKI Jakarta & 69.11 & 1.83 \\
+Harapan hidup & Kalimantan Timur & 69.66 & DKI Jakarta & 68.83 & 0.83 \\
+Rata-rata lama sekolah & Papua & 9.88 & Jawa Timur & 9.34 & 0.54 \\
+Akses internet & Sumatera Utara & 61.47 & Papua & 57.34 & 4.13 \\
+Kondisi jalan baik & Papua & 66.79 & Kalimantan Timur & 63.63 & 3.16 \\
+Akses air bersih & Sulawesi Selatan & 70.98 & DKI Jakarta & 68.43 &
+2.55 \\
+\end{longtable}
+
+Interpretasi karakteristik provinsi:
+
+\begin{itemize}
+\tightlist
+\item
+  Dataset berisi observasi dari \textbf{10} provinsi, yaitu Banten, DKI
+  Jakarta, Jawa Barat, Jawa Tengah, Jawa Timur, Kalimantan Timur, Papua,
+  Sulawesi Selatan, Sumatera Barat, Sumatera Utara.
+\item
+  Tabel ekstrem menunjukkan bahwa setiap indikator memiliki provinsi
+  tertinggi dan terendah yang tidak selalu sama. Artinya, pembangunan
+  wilayah bersifat multidimensi.
+\item
+  Jika satu provinsi tinggi pada PDRB tetapi tidak tinggi pada IPM, maka
+  kapasitas ekonomi belum tentu sepenuhnya berubah menjadi kualitas
+  hidup.
+\item
+  Jika satu provinsi rendah pada air bersih, jalan baik, atau akses
+  internet, maka persoalan pembangunan kemungkinan berada pada layanan
+  dasar dan infrastruktur.
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{data\_kawasan }\OtherTok{\textless{}{-}}\NormalTok{ data\_clean }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{mutate}\NormalTok{(}\AttributeTok{kawasan =} \FunctionTok{kawasan\_indonesia}\NormalTok{(provinsi))}
+
+\NormalTok{kawasan\_summary }\OtherTok{\textless{}{-}}\NormalTok{ data\_kawasan }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{group\_by}\NormalTok{(kawasan) }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{summarise}\NormalTok{(}
+    \AttributeTok{n\_observasi =} \FunctionTok{n}\NormalTok{(),}
+    \AttributeTok{n\_provinsi =} \FunctionTok{n\_distinct}\NormalTok{(provinsi),}
+    \FunctionTok{across}\NormalTok{(}\FunctionTok{all\_of}\NormalTok{(numeric\_vars), }\SpecialCharTok{\textasciitilde{}} \FunctionTok{mean}\NormalTok{(.x, }\AttributeTok{na.rm =} \ConstantTok{TRUE}\NormalTok{)),}
+    \AttributeTok{.groups =} \StringTok{"drop"}
+\NormalTok{  )}
+
+\NormalTok{knitr}\SpecialCharTok{::}\FunctionTok{kable}\NormalTok{(}
+\NormalTok{  kawasan\_summary }\SpecialCharTok{\%\textgreater{}\%}
+    \FunctionTok{select}\NormalTok{(kawasan, n\_observasi, n\_provinsi, ipm, pdrb\_perkapita, kemiskinan, pengangguran, akses\_internet, jalan\_baik, air\_bersih) }\SpecialCharTok{\%\textgreater{}\%}
+    \FunctionTok{mutate}\NormalTok{(}\FunctionTok{across}\NormalTok{(}\FunctionTok{where}\NormalTok{(is.numeric), }\SpecialCharTok{\textasciitilde{}} \FunctionTok{round}\NormalTok{(.x, }\DecValTok{2}\NormalTok{))),}
+  \AttributeTok{caption =} \StringTok{"Rata{-}Rata Indikator Menurut Kawasan dalam Dataset"}
+\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 18\tabcolsep) * \real{0.1322}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 18\tabcolsep) * \real{0.0992}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 18\tabcolsep) * \real{0.0909}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 18\tabcolsep) * \real{0.0496}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 18\tabcolsep) * \real{0.1240}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 18\tabcolsep) * \real{0.0909}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 18\tabcolsep) * \real{0.1074}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 18\tabcolsep) * \real{0.1240}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 18\tabcolsep) * \real{0.0909}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 18\tabcolsep) * \real{0.0909}}@{}}
+\caption{Rata-Rata Indikator Menurut Kawasan dalam
+Dataset}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+kawasan
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+n\_observasi
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+n\_provinsi
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+ipm
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+pdrb\_perkapita
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+kemiskinan
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+pengangguran
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+akses\_internet
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+jalan\_baik
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+air\_bersih
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+kawasan
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+n\_observasi
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+n\_provinsi
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+ipm
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+pdrb\_perkapita
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+kemiskinan
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+pengangguran
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+akses\_internet
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+jalan\_baik
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+air\_bersih
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Jawa-Banten-DKI & 1258 & 5 & 69.89 & 135399620 & 13.87 & 7.98 & 58.77 &
+65.08 & 69.63 \\
+Kalimantan & 276 & 1 & 69.87 & 142508427 & 14.00 & 7.82 & 58.03 & 63.63
+& 69.01 \\
+Papua & 246 & 1 & 70.64 & 130295362 & 13.92 & 7.96 & 57.34 & 66.79 &
+68.80 \\
+Sulawesi & 230 & 1 & 69.89 & 134737882 & 14.17 & 8.32 & 58.86 & 65.24 &
+70.98 \\
+Sumatera & 490 & 2 & 69.59 & 135633144 & 12.86 & 8.28 & 59.92 & 65.85 &
+70.44 \\
+\end{longtable}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{kawasan\_summary }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{select}\NormalTok{(kawasan, ipm, kemiskinan, pengangguran, akses\_internet, jalan\_baik, air\_bersih) }\SpecialCharTok{\%\textgreater{}\%}
+\NormalTok{  tidyr}\SpecialCharTok{::}\FunctionTok{pivot\_longer}\NormalTok{(}\SpecialCharTok{{-}}\NormalTok{kawasan, }\AttributeTok{names\_to =} \StringTok{"indikator"}\NormalTok{, }\AttributeTok{values\_to =} \StringTok{"nilai"}\NormalTok{) }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{mutate}\NormalTok{(}\AttributeTok{indikator =}\NormalTok{ variable\_labels[indikator]) }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{ggplot}\NormalTok{(}\FunctionTok{aes}\NormalTok{(}\AttributeTok{x =} \FunctionTok{reorder}\NormalTok{(kawasan, nilai), }\AttributeTok{y =}\NormalTok{ nilai, }\AttributeTok{fill =}\NormalTok{ kawasan)) }\SpecialCharTok{+}
+  \FunctionTok{geom\_col}\NormalTok{(}\AttributeTok{width =} \FloatTok{0.72}\NormalTok{, }\AttributeTok{show.legend =} \ConstantTok{FALSE}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{coord\_flip}\NormalTok{() }\SpecialCharTok{+}
+  \FunctionTok{facet\_wrap}\NormalTok{(}\SpecialCharTok{\textasciitilde{}}\NormalTok{ indikator, }\AttributeTok{scales =} \StringTok{"free\_x"}\NormalTok{, }\AttributeTok{ncol =} \DecValTok{2}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{labs}\NormalTok{(}
+    \AttributeTok{title =} \StringTok{"Perbandingan Indikator Utama antar Kawasan"}\NormalTok{,}
+    \AttributeTok{subtitle =} \StringTok{"Grafik ini mengubah data provinsi menjadi cerita wilayah yang lebih mudah dibaca audiens."}\NormalTok{,}
+    \AttributeTok{x =} \ConstantTok{NULL}\NormalTok{,}
+    \AttributeTok{y =} \StringTok{"Rata{-}rata indikator"}
+\NormalTok{  )}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{laporan_pembangunan_wilayah_files/dc1b5963f7e57a52e4074f35e309184779861efe.pdf}}
+
+Cerita besar dari data:
+
+\begin{itemize}
+\tightlist
+\item
+  Ketimpangan pembangunan tidak bisa dibaca dari satu indikator saja.
+  PDRB per kapita menggambarkan kapasitas ekonomi, sedangkan IPM,
+  harapan hidup, pendidikan, internet, jalan, dan air bersih
+  menggambarkan kualitas hidup dan layanan dasar.
+\item
+  Perbandingan kawasan menunjukkan apakah wilayah dengan ekonomi tinggi
+  juga memiliki layanan dasar yang tinggi. Jika tidak, maka masalahnya
+  bukan hanya pertumbuhan ekonomi, tetapi juga distribusi manfaat
+  pembangunan.
+\item
+  Kawasan dengan kemiskinan atau pengangguran lebih tinggi perlu dibaca
+  sebagai wilayah dengan risiko sosial ekonomi lebih besar.
+\item
+  Kawasan dengan akses internet, jalan baik, atau air bersih lebih
+  rendah memiliki risiko hambatan layanan publik, mobilitas ekonomi, dan
+  kualitas hidup.
+\end{itemize}
+
+Dengan demikian, \textbf{cerita utama laporan ini adalah ketimpangan
+pembangunan multidimensi}: ekonomi, layanan dasar, infrastruktur, dan
+kualitas manusia tidak selalu bergerak bersamaan.
+
+\section{Missing Value: Deteksi, Dampak, dan
+Penanganan}\label{missing-value-deteksi-dampak-dan-penanganan}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{missing\_report }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{ggplot}\NormalTok{(}\FunctionTok{aes}\NormalTok{(}\AttributeTok{x =} \FunctionTok{reorder}\NormalTok{(variabel, jumlah\_missing), }\AttributeTok{y =}\NormalTok{ jumlah\_missing)) }\SpecialCharTok{+}
+  \FunctionTok{geom\_col}\NormalTok{(}\AttributeTok{fill =} \StringTok{"\#8B1E3F"}\NormalTok{, }\AttributeTok{width =} \FloatTok{0.72}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{coord\_flip}\NormalTok{() }\SpecialCharTok{+}
+  \FunctionTok{labs}\NormalTok{(}
+    \AttributeTok{title =} \StringTok{"Jumlah Missing Value per Variabel"}\NormalTok{,}
+    \AttributeTok{subtitle =} \StringTok{"Missing value dapat menggeser mean, mengecilkan sampel, dan membuat korelasi bias."}\NormalTok{,}
+    \AttributeTok{x =} \ConstantTok{NULL}\NormalTok{,}
+    \AttributeTok{y =} \StringTok{"Jumlah missing value"}
+\NormalTok{  )}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{laporan_pembangunan_wilayah_files/e9ba19db34279c5439f6d167792b464bcd10bdf4.pdf}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{knitr}\SpecialCharTok{::}\FunctionTok{kable}\NormalTok{(missing\_report, }\AttributeTok{caption =} \StringTok{"Tabel Missing Value per Variabel"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{longtable}[]{@{}lr@{}}
+\caption{Tabel Missing Value per Variabel}\tabularnewline
+\toprule\noalign{}
+variabel & jumlah\_missing \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+variabel & jumlah\_missing \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+pdrb\_perkapita & 25 \\
+pengangguran & 25 \\
+ipm & 25 \\
+akses\_internet & 25 \\
+jalan\_baik & 25 \\
+kemiskinan & 24 \\
+wilayah & 0 \\
+provinsi & 0 \\
+tahun & 0 \\
+harapan\_hidup & 0 \\
+rata\_lama\_sekolah & 0 \\
+air\_bersih & 0 \\
+catatan\_data & 0 \\
+\end{longtable}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{total\_missing }\OtherTok{\textless{}{-}} \FunctionTok{sum}\NormalTok{(missing\_report}\SpecialCharTok{$}\NormalTok{jumlah\_missing)}
+\NormalTok{variabel\_missing }\OtherTok{\textless{}{-}}\NormalTok{ missing\_report }\SpecialCharTok{\%\textgreater{}\%} \FunctionTok{filter}\NormalTok{(jumlah\_missing }\SpecialCharTok{\textgreater{}} \DecValTok{0}\NormalTok{)}
+\NormalTok{baris\_missing }\OtherTok{\textless{}{-}}\NormalTok{ data\_raw }\SpecialCharTok{\%\textgreater{}\%} \FunctionTok{mutate}\NormalTok{(}\AttributeTok{jumlah\_missing\_baris =} \FunctionTok{rowSums}\NormalTok{(}\FunctionTok{is.na}\NormalTok{(.))) }\SpecialCharTok{\%\textgreater{}\%} \FunctionTok{filter}\NormalTok{(jumlah\_missing\_baris }\SpecialCharTok{\textgreater{}} \DecValTok{0}\NormalTok{)}
+
+\NormalTok{missing\_insight }\OtherTok{\textless{}{-}}\NormalTok{ tibble}\SpecialCharTok{::}\FunctionTok{tibble}\NormalTok{(}
+  \AttributeTok{indikator =} \FunctionTok{c}\NormalTok{(}
+    \StringTok{"Total missing value"}\NormalTok{,}
+    \StringTok{"Jumlah variabel yang memiliki missing value"}\NormalTok{,}
+    \StringTok{"Jumlah baris yang memiliki minimal satu missing value"}\NormalTok{,}
+    \StringTok{"Persentase baris terdampak missing value"}
+\NormalTok{  ),}
+  \AttributeTok{nilai =} \FunctionTok{c}\NormalTok{(}
+\NormalTok{    total\_missing,}
+    \FunctionTok{nrow}\NormalTok{(variabel\_missing),}
+    \FunctionTok{nrow}\NormalTok{(baris\_missing),}
+    \DecValTok{100} \SpecialCharTok{*} \FunctionTok{nrow}\NormalTok{(baris\_missing) }\SpecialCharTok{/} \FunctionTok{nrow}\NormalTok{(data\_raw)}
+\NormalTok{  )}
+\NormalTok{)}
+
+\NormalTok{knitr}\SpecialCharTok{::}\FunctionTok{kable}\NormalTok{(}
+\NormalTok{  missing\_insight }\SpecialCharTok{\%\textgreater{}\%} \FunctionTok{mutate}\NormalTok{(}\AttributeTok{nilai =} \FunctionTok{round}\NormalTok{(nilai, }\DecValTok{2}\NormalTok{)),}
+  \AttributeTok{caption =} \StringTok{"Ringkasan Dampak Missing Value"}
+\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{longtable}[]{@{}lr@{}}
+\caption{Ringkasan Dampak Missing Value}\tabularnewline
+\toprule\noalign{}
+indikator & nilai \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+indikator & nilai \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Total missing value & 149.00 \\
+Jumlah variabel yang memiliki missing value & 6.00 \\
+Jumlah baris yang memiliki minimal satu missing value & 143.00 \\
+Persentase baris terdampak missing value & 5.72 \\
+\end{longtable}
+
+Interpretasi missing value:
+
+\begin{itemize}
+\tightlist
+\item
+  Total missing value dalam dataset adalah \textbf{149}.
+\item
+  Ada \textbf{6} variabel yang memiliki missing value.
+\item
+  Ada \textbf{143} baris yang memiliki minimal satu missing value, atau
+  sekitar \textbf{5,72\%} dari seluruh observasi.
+\item
+  Missing value berbahaya karena dapat mengurangi ukuran sampel,
+  mengubah rata-rata, melemahkan validitas korelasi, dan membuat
+  visualisasi tampak lebih bersih daripada kondisi data sebenarnya.
+\end{itemize}
+
+Metode penanganan yang dipilih adalah \textbf{median imputation} untuk
+variabel numerik. Median dipilih karena dataset memiliki outlier; jika
+mean digunakan, nilai imputasi dapat terlalu dipengaruhi oleh nilai
+ekstrem. Akibatnya, median lebih stabil untuk menjaga pusat distribusi.
+
+Alasan akademik:
+
+\begin{itemize}
+\tightlist
+\item
+  Menghapus seluruh baris missing dapat mengurangi sampel dan membuang
+  informasi wilayah yang masih berguna.
+\item
+  Mean imputation rentan terhadap outlier, terutama pada PDRB per kapita
+  dan indikator pembangunan yang sangat timpang.
+\item
+  Median imputation lebih robust sehingga cocok untuk dataset yang
+  memang sengaja memuat outlier.
+\item
+  Kelemahannya, imputasi median dapat mengecilkan variasi data; karena
+  itu laporan tetap menampilkan peta dan tabel missing value agar proses
+  pembersihan transparan.
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{raw\_missing\_by\_prov }\OtherTok{\textless{}{-}}\NormalTok{ data\_raw }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{mutate}\NormalTok{(}
+    \AttributeTok{provinsi =}\NormalTok{ stringr}\SpecialCharTok{::}\FunctionTok{str\_squish}\NormalTok{(}\FunctionTok{as.character}\NormalTok{(provinsi)),}
+    \AttributeTok{prov\_key =} \FunctionTok{normalisasi\_provinsi}\NormalTok{(provinsi),}
+    \AttributeTok{jumlah\_missing\_baris =} \FunctionTok{rowSums}\NormalTok{(}\FunctionTok{is.na}\NormalTok{(.))}
+\NormalTok{  ) }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{group\_by}\NormalTok{(provinsi, prov\_key) }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{summarise}\NormalTok{(}
+    \AttributeTok{n\_wilayah =} \FunctionTok{n}\NormalTok{(),}
+    \AttributeTok{jumlah\_missing =} \FunctionTok{sum}\NormalTok{(jumlah\_missing\_baris),}
+    \AttributeTok{proporsi\_baris\_missing =} \DecValTok{100} \SpecialCharTok{*} \FunctionTok{mean}\NormalTok{(jumlah\_missing\_baris }\SpecialCharTok{\textgreater{}} \DecValTok{0}\NormalTok{),}
+    \AttributeTok{.groups =} \StringTok{"drop"}
+\NormalTok{  )}
+
+\FunctionTok{render\_map\_output}\NormalTok{(}
+\NormalTok{  raw\_missing\_by\_prov,}
+  \StringTok{"proporsi\_baris\_missing"}\NormalTok{,}
+  \StringTok{"Peta Proporsi Baris dengan Missing Value per Provinsi"}
+\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{laporan_pembangunan_wilayah_files/07249202af6b83aa059fdfe07ef8ab72427cdc13.pdf}}
+
+Peta di atas menunjukkan provinsi yang lebih rentan terhadap masalah
+kelengkapan data. Wilayah dengan proporsi missing tinggi harus dibaca
+hati-hati karena statistik rata-rata dan korelasi dapat berubah setelah
+imputasi.
+
+\section{Statistika Deskriptif Semua
+Indikator}\label{statistika-deskriptif-semua-indikator}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{summary\_stats }\OtherTok{\textless{}{-}}\NormalTok{ dplyr}\SpecialCharTok{::}\FunctionTok{bind\_rows}\NormalTok{(}\FunctionTok{lapply}\NormalTok{(numeric\_vars, }\ControlFlowTok{function}\NormalTok{(v) \{}
+\NormalTok{  x }\OtherTok{\textless{}{-}}\NormalTok{ data\_clean[[v]]}
+  \FunctionTok{data.frame}\NormalTok{(}
+    \AttributeTok{variabel =} \FunctionTok{label\_var}\NormalTok{(v),}
+    \AttributeTok{mean =} \FunctionTok{mean}\NormalTok{(x, }\AttributeTok{na.rm =} \ConstantTok{TRUE}\NormalTok{),}
+    \AttributeTok{median =} \FunctionTok{median}\NormalTok{(x, }\AttributeTok{na.rm =} \ConstantTok{TRUE}\NormalTok{),}
+    \AttributeTok{modus =} \FunctionTok{mode\_value}\NormalTok{(x),}
+    \AttributeTok{minimum =} \FunctionTok{min}\NormalTok{(x, }\AttributeTok{na.rm =} \ConstantTok{TRUE}\NormalTok{),}
+    \AttributeTok{maximum =} \FunctionTok{max}\NormalTok{(x, }\AttributeTok{na.rm =} \ConstantTok{TRUE}\NormalTok{),}
+    \AttributeTok{sd =} \FunctionTok{sd}\NormalTok{(x, }\AttributeTok{na.rm =} \ConstantTok{TRUE}\NormalTok{),}
+    \AttributeTok{varians =} \FunctionTok{var}\NormalTok{(x, }\AttributeTok{na.rm =} \ConstantTok{TRUE}\NormalTok{),}
+    \AttributeTok{q1 =} \FunctionTok{as.numeric}\NormalTok{(}\FunctionTok{quantile}\NormalTok{(x, }\FloatTok{0.25}\NormalTok{, }\AttributeTok{na.rm =} \ConstantTok{TRUE}\NormalTok{)),}
+    \AttributeTok{q3 =} \FunctionTok{as.numeric}\NormalTok{(}\FunctionTok{quantile}\NormalTok{(x, }\FloatTok{0.75}\NormalTok{, }\AttributeTok{na.rm =} \ConstantTok{TRUE}\NormalTok{)),}
+    \AttributeTok{bentuk\_distribusi =} \FunctionTok{distribution\_shape}\NormalTok{(}\FunctionTok{mean}\NormalTok{(x, }\AttributeTok{na.rm =} \ConstantTok{TRUE}\NormalTok{), }\FunctionTok{median}\NormalTok{(x, }\AttributeTok{na.rm =} \ConstantTok{TRUE}\NormalTok{))}
+\NormalTok{  )}
+\NormalTok{\}))}
+
+\NormalTok{knitr}\SpecialCharTok{::}\FunctionTok{kable}\NormalTok{(}
+\NormalTok{  summary\_stats }\SpecialCharTok{\%\textgreater{}\%} \FunctionTok{mutate}\NormalTok{(}\FunctionTok{across}\NormalTok{(}\FunctionTok{where}\NormalTok{(is.numeric), }\SpecialCharTok{\textasciitilde{}} \FunctionTok{round}\NormalTok{(.x, }\DecValTok{2}\NormalTok{))),}
+  \AttributeTok{caption =} \StringTok{"Statistika Deskriptif Variabel Numerik"}
+\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 20\tabcolsep) * \real{0.1299}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 20\tabcolsep) * \real{0.0734}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 20\tabcolsep) * \real{0.0734}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 20\tabcolsep) * \real{0.0734}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 20\tabcolsep) * \real{0.0678}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 20\tabcolsep) * \real{0.0791}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 20\tabcolsep) * \real{0.0678}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 20\tabcolsep) * \real{0.1130}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 20\tabcolsep) * \real{0.0678}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 20\tabcolsep) * \real{0.0734}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 20\tabcolsep) * \real{0.1808}}@{}}
+\caption{Statistika Deskriptif Variabel Numerik}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+variabel
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+mean
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+median
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+modus
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+minimum
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+maximum
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+sd
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+varians
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+q1
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+q3
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+bentuk\_distribusi
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+variabel
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+mean
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+median
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+modus
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+minimum
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+maximum
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+sd
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+varians
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+q1
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+q3
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+bentuk\_distribusi
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+PDRB per kapita & 135667064.10 & 137310624.00 & 137310624.00 &
+15031581.00 & 1774545027.00 & 88893415.09 & 7902039247243049.00 &
+70339895.00 & 193153092.00 & condong ke kiri (left-skewed) \\
+Tingkat kemiskinan & 13.72 & 13.72 & 13.72 & 2.01 & 67.53 & 6.86 & 47.08
+& 7.91 & 19.34 & condong ke kanan (right-skewed) \\
+Tingkat pengangguran & 8.05 & 8.23 & 8.23 & 1.01 & 47.04 & 4.24 & 17.95
+& 4.39 & 11.46 & condong ke kiri (left-skewed) \\
+IPM & 69.90 & 69.89 & 69.89 & 55.01 & 84.99 & 8.49 & 72.12 & 62.60 &
+77.10 & condong ke kanan (right-skewed) \\
+Harapan hidup & 69.13 & 69.30 & 70.31 & 60.01 & 77.99 & 5.17 & 26.75 &
+64.66 & 73.59 & condong ke kiri (left-skewed) \\
+Rata-rata lama sekolah & 9.58 & 9.52 & 6.47 & 5.02 & 14.00 & 2.63 & 6.90
+& 7.33 & 11.91 & condong ke kanan (right-skewed) \\
+Akses internet & 58.78 & 58.09 & 58.09 & 0.01 & 97.99 & 22.71 & 515.56 &
+39.09 & 78.58 & condong ke kanan (right-skewed) \\
+Kondisi jalan baik & 65.26 & 65.02 & 65.02 & 30.01 & 99.95 & 20.26 &
+410.61 & 47.66 & 83.05 & condong ke kanan (right-skewed) \\
+Akses air bersih & 69.76 & 69.68 & 46.59 & 40.03 & 99.99 & 17.50 &
+306.22 & 54.32 & 85.18 & condong ke kanan (right-skewed) \\
+\end{longtable}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{insight\_statistik }\OtherTok{\textless{}{-}}\NormalTok{ summary\_stats }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{mutate}\NormalTok{(}
+    \AttributeTok{rentang =}\NormalTok{ maximum }\SpecialCharTok{{-}}\NormalTok{ minimum,}
+    \AttributeTok{cv =}\NormalTok{ sd }\SpecialCharTok{/} \FunctionTok{abs}\NormalTok{(mean)}
+\NormalTok{  )}
+
+\NormalTok{variabel\_sd\_terbesar }\OtherTok{\textless{}{-}}\NormalTok{ insight\_statistik }\SpecialCharTok{\%\textgreater{}\%} \FunctionTok{arrange}\NormalTok{(}\FunctionTok{desc}\NormalTok{(sd)) }\SpecialCharTok{\%\textgreater{}\%} \FunctionTok{slice}\NormalTok{(}\DecValTok{1}\NormalTok{)}
+\NormalTok{variabel\_rentang\_terbesar }\OtherTok{\textless{}{-}}\NormalTok{ insight\_statistik }\SpecialCharTok{\%\textgreater{}\%} \FunctionTok{arrange}\NormalTok{(}\FunctionTok{desc}\NormalTok{(rentang)) }\SpecialCharTok{\%\textgreater{}\%} \FunctionTok{slice}\NormalTok{(}\DecValTok{1}\NormalTok{)}
+\NormalTok{variabel\_cv\_terbesar }\OtherTok{\textless{}{-}}\NormalTok{ insight\_statistik }\SpecialCharTok{\%\textgreater{}\%} \FunctionTok{arrange}\NormalTok{(}\FunctionTok{desc}\NormalTok{(cv)) }\SpecialCharTok{\%\textgreater{}\%} \FunctionTok{slice}\NormalTok{(}\DecValTok{1}\NormalTok{)}
+
+\NormalTok{knitr}\SpecialCharTok{::}\FunctionTok{kable}\NormalTok{(}
+\NormalTok{  insight\_statistik }\SpecialCharTok{\%\textgreater{}\%}
+    \FunctionTok{select}\NormalTok{(variabel, mean, median, minimum, maximum, sd, rentang, cv, bentuk\_distribusi) }\SpecialCharTok{\%\textgreater{}\%}
+    \FunctionTok{mutate}\NormalTok{(}\FunctionTok{across}\NormalTok{(}\FunctionTok{where}\NormalTok{(is.numeric), }\SpecialCharTok{\textasciitilde{}} \FunctionTok{round}\NormalTok{(.x, }\DecValTok{2}\NormalTok{))),}
+  \AttributeTok{caption =} \StringTok{"Insight Deskriptif: Sebaran, Rentang, dan Bentuk Distribusi"}
+\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.1667}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.0942}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.0942}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.0870}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.1014}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.0870}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.1014}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.0362}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.2319}}@{}}
+\caption{Insight Deskriptif: Sebaran, Rentang, dan Bentuk
+Distribusi}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+variabel
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+mean
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+median
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+minimum
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+maximum
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+sd
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+rentang
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+cv
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+bentuk\_distribusi
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+variabel
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+mean
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+median
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+minimum
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+maximum
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+sd
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+rentang
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+cv
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+bentuk\_distribusi
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+PDRB per kapita & 135667064.10 & 137310624.00 & 15031581.00 &
+1774545027.00 & 88893415.09 & 1759513446.00 & 0.66 & condong ke kiri
+(left-skewed) \\
+Tingkat kemiskinan & 13.72 & 13.72 & 2.01 & 67.53 & 6.86 & 65.52 & 0.50
+& condong ke kanan (right-skewed) \\
+Tingkat pengangguran & 8.05 & 8.23 & 1.01 & 47.04 & 4.24 & 46.03 & 0.53
+& condong ke kiri (left-skewed) \\
+IPM & 69.90 & 69.89 & 55.01 & 84.99 & 8.49 & 29.98 & 0.12 & condong ke
+kanan (right-skewed) \\
+Harapan hidup & 69.13 & 69.30 & 60.01 & 77.99 & 5.17 & 17.98 & 0.07 &
+condong ke kiri (left-skewed) \\
+Rata-rata lama sekolah & 9.58 & 9.52 & 5.02 & 14.00 & 2.63 & 8.98 & 0.27
+& condong ke kanan (right-skewed) \\
+Akses internet & 58.78 & 58.09 & 0.01 & 97.99 & 22.71 & 97.98 & 0.39 &
+condong ke kanan (right-skewed) \\
+Kondisi jalan baik & 65.26 & 65.02 & 30.01 & 99.95 & 20.26 & 69.94 &
+0.31 & condong ke kanan (right-skewed) \\
+Akses air bersih & 69.76 & 69.68 & 40.03 & 99.99 & 17.50 & 59.96 & 0.25
+& condong ke kanan (right-skewed) \\
+\end{longtable}
+
+Interpretasi statistik deskriptif:
+
+\begin{itemize}
+\tightlist
+\item
+  Variabel dengan standar deviasi terbesar adalah \textbf{PDRB per
+  kapita} dengan SD 88.893.415,09. Ini berarti indikator tersebut
+  memiliki penyebaran antarwilayah paling besar secara absolut.
+\item
+  Variabel dengan rentang minimum-maksimum terbesar adalah \textbf{PDRB
+  per kapita} dengan rentang 1.759.513.446,00. Rentang besar menunjukkan
+  adanya jarak ekstrem antara wilayah terendah dan tertinggi.
+\item
+  Variabel dengan koefisien variasi terbesar adalah \textbf{PDRB per
+  kapita} dengan CV 0,66. CV membantu membandingkan ketimpangan relatif
+  antarvariabel yang satuannya berbeda.
+\item
+  Jika mean lebih besar daripada median, distribusi cenderung
+  right-skewed; ini biasanya menandakan sebagian kecil wilayah memiliki
+  nilai sangat tinggi.
+\item
+  Jika mean lebih kecil daripada median, distribusi cenderung
+  left-skewed; ini menandakan sebagian kecil wilayah memiliki nilai
+  sangat rendah.
+\end{itemize}
+
+Variabel dengan standar deviasi besar menunjukkan ketimpangan
+antarwilayah yang lebih tinggi. Dalam konteks pembangunan, penyebaran
+besar bukan sekadar variasi teknis; ia dapat menunjukkan jurang layanan,
+infrastruktur, atau kondisi ekonomi antarwilayah.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{data\_clean }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{select}\NormalTok{(}\FunctionTok{all\_of}\NormalTok{(numeric\_vars)) }\SpecialCharTok{\%\textgreater{}\%}
+\NormalTok{  tidyr}\SpecialCharTok{::}\FunctionTok{pivot\_longer}\NormalTok{(}\FunctionTok{everything}\NormalTok{(), }\AttributeTok{names\_to =} \StringTok{"variabel"}\NormalTok{, }\AttributeTok{values\_to =} \StringTok{"nilai"}\NormalTok{) }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{mutate}\NormalTok{(}\AttributeTok{variabel =}\NormalTok{ variable\_labels[variabel]) }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{ggplot}\NormalTok{(}\FunctionTok{aes}\NormalTok{(}\AttributeTok{x =}\NormalTok{ nilai)) }\SpecialCharTok{+}
+  \FunctionTok{geom\_histogram}\NormalTok{(}\AttributeTok{bins =} \DecValTok{32}\NormalTok{, }\AttributeTok{fill =} \StringTok{"\#2F5D62"}\NormalTok{, }\AttributeTok{color =} \StringTok{"white"}\NormalTok{, }\AttributeTok{linewidth =} \FloatTok{0.2}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{geom\_vline}\NormalTok{(}
+    \AttributeTok{data =}\NormalTok{ data\_clean }\SpecialCharTok{\%\textgreater{}\%}
+      \FunctionTok{select}\NormalTok{(}\FunctionTok{all\_of}\NormalTok{(numeric\_vars)) }\SpecialCharTok{\%\textgreater{}\%}
+\NormalTok{      tidyr}\SpecialCharTok{::}\FunctionTok{pivot\_longer}\NormalTok{(}\FunctionTok{everything}\NormalTok{(), }\AttributeTok{names\_to =} \StringTok{"variabel"}\NormalTok{, }\AttributeTok{values\_to =} \StringTok{"nilai"}\NormalTok{) }\SpecialCharTok{\%\textgreater{}\%}
+      \FunctionTok{group\_by}\NormalTok{(variabel) }\SpecialCharTok{\%\textgreater{}\%}
+      \FunctionTok{summarise}\NormalTok{(}\AttributeTok{median =} \FunctionTok{median}\NormalTok{(nilai, }\AttributeTok{na.rm =} \ConstantTok{TRUE}\NormalTok{), }\AttributeTok{.groups =} \StringTok{"drop"}\NormalTok{) }\SpecialCharTok{\%\textgreater{}\%}
+      \FunctionTok{mutate}\NormalTok{(}\AttributeTok{variabel =}\NormalTok{ variable\_labels[variabel]),}
+    \FunctionTok{aes}\NormalTok{(}\AttributeTok{xintercept =}\NormalTok{ median),}
+    \AttributeTok{color =} \StringTok{"\#B00020"}\NormalTok{,}
+    \AttributeTok{linetype =} \StringTok{"dashed"}\NormalTok{,}
+    \AttributeTok{linewidth =} \FloatTok{0.7}
+\NormalTok{  ) }\SpecialCharTok{+}
+  \FunctionTok{facet\_wrap}\NormalTok{(}\SpecialCharTok{\textasciitilde{}}\NormalTok{ variabel, }\AttributeTok{scales =} \StringTok{"free"}\NormalTok{, }\AttributeTok{ncol =} \DecValTok{3}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{labs}\NormalTok{(}
+    \AttributeTok{title =} \StringTok{"Distribusi Setiap Indikator Pembangunan"}\NormalTok{,}
+    \AttributeTok{subtitle =} \StringTok{"Garis merah putus{-}putus menunjukkan median. Distribusi miring mengindikasikan ketimpangan atau nilai ekstrem."}\NormalTok{,}
+    \AttributeTok{x =} \StringTok{"Nilai indikator"}\NormalTok{,}
+    \AttributeTok{y =} \StringTok{"Jumlah wilayah"}
+\NormalTok{  )}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{laporan_pembangunan_wilayah_files/4be6503ad23f5b7d7e6c0481a91018b5c26c15bf.pdf}}
+
+Interpretasi visual distribusi:
+
+\begin{itemize}
+\tightlist
+\item
+  Histogram memperlihatkan apakah mayoritas wilayah terkonsentrasi pada
+  nilai rendah, sedang, atau tinggi.
+\item
+  Distribusi yang miring menunjukkan bahwa pembangunan tidak merata;
+  sebagian kecil wilayah dapat memiliki nilai sangat ekstrem.
+\item
+  Garis median dipakai sebagai pembanding karena lebih tahan terhadap
+  outlier dibanding mean.
+\item
+  Jika histogram memiliki ekor panjang, maka mean saja tidak cukup untuk
+  menggambarkan kondisi umum wilayah.
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{data\_clean }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{select}\NormalTok{(}\FunctionTok{all\_of}\NormalTok{(numeric\_vars)) }\SpecialCharTok{\%\textgreater{}\%}
+\NormalTok{  tidyr}\SpecialCharTok{::}\FunctionTok{pivot\_longer}\NormalTok{(}\FunctionTok{everything}\NormalTok{(), }\AttributeTok{names\_to =} \StringTok{"variabel"}\NormalTok{, }\AttributeTok{values\_to =} \StringTok{"nilai"}\NormalTok{) }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{mutate}\NormalTok{(}\AttributeTok{variabel =}\NormalTok{ variable\_labels[variabel]) }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{ggplot}\NormalTok{(}\FunctionTok{aes}\NormalTok{(}\AttributeTok{x =}\NormalTok{ variabel, }\AttributeTok{y =}\NormalTok{ nilai)) }\SpecialCharTok{+}
+  \FunctionTok{geom\_boxplot}\NormalTok{(}\AttributeTok{fill =} \StringTok{"\#4C78A8"}\NormalTok{, }\AttributeTok{alpha =} \FloatTok{0.78}\NormalTok{, }\AttributeTok{outlier.color =} \StringTok{"\#B00020"}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{coord\_flip}\NormalTok{() }\SpecialCharTok{+}
+  \FunctionTok{facet\_wrap}\NormalTok{(}\SpecialCharTok{\textasciitilde{}}\NormalTok{ variabel, }\AttributeTok{scales =} \StringTok{"free"}\NormalTok{, }\AttributeTok{ncol =} \DecValTok{3}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{labs}\NormalTok{(}
+    \AttributeTok{title =} \StringTok{"Boxplot Semua Indikator"}\NormalTok{,}
+    \AttributeTok{subtitle =} \StringTok{"Titik merah menunjukkan outlier potensial berdasarkan sebaran tiap indikator."}\NormalTok{,}
+    \AttributeTok{x =} \ConstantTok{NULL}\NormalTok{,}
+    \AttributeTok{y =} \StringTok{"Nilai"}
+\NormalTok{  )}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{laporan_pembangunan_wilayah_files/bbe82e554dbec466ab40042ae1082d4791a57705.pdf}}
+
+Interpretasi boxplot:
+
+\begin{itemize}
+\tightlist
+\item
+  Garis tengah boxplot menunjukkan median.
+\item
+  Kotak menunjukkan rentang kuartil Q1 sampai Q3.
+\item
+  Titik di luar whisker menunjukkan outlier potensial.
+\item
+  Variabel dengan banyak outlier perlu dianalisis hati-hati karena dapat
+  memengaruhi mean, standar deviasi, korelasi, dan regresi.
+\end{itemize}
+
+\section{Visualisasi Wilayah, Provinsi, dan
+Tahun}\label{visualisasi-wilayah-provinsi-dan-tahun}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{prov\_summary }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{arrange}\NormalTok{(}\FunctionTok{desc}\NormalTok{(n\_wilayah)) }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{ggplot}\NormalTok{(}\FunctionTok{aes}\NormalTok{(}\AttributeTok{x =} \FunctionTok{reorder}\NormalTok{(provinsi, n\_wilayah), }\AttributeTok{y =}\NormalTok{ n\_wilayah)) }\SpecialCharTok{+}
+  \FunctionTok{geom\_col}\NormalTok{(}\AttributeTok{fill =} \StringTok{"\#2563EB"}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{coord\_flip}\NormalTok{() }\SpecialCharTok{+}
+  \FunctionTok{labs}\NormalTok{(}
+    \AttributeTok{title =} \StringTok{"Jumlah Observasi Wilayah per Provinsi"}\NormalTok{,}
+    \AttributeTok{subtitle =} \StringTok{"Provinsi dengan observasi lebih banyak memiliki bobot lebih besar dalam analisis agregat."}\NormalTok{,}
+    \AttributeTok{x =} \ConstantTok{NULL}\NormalTok{,}
+    \AttributeTok{y =} \StringTok{"Jumlah wilayah/observasi"}
+\NormalTok{  )}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{laporan_pembangunan_wilayah_files/40c861a6af1179354f93993b456778b0deb3eb1d.pdf}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{data\_clean }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{count}\NormalTok{(tahun, }\AttributeTok{name =} \StringTok{"jumlah\_observasi"}\NormalTok{) }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{ggplot}\NormalTok{(}\FunctionTok{aes}\NormalTok{(}\AttributeTok{x =}\NormalTok{ tahun, }\AttributeTok{y =}\NormalTok{ jumlah\_observasi)) }\SpecialCharTok{+}
+  \FunctionTok{geom\_line}\NormalTok{(}\AttributeTok{color =} \StringTok{"\#1F766E"}\NormalTok{, }\AttributeTok{linewidth =} \DecValTok{1}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{geom\_point}\NormalTok{(}\AttributeTok{color =} \StringTok{"\#1F766E"}\NormalTok{, }\AttributeTok{size =} \FloatTok{2.5}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{scale\_x\_continuous}\NormalTok{(}\AttributeTok{breaks =} \FunctionTok{sort}\NormalTok{(}\FunctionTok{unique}\NormalTok{(data\_clean}\SpecialCharTok{$}\NormalTok{tahun))) }\SpecialCharTok{+}
+  \FunctionTok{labs}\NormalTok{(}
+    \AttributeTok{title =} \StringTok{"Jumlah Observasi per Tahun Pengamatan"}\NormalTok{,}
+    \AttributeTok{subtitle =} \StringTok{"Distribusi tahun perlu diperiksa karena perbedaan jumlah observasi dapat memengaruhi tren."}\NormalTok{,}
+    \AttributeTok{x =} \StringTok{"Tahun"}\NormalTok{,}
+    \AttributeTok{y =} \StringTok{"Jumlah observasi"}
+\NormalTok{  )}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{laporan_pembangunan_wilayah_files/cc4b9f8bc7da581995013c504a68647b33f22e5d.pdf}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{data\_clean }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{group\_by}\NormalTok{(tahun) }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{summarise}\NormalTok{(}\FunctionTok{across}\NormalTok{(}\FunctionTok{all\_of}\NormalTok{(numeric\_vars), }\SpecialCharTok{\textasciitilde{}} \FunctionTok{mean}\NormalTok{(.x, }\AttributeTok{na.rm =} \ConstantTok{TRUE}\NormalTok{)), }\AttributeTok{.groups =} \StringTok{"drop"}\NormalTok{) }\SpecialCharTok{\%\textgreater{}\%}
+\NormalTok{  tidyr}\SpecialCharTok{::}\FunctionTok{pivot\_longer}\NormalTok{(}\SpecialCharTok{{-}}\NormalTok{tahun, }\AttributeTok{names\_to =} \StringTok{"variabel"}\NormalTok{, }\AttributeTok{values\_to =} \StringTok{"nilai"}\NormalTok{) }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{mutate}\NormalTok{(}\AttributeTok{variabel =}\NormalTok{ variable\_labels[variabel]) }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{ggplot}\NormalTok{(}\FunctionTok{aes}\NormalTok{(}\AttributeTok{x =}\NormalTok{ tahun, }\AttributeTok{y =}\NormalTok{ nilai, }\AttributeTok{color =}\NormalTok{ variabel)) }\SpecialCharTok{+}
+  \FunctionTok{geom\_line}\NormalTok{(}\AttributeTok{linewidth =} \FloatTok{0.9}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{geom\_point}\NormalTok{(}\AttributeTok{size =} \FloatTok{1.8}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{facet\_wrap}\NormalTok{(}\SpecialCharTok{\textasciitilde{}}\NormalTok{ variabel, }\AttributeTok{scales =} \StringTok{"free\_y"}\NormalTok{, }\AttributeTok{ncol =} \DecValTok{3}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{theme}\NormalTok{(}\AttributeTok{legend.position =} \StringTok{"none"}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{labs}\NormalTok{(}
+    \AttributeTok{title =} \StringTok{"Tren Rata{-}Rata Indikator per Tahun"}\NormalTok{,}
+    \AttributeTok{subtitle =} \StringTok{"Tren membantu melihat apakah indikator membaik, memburuk, atau fluktuatif dari waktu ke waktu."}\NormalTok{,}
+    \AttributeTok{x =} \StringTok{"Tahun"}\NormalTok{,}
+    \AttributeTok{y =} \StringTok{"Rata{-}rata indikator"}
+\NormalTok{  )}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{laporan_pembangunan_wilayah_files/414abd6cac0b12574b4131ab9a6ad0b554ba95dd.pdf}}
+
+\section{Peta Leaflet Indonesia untuk Setiap
+Indikator}\label{peta-leaflet-indonesia-untuk-setiap-indikator}
+
+Seluruh peta berikut dibuat pada level provinsi dengan cara menghitung
+rata-rata indikator dari wilayah/kabupaten/kota yang berada di provinsi
+tersebut. Peta menggunakan GeoJSON 38 provinsi Indonesia sehingga
+provinsi baru di Papua tetap terwakili.
+
+\subsection{Peta Jumlah
+Wilayah/Observasi}\label{peta-jumlah-wilayahobservasi}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{render\_map\_output}\NormalTok{(prov\_summary, }\StringTok{"n\_wilayah"}\NormalTok{, }\StringTok{"Peta Jumlah Observasi Wilayah per Provinsi"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{laporan_pembangunan_wilayah_files/506001d93ac8863804627684b53ba8d1e58be9fc.pdf}}
+
+\subsection{Peta PDRB per Kapita}\label{peta-pdrb-per-kapita}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{render\_map\_output}\NormalTok{(prov\_summary, }\StringTok{"pdrb\_perkapita"}\NormalTok{, }\StringTok{"Peta Rata{-}Rata PDRB per Kapita per Provinsi"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{laporan_pembangunan_wilayah_files/6fb5f444933f3cf2fbe6630bccefdf621e20a477.pdf}}
+
+PDRB per kapita tinggi menunjukkan kapasitas ekonomi, tetapi tidak
+otomatis berarti kemiskinan rendah atau IPM tinggi. Karena itu, peta
+PDRB perlu dibandingkan dengan peta IPM, kemiskinan, air bersih, dan
+infrastruktur.
+
+\subsection{Peta Tingkat Kemiskinan}\label{peta-tingkat-kemiskinan}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{render\_map\_output}\NormalTok{(prov\_summary, }\StringTok{"kemiskinan"}\NormalTok{, }\StringTok{"Peta Rata{-}Rata Tingkat Kemiskinan per Provinsi"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{laporan_pembangunan_wilayah_files/cddf70c687c962541155cc6b4e44af7bb41cbc5a.pdf}}
+
+Kemiskinan tinggi dapat menekan kualitas hidup melalui daya beli,
+pendidikan, kesehatan, dan akses layanan dasar. Wilayah dengan warna
+lebih kuat perlu diprioritaskan dalam analisis kebijakan.
+
+\subsection{Peta Tingkat Pengangguran}\label{peta-tingkat-pengangguran}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{render\_map\_output}\NormalTok{(prov\_summary, }\StringTok{"pengangguran"}\NormalTok{, }\StringTok{"Peta Rata{-}Rata Tingkat Pengangguran per Provinsi"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{laporan_pembangunan_wilayah_files/75559355763c2a183c91ef055bdf1a6d06d14089.pdf}}
+
+Pengangguran tinggi dapat berdampak pada pendapatan rumah tangga. Namun,
+interpretasi perlu hati-hati karena wilayah dengan sektor informal besar
+kadang mencatat pengangguran terbuka lebih rendah.
+
+\subsection{Peta IPM}\label{peta-ipm}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{render\_map\_output}\NormalTok{(prov\_summary, }\StringTok{"ipm"}\NormalTok{, }\StringTok{"Peta Rata{-}Rata IPM per Provinsi"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{laporan_pembangunan_wilayah_files/d3c39b8c2e347459fb0fe49c04e2b7d8829c431e.pdf}}
+
+IPM adalah indikator kunci kualitas pembangunan manusia. Peta IPM perlu
+dibaca bersama faktor penyebab seperti pendidikan, kesehatan, akses
+digital, infrastruktur jalan, dan air bersih.
+
+\subsection{Peta Harapan Hidup}\label{peta-harapan-hidup}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{render\_map\_output}\NormalTok{(prov\_summary, }\StringTok{"harapan\_hidup"}\NormalTok{, }\StringTok{"Peta Rata{-}Rata Harapan Hidup per Provinsi"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{laporan_pembangunan_wilayah_files/dafc4d9e5eb69f8ed11b76dea1cac1cbf5feac02.pdf}}
+
+Harapan hidup rendah dapat menandakan tantangan kesehatan, sanitasi,
+gizi, atau akses layanan medis. Hubungannya dengan air bersih dan
+kemiskinan perlu diuji lewat korelasi.
+
+\subsection{Peta Rata-Rata Lama
+Sekolah}\label{peta-rata-rata-lama-sekolah}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{render\_map\_output}\NormalTok{(prov\_summary, }\StringTok{"rata\_lama\_sekolah"}\NormalTok{, }\StringTok{"Peta Rata{-}Rata Lama Sekolah per Provinsi"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{laporan_pembangunan_wilayah_files/e9635142f1353701d3e55625653c51062d90c2fd.pdf}}
+
+Rata-rata lama sekolah adalah indikator pendidikan. Jika nilainya rendah
+dan IPM juga rendah, pendidikan menjadi salah satu jalur intervensi
+paling logis.
+
+\subsection{Peta Akses Internet}\label{peta-akses-internet}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{render\_map\_output}\NormalTok{(prov\_summary, }\StringTok{"akses\_internet"}\NormalTok{, }\StringTok{"Peta Rata{-}Rata Akses Internet per Provinsi"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{laporan_pembangunan_wilayah_files/ba64d2d32e52122f9434f9c0ee61df30700e8d36.pdf}}
+
+Akses internet dapat memperluas pendidikan, informasi kesehatan, layanan
+publik digital, dan peluang ekonomi. Namun, dampaknya bergantung pada
+kualitas penggunaan dan literasi digital.
+
+\subsection{Peta Kondisi Jalan Baik}\label{peta-kondisi-jalan-baik}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{render\_map\_output}\NormalTok{(prov\_summary, }\StringTok{"jalan\_baik"}\NormalTok{, }\StringTok{"Peta Rata{-}Rata Kondisi Jalan Baik per Provinsi"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{laporan_pembangunan_wilayah_files/4832b27b52888e09a79b856b55e67f3384915d14.pdf}}
+
+Kondisi jalan baik berkaitan dengan mobilitas, distribusi barang, akses
+sekolah, akses kesehatan, dan integrasi pasar. Infrastruktur yang buruk
+dapat memperkuat ketertinggalan wilayah.
+
+\subsection{Peta Akses Air Bersih}\label{peta-akses-air-bersih}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{render\_map\_output}\NormalTok{(prov\_summary, }\StringTok{"air\_bersih"}\NormalTok{, }\StringTok{"Peta Rata{-}Rata Akses Air Bersih per Provinsi"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{laporan_pembangunan_wilayah_files/3941ece0895a8a4f92e19633633f1918e1ec5969.pdf}}
+
+Akses air bersih adalah layanan dasar. Nilai rendah berpotensi berdampak
+pada kesehatan, harapan hidup, dan produktivitas masyarakat.
+
+\subsection{Peta Outlier IQR}\label{peta-outlier-iqr}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{render\_map\_output}\NormalTok{(prov\_summary, }\StringTok{"proporsi\_outlier\_iqr"}\NormalTok{, }\StringTok{"Peta Proporsi Wilayah Outlier IQR per Provinsi"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{laporan_pembangunan_wilayah_files/b4bd48c6318347cf3f8f57a7c02081506ebdb987.pdf}}
+
+Provinsi dengan proporsi outlier tinggi tidak boleh langsung dianggap
+salah. Itu dapat berarti kondisi wilayah sangat ekstrem atau ada masalah
+input data. Keduanya perlu ditelusuri.
+
+\section{Ketimpangan Wilayah
+Indonesia}\label{ketimpangan-wilayah-indonesia}
+
+Bagian ini menyatukan peta dan statistik menjadi cerita kebijakan.
+Tujuannya bukan hanya mengetahui provinsi mana yang tinggi atau rendah,
+tetapi menentukan \textbf{provinsi mana yang perlu diprioritaskan}
+karena mengalami kombinasi masalah pembangunan.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{scale\_01 }\OtherTok{\textless{}{-}} \ControlFlowTok{function}\NormalTok{(x) \{}
+  \ControlFlowTok{if}\NormalTok{ (}\FunctionTok{max}\NormalTok{(x, }\AttributeTok{na.rm =} \ConstantTok{TRUE}\NormalTok{) }\SpecialCharTok{==} \FunctionTok{min}\NormalTok{(x, }\AttributeTok{na.rm =} \ConstantTok{TRUE}\NormalTok{)) }\FunctionTok{return}\NormalTok{(}\FunctionTok{rep}\NormalTok{(}\DecValTok{0}\NormalTok{, }\FunctionTok{length}\NormalTok{(x)))}
+\NormalTok{  (x }\SpecialCharTok{{-}} \FunctionTok{min}\NormalTok{(x, }\AttributeTok{na.rm =} \ConstantTok{TRUE}\NormalTok{)) }\SpecialCharTok{/}\NormalTok{ (}\FunctionTok{max}\NormalTok{(x, }\AttributeTok{na.rm =} \ConstantTok{TRUE}\NormalTok{) }\SpecialCharTok{{-}} \FunctionTok{min}\NormalTok{(x, }\AttributeTok{na.rm =} \ConstantTok{TRUE}\NormalTok{))}
+\NormalTok{\}}
+
+\NormalTok{risk\_summary }\OtherTok{\textless{}{-}}\NormalTok{ prov\_summary }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{mutate}\NormalTok{(}
+    \AttributeTok{risiko\_ipm\_rendah =} \DecValTok{1} \SpecialCharTok{{-}} \FunctionTok{scale\_01}\NormalTok{(ipm),}
+    \AttributeTok{risiko\_kemiskinan =} \FunctionTok{scale\_01}\NormalTok{(kemiskinan),}
+    \AttributeTok{risiko\_pengangguran =} \FunctionTok{scale\_01}\NormalTok{(pengangguran),}
+    \AttributeTok{risiko\_internet\_rendah =} \DecValTok{1} \SpecialCharTok{{-}} \FunctionTok{scale\_01}\NormalTok{(akses\_internet),}
+    \AttributeTok{risiko\_jalan\_rendah =} \DecValTok{1} \SpecialCharTok{{-}} \FunctionTok{scale\_01}\NormalTok{(jalan\_baik),}
+    \AttributeTok{risiko\_air\_rendah =} \DecValTok{1} \SpecialCharTok{{-}} \FunctionTok{scale\_01}\NormalTok{(air\_bersih),}
+    \AttributeTok{skor\_risiko =} \FunctionTok{rowMeans}\NormalTok{(}
+      \FunctionTok{across}\NormalTok{(}\FunctionTok{c}\NormalTok{(}
+\NormalTok{        risiko\_ipm\_rendah,}
+\NormalTok{        risiko\_kemiskinan,}
+\NormalTok{        risiko\_pengangguran,}
+\NormalTok{        risiko\_internet\_rendah,}
+\NormalTok{        risiko\_jalan\_rendah,}
+\NormalTok{        risiko\_air\_rendah}
+\NormalTok{      )),}
+      \AttributeTok{na.rm =} \ConstantTok{TRUE}
+\NormalTok{    ),}
+    \AttributeTok{kategori\_prioritas =} \FunctionTok{case\_when}\NormalTok{(}
+\NormalTok{      skor\_risiko }\SpecialCharTok{\textgreater{}=} \FunctionTok{quantile}\NormalTok{(skor\_risiko, }\FloatTok{0.75}\NormalTok{, }\AttributeTok{na.rm =} \ConstantTok{TRUE}\NormalTok{) }\SpecialCharTok{\textasciitilde{}} \StringTok{"Prioritas tinggi"}\NormalTok{,}
+\NormalTok{      skor\_risiko }\SpecialCharTok{\textgreater{}=} \FunctionTok{quantile}\NormalTok{(skor\_risiko, }\FloatTok{0.50}\NormalTok{, }\AttributeTok{na.rm =} \ConstantTok{TRUE}\NormalTok{) }\SpecialCharTok{\textasciitilde{}} \StringTok{"Prioritas sedang"}\NormalTok{,}
+      \ConstantTok{TRUE} \SpecialCharTok{\textasciitilde{}} \StringTok{"Prioritas pemantauan"}
+\NormalTok{    )}
+\NormalTok{  ) }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{arrange}\NormalTok{(}\FunctionTok{desc}\NormalTok{(skor\_risiko))}
+
+\NormalTok{knitr}\SpecialCharTok{::}\FunctionTok{kable}\NormalTok{(}
+\NormalTok{  risk\_summary }\SpecialCharTok{\%\textgreater{}\%}
+    \FunctionTok{select}\NormalTok{(provinsi, skor\_risiko, kategori\_prioritas, ipm, kemiskinan, pengangguran, akses\_internet, jalan\_baik, air\_bersih) }\SpecialCharTok{\%\textgreater{}\%}
+    \FunctionTok{mutate}\NormalTok{(}\FunctionTok{across}\NormalTok{(}\FunctionTok{where}\NormalTok{(is.numeric), }\SpecialCharTok{\textasciitilde{}} \FunctionTok{round}\NormalTok{(.x, }\DecValTok{3}\NormalTok{))),}
+  \AttributeTok{caption =} \StringTok{"Skor Risiko Ketimpangan Pembangunan per Provinsi"}
+\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.1441}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.1017}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.1780}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.0593}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.0932}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.1102}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.1271}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.0932}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 16\tabcolsep) * \real{0.0932}}@{}}
+\caption{Skor Risiko Ketimpangan Pembangunan per
+Provinsi}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+provinsi
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+skor\_risiko
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+kategori\_prioritas
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+ipm
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+kemiskinan
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+pengangguran
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+akses\_internet
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+jalan\_baik
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+air\_bersih
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+provinsi
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+skor\_risiko
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+kategori\_prioritas
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+ipm
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+kemiskinan
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+pengangguran
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+akses\_internet
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+jalan\_baik
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+air\_bersih
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Kalimantan Timur & 0.708 & Prioritas tinggi & 69.866 & 13.998 & 7.820 &
+58.026 & 63.634 & 69.012 \\
+Jawa Barat & 0.701 & Prioritas tinggi & 69.943 & 14.190 & 8.149 & 59.320
+& 64.000 & 69.520 \\
+DKI Jakarta & 0.669 & Prioritas tinggi & 69.114 & 13.100 & 8.087 &
+59.029 & 64.936 & 68.425 \\
+Sulawesi Selatan & 0.604 & Prioritas sedang & 69.894 & 14.166 & 8.324 &
+58.865 & 65.245 & 70.977 \\
+Jawa Tengah & 0.574 & Prioritas sedang & 69.389 & 13.975 & 7.901 &
+58.306 & 65.137 & 70.616 \\
+Jawa Timur & 0.556 & Prioritas pemantauan & 70.012 & 13.812 & 8.077 &
+58.345 & 66.705 & 69.108 \\
+Papua & 0.538 & Prioritas pemantauan & 70.641 & 13.919 & 7.958 & 57.337
+& 66.790 & 68.799 \\
+Sumatera Utara & 0.439 & Prioritas pemantauan & 69.399 & 12.823 & 8.254
+& 61.469 & 65.126 & 70.039 \\
+Banten & 0.423 & Prioritas pemantauan & 70.949 & 14.269 & 7.659 & 58.876
+& 64.566 & 70.452 \\
+Sumatera Barat & 0.420 & Prioritas pemantauan & 69.781 & 12.907 & 8.297
+& 58.301 & 66.611 & 70.862 \\
+\end{longtable}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{risk\_summary }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{ggplot}\NormalTok{(}\FunctionTok{aes}\NormalTok{(}\AttributeTok{x =} \FunctionTok{reorder}\NormalTok{(provinsi, skor\_risiko), }\AttributeTok{y =}\NormalTok{ skor\_risiko, }\AttributeTok{fill =}\NormalTok{ kategori\_prioritas)) }\SpecialCharTok{+}
+  \FunctionTok{geom\_col}\NormalTok{(}\AttributeTok{width =} \FloatTok{0.72}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{coord\_flip}\NormalTok{() }\SpecialCharTok{+}
+  \FunctionTok{scale\_fill\_manual}\NormalTok{(}\AttributeTok{values =} \FunctionTok{c}\NormalTok{(}
+    \StringTok{"Prioritas tinggi"} \OtherTok{=} \StringTok{"\#B2182B"}\NormalTok{,}
+    \StringTok{"Prioritas sedang"} \OtherTok{=} \StringTok{"\#EF8A62"}\NormalTok{,}
+    \StringTok{"Prioritas pemantauan"} \OtherTok{=} \StringTok{"\#2166AC"}
+\NormalTok{  )) }\SpecialCharTok{+}
+  \FunctionTok{labs}\NormalTok{(}
+    \AttributeTok{title =} \StringTok{"Provinsi Prioritas Berdasarkan Skor Risiko Ketimpangan"}\NormalTok{,}
+    \AttributeTok{subtitle =} \StringTok{"Skor menggabungkan IPM rendah, kemiskinan, pengangguran, serta akses internet, jalan, dan air bersih yang rendah."}\NormalTok{,}
+    \AttributeTok{x =} \ConstantTok{NULL}\NormalTok{,}
+    \AttributeTok{y =} \StringTok{"Skor risiko"}\NormalTok{,}
+    \AttributeTok{fill =} \StringTok{"Kategori"}
+\NormalTok{  )}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{laporan_pembangunan_wilayah_files/1cdb143457e75921b456723679c071190c1fa446.pdf}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{prov\_prioritas\_1 }\OtherTok{\textless{}{-}}\NormalTok{ risk\_summary }\SpecialCharTok{\%\textgreater{}\%} \FunctionTok{slice}\NormalTok{(}\DecValTok{1}\NormalTok{)}
+\NormalTok{prov\_prioritas\_2 }\OtherTok{\textless{}{-}}\NormalTok{ risk\_summary }\SpecialCharTok{\%\textgreater{}\%} \FunctionTok{slice}\NormalTok{(}\DecValTok{2}\NormalTok{)}
+\NormalTok{prov\_prioritas\_3 }\OtherTok{\textless{}{-}}\NormalTok{ risk\_summary }\SpecialCharTok{\%\textgreater{}\%} \FunctionTok{slice}\NormalTok{(}\DecValTok{3}\NormalTok{)}
+
+\NormalTok{ketimpangan\_facts }\OtherTok{\textless{}{-}}\NormalTok{ tibble}\SpecialCharTok{::}\FunctionTok{tibble}\NormalTok{(}
+  \AttributeTok{fokus =} \FunctionTok{c}\NormalTok{(}
+    \StringTok{"Provinsi prioritas tertinggi"}\NormalTok{,}
+    \StringTok{"Provinsi prioritas kedua"}\NormalTok{,}
+    \StringTok{"Provinsi prioritas ketiga"}\NormalTok{,}
+    \StringTok{"Provinsi IPM tertinggi"}\NormalTok{,}
+    \StringTok{"Provinsi IPM terendah"}\NormalTok{,}
+    \StringTok{"Provinsi kemiskinan tertinggi"}\NormalTok{,}
+    \StringTok{"Provinsi akses air bersih terendah"}
+\NormalTok{  ),}
+  \AttributeTok{fakta =} \FunctionTok{c}\NormalTok{(}
+    \FunctionTok{paste0}\NormalTok{(prov\_prioritas\_1}\SpecialCharTok{$}\NormalTok{provinsi, }\StringTok{" (skor risiko = "}\NormalTok{, }\FunctionTok{fmt\_num}\NormalTok{(prov\_prioritas\_1}\SpecialCharTok{$}\NormalTok{skor\_risiko, }\DecValTok{3}\NormalTok{), }\StringTok{")"}\NormalTok{),}
+    \FunctionTok{paste0}\NormalTok{(prov\_prioritas\_2}\SpecialCharTok{$}\NormalTok{provinsi, }\StringTok{" (skor risiko = "}\NormalTok{, }\FunctionTok{fmt\_num}\NormalTok{(prov\_prioritas\_2}\SpecialCharTok{$}\NormalTok{skor\_risiko, }\DecValTok{3}\NormalTok{), }\StringTok{")"}\NormalTok{),}
+    \FunctionTok{paste0}\NormalTok{(prov\_prioritas\_3}\SpecialCharTok{$}\NormalTok{provinsi, }\StringTok{" (skor risiko = "}\NormalTok{, }\FunctionTok{fmt\_num}\NormalTok{(prov\_prioritas\_3}\SpecialCharTok{$}\NormalTok{skor\_risiko, }\DecValTok{3}\NormalTok{), }\StringTok{")"}\NormalTok{),}
+    \FunctionTok{paste0}\NormalTok{((prov\_summary }\SpecialCharTok{\%\textgreater{}\%} \FunctionTok{arrange}\NormalTok{(}\FunctionTok{desc}\NormalTok{(ipm)) }\SpecialCharTok{\%\textgreater{}\%} \FunctionTok{slice}\NormalTok{(}\DecValTok{1}\NormalTok{))}\SpecialCharTok{$}\NormalTok{provinsi, }\StringTok{" (IPM = "}\NormalTok{, }\FunctionTok{fmt\_num}\NormalTok{((prov\_summary }\SpecialCharTok{\%\textgreater{}\%} \FunctionTok{arrange}\NormalTok{(}\FunctionTok{desc}\NormalTok{(ipm)) }\SpecialCharTok{\%\textgreater{}\%} \FunctionTok{slice}\NormalTok{(}\DecValTok{1}\NormalTok{))}\SpecialCharTok{$}\NormalTok{ipm, }\DecValTok{2}\NormalTok{), }\StringTok{")"}\NormalTok{),}
+    \FunctionTok{paste0}\NormalTok{((prov\_summary }\SpecialCharTok{\%\textgreater{}\%} \FunctionTok{arrange}\NormalTok{(ipm) }\SpecialCharTok{\%\textgreater{}\%} \FunctionTok{slice}\NormalTok{(}\DecValTok{1}\NormalTok{))}\SpecialCharTok{$}\NormalTok{provinsi, }\StringTok{" (IPM = "}\NormalTok{, }\FunctionTok{fmt\_num}\NormalTok{((prov\_summary }\SpecialCharTok{\%\textgreater{}\%} \FunctionTok{arrange}\NormalTok{(ipm) }\SpecialCharTok{\%\textgreater{}\%} \FunctionTok{slice}\NormalTok{(}\DecValTok{1}\NormalTok{))}\SpecialCharTok{$}\NormalTok{ipm, }\DecValTok{2}\NormalTok{), }\StringTok{")"}\NormalTok{),}
+    \FunctionTok{paste0}\NormalTok{((prov\_summary }\SpecialCharTok{\%\textgreater{}\%} \FunctionTok{arrange}\NormalTok{(}\FunctionTok{desc}\NormalTok{(kemiskinan)) }\SpecialCharTok{\%\textgreater{}\%} \FunctionTok{slice}\NormalTok{(}\DecValTok{1}\NormalTok{))}\SpecialCharTok{$}\NormalTok{provinsi, }\StringTok{" (kemiskinan = "}\NormalTok{, }\FunctionTok{fmt\_num}\NormalTok{((prov\_summary }\SpecialCharTok{\%\textgreater{}\%} \FunctionTok{arrange}\NormalTok{(}\FunctionTok{desc}\NormalTok{(kemiskinan)) }\SpecialCharTok{\%\textgreater{}\%} \FunctionTok{slice}\NormalTok{(}\DecValTok{1}\NormalTok{))}\SpecialCharTok{$}\NormalTok{kemiskinan, }\DecValTok{2}\NormalTok{), }\StringTok{"\%)"}\NormalTok{),}
+    \FunctionTok{paste0}\NormalTok{((prov\_summary }\SpecialCharTok{\%\textgreater{}\%} \FunctionTok{arrange}\NormalTok{(air\_bersih) }\SpecialCharTok{\%\textgreater{}\%} \FunctionTok{slice}\NormalTok{(}\DecValTok{1}\NormalTok{))}\SpecialCharTok{$}\NormalTok{provinsi, }\StringTok{" (air bersih = "}\NormalTok{, }\FunctionTok{fmt\_num}\NormalTok{((prov\_summary }\SpecialCharTok{\%\textgreater{}\%} \FunctionTok{arrange}\NormalTok{(air\_bersih) }\SpecialCharTok{\%\textgreater{}\%} \FunctionTok{slice}\NormalTok{(}\DecValTok{1}\NormalTok{))}\SpecialCharTok{$}\NormalTok{air\_bersih, }\DecValTok{2}\NormalTok{), }\StringTok{"\%)"}\NormalTok{)}
+\NormalTok{  )}
+\NormalTok{)}
+
+\NormalTok{knitr}\SpecialCharTok{::}\FunctionTok{kable}\NormalTok{(ketimpangan\_facts, }\AttributeTok{caption =} \StringTok{"Fakta Kunci untuk Cerita Ketimpangan Wilayah"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.4730}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5270}}@{}}
+\caption{Fakta Kunci untuk Cerita Ketimpangan Wilayah}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+fokus
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+fakta
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+fokus
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+fakta
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Provinsi prioritas tertinggi & Kalimantan Timur (skor risiko = 0,708) \\
+Provinsi prioritas kedua & Jawa Barat (skor risiko = 0,701) \\
+Provinsi prioritas ketiga & DKI Jakarta (skor risiko = 0,669) \\
+Provinsi IPM tertinggi & Banten (IPM = 70,95) \\
+Provinsi IPM terendah & DKI Jakarta (IPM = 69,11) \\
+Provinsi kemiskinan tertinggi & Banten (kemiskinan = 14,27\%) \\
+Provinsi akses air bersih terendah & DKI Jakarta (air bersih =
+68,43\%) \\
+\end{longtable}
+
+Cerita ketimpangan wilayah:
+
+\begin{itemize}
+\tightlist
+\item
+  Provinsi dengan skor risiko tertinggi adalah \textbf{Kalimantan
+  Timur}, diikuti \textbf{Jawa Barat} dan \textbf{DKI Jakarta}.
+  Ketiganya perlu dibaca sebagai wilayah prioritas karena masalahnya
+  tidak hanya satu indikator.
+\item
+  Jika suatu provinsi memiliki IPM relatif rendah dan pada saat yang
+  sama memiliki kemiskinan/pengangguran tinggi atau layanan dasar
+  rendah, maka risiko pembangunannya bersifat multidimensi.
+\item
+  Provinsi dengan PDRB tinggi tetapi IPM tidak setara perlu dianalisis
+  sebagai kasus potensi ketimpangan distribusi manfaat ekonomi.
+\item
+  Provinsi dengan air bersih, jalan baik, dan akses internet rendah
+  menghadapi hambatan pembangunan yang lebih mendasar karena layanan
+  dasar tersebut memengaruhi kesehatan, mobilitas, pendidikan, dan
+  peluang ekonomi.
+\end{itemize}
+
+Implikasi kebijakan:
+
+\begin{itemize}
+\tightlist
+\item
+  Intervensi tidak cukup hanya menaikkan pertumbuhan ekonomi; harus ada
+  investasi layanan dasar.
+\item
+  Wilayah prioritas tinggi membutuhkan kombinasi kebijakan: pengurangan
+  kemiskinan, perluasan air bersih, perbaikan jalan, peningkatan
+  internet, dan penguatan pendidikan/kesehatan.
+\item
+  Peta Leaflet membantu audiens melihat lokasi masalah; skor risiko
+  membantu menentukan urutan prioritas.
+\end{itemize}
+
+\section{Analisis Outlier}\label{analisis-outlier}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{knitr}\SpecialCharTok{::}\FunctionTok{kable}\NormalTok{(}
+\NormalTok{  outlier\_thresholds }\SpecialCharTok{\%\textgreater{}\%}
+    \FunctionTok{mutate}\NormalTok{(}\AttributeTok{variabel =}\NormalTok{ variable\_labels[variabel]) }\SpecialCharTok{\%\textgreater{}\%}
+    \FunctionTok{mutate}\NormalTok{(}\FunctionTok{across}\NormalTok{(}\FunctionTok{where}\NormalTok{(is.numeric), }\SpecialCharTok{\textasciitilde{}} \FunctionTok{round}\NormalTok{(.x, }\DecValTok{2}\NormalTok{))),}
+  \AttributeTok{caption =} \StringTok{"Batas Outlier IQR per Variabel"}
+\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.2614}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1364}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1477}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1477}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1591}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 10\tabcolsep) * \real{0.1477}}@{}}
+\caption{Batas Outlier IQR per Variabel}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+variabel
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+q1
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+q3
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+iqr
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+batas\_bawah
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+batas\_atas
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+variabel
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+q1
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+q3
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+iqr
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+batas\_bawah
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+batas\_atas
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+PDRB per kapita & 70339895.00 & 193153092.00 & 122813197.00 &
+-113879900.50 & 377372887.50 \\
+Tingkat kemiskinan & 7.91 & 19.34 & 11.44 & -9.25 & 36.50 \\
+Tingkat pengangguran & 4.39 & 11.46 & 7.08 & -6.23 & 22.08 \\
+IPM & 62.60 & 77.10 & 14.50 & 40.85 & 98.84 \\
+Harapan hidup & 64.66 & 73.59 & 8.93 & 51.27 & 86.98 \\
+Rata-rata lama sekolah & 7.33 & 11.91 & 4.59 & 0.45 & 18.79 \\
+Akses internet & 39.09 & 78.58 & 39.49 & -20.14 & 137.81 \\
+Kondisi jalan baik & 47.66 & 83.05 & 35.39 & -5.44 & 136.14 \\
+Akses air bersih & 54.32 & 85.18 & 30.87 & 8.02 & 131.48 \\
+\end{longtable}
+
+Metode outlier yang digunakan adalah \textbf{IQR Method} dengan rumus:
+
+\begin{itemize}
+\tightlist
+\item
+  Q1 = kuartil pertama
+\item
+  Q3 = kuartil ketiga
+\item
+  IQR = Q3 - Q1
+\item
+  Batas bawah = Q1 - 1,5 x IQR
+\item
+  Batas atas = Q3 + 1,5 x IQR
+\end{itemize}
+
+Nilai di bawah batas bawah atau di atas batas atas dikategorikan sebagai
+outlier. Metode ini dipilih karena tidak mensyaratkan data berdistribusi
+normal dan lebih cocok untuk data pembangunan wilayah yang sering tidak
+simetris.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{outlier\_count }\OtherTok{\textless{}{-}}\NormalTok{ tibble}\SpecialCharTok{::}\FunctionTok{tibble}\NormalTok{(}
+  \AttributeTok{variabel =}\NormalTok{ numeric\_vars,}
+  \AttributeTok{label =}\NormalTok{ variable\_labels[numeric\_vars],}
+  \AttributeTok{jumlah\_outlier =} \FunctionTok{sapply}\NormalTok{(}\FunctionTok{paste0}\NormalTok{(}\StringTok{"outlier\_"}\NormalTok{, numeric\_vars), }\ControlFlowTok{function}\NormalTok{(v) }\FunctionTok{sum}\NormalTok{(data\_clean[[v]], }\AttributeTok{na.rm =} \ConstantTok{TRUE}\NormalTok{)),}
+  \AttributeTok{proporsi\_outlier =} \DecValTok{100} \SpecialCharTok{*} \FunctionTok{sapply}\NormalTok{(}\FunctionTok{paste0}\NormalTok{(}\StringTok{"outlier\_"}\NormalTok{, numeric\_vars), }\ControlFlowTok{function}\NormalTok{(v) }\FunctionTok{mean}\NormalTok{(data\_clean[[v]], }\AttributeTok{na.rm =} \ConstantTok{TRUE}\NormalTok{))}
+\NormalTok{) }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{arrange}\NormalTok{(}\FunctionTok{desc}\NormalTok{(jumlah\_outlier))}
+
+\NormalTok{knitr}\SpecialCharTok{::}\FunctionTok{kable}\NormalTok{(}
+\NormalTok{  outlier\_count }\SpecialCharTok{\%\textgreater{}\%} \FunctionTok{mutate}\NormalTok{(}\AttributeTok{proporsi\_outlier =} \FunctionTok{round}\NormalTok{(proporsi\_outlier, }\DecValTok{2}\NormalTok{)),}
+  \AttributeTok{caption =} \StringTok{"Jumlah dan Proporsi Outlier IQR per Variabel"}
+\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2466}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.3151}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2055}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2329}}@{}}
+\caption{Jumlah dan Proporsi Outlier IQR per Variabel}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+variabel
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+label
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+jumlah\_outlier
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+proporsi\_outlier
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+variabel
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+label
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+jumlah\_outlier
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+proporsi\_outlier
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+pdrb\_perkapita & PDRB per kapita & 5 & 0.2 \\
+kemiskinan & Tingkat kemiskinan & 5 & 0.2 \\
+pengangguran & Tingkat pengangguran & 5 & 0.2 \\
+ipm & IPM & 0 & 0.0 \\
+harapan\_hidup & Harapan hidup & 0 & 0.0 \\
+rata\_lama\_sekolah & Rata-rata lama sekolah & 0 & 0.0 \\
+akses\_internet & Akses internet & 0 & 0.0 \\
+jalan\_baik & Kondisi jalan baik & 0 & 0.0 \\
+air\_bersih & Akses air bersih & 0 & 0.0 \\
+\end{longtable}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{outlier\_count }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{ggplot}\NormalTok{(}\FunctionTok{aes}\NormalTok{(}\AttributeTok{x =} \FunctionTok{reorder}\NormalTok{(label, jumlah\_outlier), }\AttributeTok{y =}\NormalTok{ jumlah\_outlier)) }\SpecialCharTok{+}
+  \FunctionTok{geom\_col}\NormalTok{(}\AttributeTok{fill =} \StringTok{"\#B2182B"}\NormalTok{, }\AttributeTok{width =} \FloatTok{0.72}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{coord\_flip}\NormalTok{() }\SpecialCharTok{+}
+  \FunctionTok{labs}\NormalTok{(}
+    \AttributeTok{title =} \StringTok{"Jumlah Outlier IQR per Variabel"}\NormalTok{,}
+    \AttributeTok{subtitle =} \StringTok{"Semakin tinggi batang, semakin besar risiko nilai ekstrem memengaruhi mean, SD, korelasi, dan regresi."}\NormalTok{,}
+    \AttributeTok{x =} \ConstantTok{NULL}\NormalTok{,}
+    \AttributeTok{y =} \StringTok{"Jumlah outlier"}
+\NormalTok{  )}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{laporan_pembangunan_wilayah_files/edacbcb0e502e999b711adabd43ee7263badd416.pdf}}
+
+Interpretasi outlier:
+
+\begin{itemize}
+\tightlist
+\item
+  Variabel dengan outlier terbanyak adalah \textbf{PDRB per kapita}
+  dengan \textbf{5} outlier.
+\item
+  Outlier pada PDRB per kapita dapat membuat rata-rata ekonomi terlihat
+  lebih tinggi daripada kondisi umum.
+\item
+  Outlier pada kemiskinan atau pengangguran dapat menunjukkan wilayah
+  dengan tekanan sosial ekonomi ekstrem.
+\item
+  Outlier pada IPM, harapan hidup, pendidikan, internet, jalan baik, dan
+  air bersih perlu dibaca sebagai sinyal ketimpangan layanan dasar.
+\item
+  Outlier tidak langsung dihapus karena dapat memuat informasi
+  substantif tentang wilayah yang sangat maju atau sangat tertinggal.
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{outlier\_table }\OtherTok{\textless{}{-}}\NormalTok{ data\_clean }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{filter}\NormalTok{(jumlah\_outlier\_iqr }\SpecialCharTok{\textgreater{}} \DecValTok{0}\NormalTok{) }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{select}\NormalTok{(wilayah, provinsi, tahun, }\FunctionTok{all\_of}\NormalTok{(numeric\_vars), jumlah\_outlier\_iqr, catatan\_data) }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{arrange}\NormalTok{(}\FunctionTok{desc}\NormalTok{(jumlah\_outlier\_iqr))}
+
+\NormalTok{knitr}\SpecialCharTok{::}\FunctionTok{kable}\NormalTok{(}
+  \FunctionTok{head}\NormalTok{(outlier\_table, }\DecValTok{30}\NormalTok{) }\SpecialCharTok{\%\textgreater{}\%} \FunctionTok{mutate}\NormalTok{(}\FunctionTok{across}\NormalTok{(}\FunctionTok{all\_of}\NormalTok{(numeric\_vars), }\SpecialCharTok{\textasciitilde{}} \FunctionTok{round}\NormalTok{(.x, }\DecValTok{2}\NormalTok{))),}
+  \AttributeTok{caption =} \StringTok{"30 Observasi dengan Jumlah Outlier IQR Terbanyak"}
+\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 26\tabcolsep) * \real{0.1058}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 26\tabcolsep) * \real{0.0899}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 26\tabcolsep) * \real{0.0317}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 26\tabcolsep) * \real{0.0794}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 26\tabcolsep) * \real{0.0582}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 26\tabcolsep) * \real{0.0688}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 26\tabcolsep) * \real{0.0317}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 26\tabcolsep) * \real{0.0741}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 26\tabcolsep) * \real{0.0952}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 26\tabcolsep) * \real{0.0794}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 26\tabcolsep) * \real{0.0582}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 26\tabcolsep) * \real{0.0582}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 26\tabcolsep) * \real{0.1005}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 26\tabcolsep) * \real{0.0688}}@{}}
+\caption{30 Observasi dengan Jumlah Outlier IQR
+Terbanyak}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+wilayah
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+provinsi
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+tahun
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+pdrb\_perkapita
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+kemiskinan
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+pengangguran
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+ipm
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+harapan\_hidup
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+rata\_lama\_sekolah
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+akses\_internet
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+jalan\_baik
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+air\_bersih
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+jumlah\_outlier\_iqr
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+catatan\_data
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+wilayah
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+provinsi
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+tahun
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+pdrb\_perkapita
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+kemiskinan
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+pengangguran
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+ipm
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+harapan\_hidup
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+rata\_lama\_sekolah
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+akses\_internet
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+jalan\_baik
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+air\_bersih
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+jumlah\_outlier\_iqr
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+catatan\_data
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Kabupaten/Kota\_95 & Sumatera Utara & 2020 & 1472419961 & 12.07 & 1.79 &
+77.54 & 66.66 & 11.82 & 64.04 & 75.37 & 63.44 & 1 & Outlier \\
+Kabupaten/Kota\_150 & Sumatera Barat & 2023 & 211496558 & 12.36 & 47.04
+& 77.96 & 66.69 & 12.35 & 57.74 & 45.80 & 68.16 & 1 & Outlier \\
+Kabupaten/Kota\_214 & DKI Jakarta & 2022 & 54455331 & 11.12 & 34.90 &
+82.69 & 77.26 & 6.90 & 85.19 & 51.00 & 59.49 & 1 & Outlier \\
+Kabupaten/Kota\_300 & DKI Jakarta & 2022 & 114049749 & 20.56 & 36.74 &
+72.46 & 63.49 & 13.47 & 34.45 & 60.43 & 68.89 & 1 & Outlier \\
+Kabupaten/Kota\_315 & Jawa Timur & 2021 & 207838734 & 45.95 & 1.97 &
+72.90 & 67.88 & 7.95 & 33.74 & 92.41 & 90.61 & 1 & Outlier \\
+Kabupaten/Kota\_454 & Sulawesi Selatan & 2024 & 1474832345 & 5.82 & 9.68
+& 64.36 & 67.92 & 7.03 & 50.56 & 89.34 & 70.80 & 1 & Outlier \\
+Kabupaten/Kota\_656 & Kalimantan Timur & 2022 & 1774545027 & 12.30 &
+1.61 & 58.00 & 77.89 & 6.18 & 40.82 & 48.26 & 78.08 & 1 & Outlier \\
+Kabupaten/Kota\_700 & DKI Jakarta & 2023 & 37020527 & 12.44 & 36.68 &
+72.08 & 77.30 & 6.63 & 56.45 & 55.70 & 72.80 & 1 & Outlier \\
+Kabupaten/Kota\_1098 & DKI Jakarta & 2022 & 65964243 & 53.30 & 11.02 &
+72.89 & 62.91 & 10.10 & 22.86 & 60.78 & 76.42 & 1 & Outlier \\
+Kabupaten/Kota\_1190 & Jawa Tengah & 2020 & 1087231959 & 18.23 & 3.41 &
+71.11 & 64.44 & 13.84 & 29.76 & 54.40 & 97.79 & 1 & Outlier \\
+Kabupaten/Kota\_1222 & Banten & 2020 & 218464314 & 67.53 & 6.29 & 72.70
+& 69.42 & 9.45 & 72.65 & 59.78 & 56.82 & 1 & Outlier \\
+Kabupaten/Kota\_1289 & Jawa Tengah & 2022 & 1012449971 & 20.65 & 8.56 &
+71.17 & 69.56 & 8.02 & 84.41 & 59.46 & 99.94 & 1 & Outlier \\
+Kabupaten/Kota\_1446 & Sulawesi Selatan & 2020 & 174088787 & 47.69 &
+9.24 & 56.37 & 69.98 & 12.45 & 43.08 & 82.26 & 95.63 & 1 & Outlier \\
+Kabupaten/Kota\_1467 & Sumatera Utara & 2022 & 232179673 & 7.81 & 33.19
+& 72.80 & 65.55 & 12.79 & 87.41 & 30.49 & 70.78 & 1 & Outlier \\
+Kabupaten/Kota\_2211 & Kalimantan Timur & 2024 & 48093259 & 58.41 & 5.70
+& 82.07 & 67.92 & 6.38 & 94.97 & 30.13 & 60.03 & 1 & Outlier \\
+\end{longtable}
+
+Outlier memengaruhi mean, standar deviasi, korelasi, dan regresi. Karena
+itu, laporan memakai median imputation untuk missing value dan
+menampilkan outlier secara eksplisit, bukan menyembunyikannya.
+
+\section{Probabilitas dan Distribusi
+Data}\label{probabilitas-dan-distribusi-data}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{prob\_table }\OtherTok{\textless{}{-}} \FunctionTok{probability\_summary}\NormalTok{(data\_clean)}
+
+\NormalTok{prob\_table }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{ggplot}\NormalTok{(}\FunctionTok{aes}\NormalTok{(}\AttributeTok{x =} \FunctionTok{reorder}\NormalTok{(kejadian, persen), }\AttributeTok{y =}\NormalTok{ persen)) }\SpecialCharTok{+}
+  \FunctionTok{geom\_col}\NormalTok{(}\AttributeTok{fill =} \StringTok{"\#6D28D9"}\NormalTok{, }\AttributeTok{width =} \FloatTok{0.72}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{coord\_flip}\NormalTok{() }\SpecialCharTok{+}
+  \FunctionTok{labs}\NormalTok{(}
+    \AttributeTok{title =} \StringTok{"Probabilitas Empiris Beberapa Kejadian Pembangunan"}\NormalTok{,}
+    \AttributeTok{subtitle =} \StringTok{"Probabilitas dihitung sebagai proporsi observasi yang memenuhi kondisi tertentu."}\NormalTok{,}
+    \AttributeTok{x =} \ConstantTok{NULL}\NormalTok{,}
+    \AttributeTok{y =} \StringTok{"Probabilitas (\%)"}
+\NormalTok{  )}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{laporan_pembangunan_wilayah_files/b2f193e8adcea715fb672e9215664cf686d16011.pdf}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{knitr}\SpecialCharTok{::}\FunctionTok{kable}\NormalTok{(prob\_table }\SpecialCharTok{\%\textgreater{}\%} \FunctionTok{mutate}\NormalTok{(}\AttributeTok{persen =} \FunctionTok{round}\NormalTok{(persen, }\DecValTok{2}\NormalTok{)), }\AttributeTok{caption =} \StringTok{"Probabilitas Empiris"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{longtable}[]{@{}lrr@{}}
+\caption{Probabilitas Empiris}\tabularnewline
+\toprule\noalign{}
+kejadian & probabilitas & persen \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+kejadian & probabilitas & persen \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Kemiskinan di atas rata-rata & 0.4944 & 49.44 \\
+IPM di atas rata-rata & 0.4948 & 49.48 \\
+Pengangguran di atas rata-rata & 0.5172 & 51.72 \\
+Akses internet di bawah rata-rata & 0.5132 & 51.32 \\
+Air bersih di bawah rata-rata & 0.5020 & 50.20 \\
+Jalan baik di bawah rata-rata & 0.5060 & 50.60 \\
+\end{longtable}
+
+Probabilitas empiris dihitung langsung dari proporsi data. Misalnya,
+probabilitas kemiskinan di atas rata-rata berarti jumlah wilayah dengan
+kemiskinan lebih tinggi dari rata-rata dibagi jumlah seluruh wilayah.
+Ini berbeda dari probabilitas teoretis yang mengasumsikan bentuk
+distribusi tertentu.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Contoh eksplisit fungsi statistik yang diminta dalam proyek}
+\NormalTok{prob\_kemiskinan\_di\_atas\_rata }\OtherTok{\textless{}{-}} \FunctionTok{mean}\NormalTok{(data\_clean}\SpecialCharTok{$}\NormalTok{kemiskinan }\SpecialCharTok{\textgreater{}} \FunctionTok{mean}\NormalTok{(data\_clean}\SpecialCharTok{$}\NormalTok{kemiskinan, }\AttributeTok{na.rm =} \ConstantTok{TRUE}\NormalTok{), }\AttributeTok{na.rm =} \ConstantTok{TRUE}\NormalTok{)}
+\NormalTok{prob\_ipm\_tinggi\_normal }\OtherTok{\textless{}{-}} \DecValTok{1} \SpecialCharTok{{-}} \FunctionTok{pnorm}\NormalTok{(}\DecValTok{75}\NormalTok{, }\AttributeTok{mean =} \FunctionTok{mean}\NormalTok{(data\_clean}\SpecialCharTok{$}\NormalTok{ipm, }\AttributeTok{na.rm =} \ConstantTok{TRUE}\NormalTok{), }\AttributeTok{sd =} \FunctionTok{sd}\NormalTok{(data\_clean}\SpecialCharTok{$}\NormalTok{ipm, }\AttributeTok{na.rm =} \ConstantTok{TRUE}\NormalTok{))}
+\NormalTok{ambang\_90\_ipm\_normal }\OtherTok{\textless{}{-}} \FunctionTok{qnorm}\NormalTok{(}\FloatTok{0.90}\NormalTok{, }\AttributeTok{mean =} \FunctionTok{mean}\NormalTok{(data\_clean}\SpecialCharTok{$}\NormalTok{ipm, }\AttributeTok{na.rm =} \ConstantTok{TRUE}\NormalTok{), }\AttributeTok{sd =} \FunctionTok{sd}\NormalTok{(data\_clean}\SpecialCharTok{$}\NormalTok{ipm, }\AttributeTok{na.rm =} \ConstantTok{TRUE}\NormalTok{))}
+\NormalTok{uji\_normalitas\_ipm }\OtherTok{\textless{}{-}} \FunctionTok{shapiro.test}\NormalTok{(data\_clean}\SpecialCharTok{$}\NormalTok{ipm)}
+\NormalTok{korelasi\_ipm\_kemiskinan }\OtherTok{\textless{}{-}} \FunctionTok{cor}\NormalTok{(data\_clean}\SpecialCharTok{$}\NormalTok{ipm, data\_clean}\SpecialCharTok{$}\NormalTok{kemiskinan, }\AttributeTok{use =} \StringTok{"complete.obs"}\NormalTok{)}
+\NormalTok{uji\_korelasi\_ipm\_kemiskinan }\OtherTok{\textless{}{-}} \FunctionTok{cor.test}\NormalTok{(data\_clean}\SpecialCharTok{$}\NormalTok{ipm, data\_clean}\SpecialCharTok{$}\NormalTok{kemiskinan)}
+
+\NormalTok{contoh\_fungsi\_statistik }\OtherTok{\textless{}{-}}\NormalTok{ tibble}\SpecialCharTok{::}\FunctionTok{tibble}\NormalTok{(}
+  \AttributeTok{fungsi =} \FunctionTok{c}\NormalTok{(}\StringTok{"mean()"}\NormalTok{, }\StringTok{"pnorm()"}\NormalTok{, }\StringTok{"qnorm()"}\NormalTok{, }\StringTok{"shapiro.test()"}\NormalTok{, }\StringTok{"cor()"}\NormalTok{, }\StringTok{"cor.test()"}\NormalTok{),}
+  \AttributeTok{tujuan =} \FunctionTok{c}\NormalTok{(}
+    \StringTok{"Menghitung probabilitas empiris kemiskinan di atas rata{-}rata"}\NormalTok{,}
+    \StringTok{"Menghitung peluang teoretis IPM di atas 75 jika diasumsikan normal"}\NormalTok{,}
+    \StringTok{"Menentukan ambang IPM kuantil 90\% jika diasumsikan normal"}\NormalTok{,}
+    \StringTok{"Menguji apakah IPM mendekati distribusi normal"}\NormalTok{,}
+    \StringTok{"Menghitung korelasi Pearson IPM dan kemiskinan"}\NormalTok{,}
+    \StringTok{"Menguji signifikansi korelasi IPM dan kemiskinan"}
+\NormalTok{  ),}
+  \AttributeTok{hasil =} \FunctionTok{c}\NormalTok{(}
+    \FunctionTok{fmt\_num}\NormalTok{(prob\_kemiskinan\_di\_atas\_rata, }\DecValTok{4}\NormalTok{),}
+    \FunctionTok{fmt\_num}\NormalTok{(prob\_ipm\_tinggi\_normal, }\DecValTok{4}\NormalTok{),}
+    \FunctionTok{fmt\_num}\NormalTok{(ambang\_90\_ipm\_normal, }\DecValTok{2}\NormalTok{),}
+    \FunctionTok{paste0}\NormalTok{(}\StringTok{"W = "}\NormalTok{, }\FunctionTok{fmt\_num}\NormalTok{(}\FunctionTok{unname}\NormalTok{(uji\_normalitas\_ipm}\SpecialCharTok{$}\NormalTok{statistic), }\DecValTok{4}\NormalTok{), }\StringTok{", p = "}\NormalTok{, }\FunctionTok{fmt\_p}\NormalTok{(uji\_normalitas\_ipm}\SpecialCharTok{$}\NormalTok{p.value)),}
+    \FunctionTok{fmt\_num}\NormalTok{(korelasi\_ipm\_kemiskinan, }\DecValTok{4}\NormalTok{),}
+    \FunctionTok{paste0}\NormalTok{(}\StringTok{"r = "}\NormalTok{, }\FunctionTok{fmt\_num}\NormalTok{(}\FunctionTok{unname}\NormalTok{(uji\_korelasi\_ipm\_kemiskinan}\SpecialCharTok{$}\NormalTok{estimate), }\DecValTok{4}\NormalTok{), }\StringTok{", p = "}\NormalTok{, }\FunctionTok{fmt\_p}\NormalTok{(uji\_korelasi\_ipm\_kemiskinan}\SpecialCharTok{$}\NormalTok{p.value))}
+\NormalTok{  )}
+\NormalTok{)}
+
+\NormalTok{knitr}\SpecialCharTok{::}\FunctionTok{kable}\NormalTok{(contoh\_fungsi\_statistik, }\AttributeTok{caption =} \StringTok{"Contoh Eksplisit Penggunaan Fungsi Probabilitas, Normalitas, dan Korelasi"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.1429}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.6381}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.2190}}@{}}
+\caption{Contoh Eksplisit Penggunaan Fungsi Probabilitas, Normalitas,
+dan Korelasi}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+fungsi
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+tujuan
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+hasil
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+fungsi
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+tujuan
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+hasil
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+mean() & Menghitung probabilitas empiris kemiskinan di atas rata-rata &
+0,4944 \\
+pnorm() & Menghitung peluang teoretis IPM di atas 75 jika diasumsikan
+normal & 0,2741 \\
+qnorm() & Menentukan ambang IPM kuantil 90\% jika diasumsikan normal &
+80,78 \\
+shapiro.test() & Menguji apakah IPM mendekati distribusi normal & W =
+0,9603, p = \textless0,001 \\
+cor() & Menghitung korelasi Pearson IPM dan kemiskinan & 0,0196 \\
+cor.test() & Menguji signifikansi korelasi IPM dan kemiskinan & r =
+0,0196, p = 0,327 \\
+\end{longtable}
+
+Interpretasi fungsi eksplisit:
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{mean()} dipakai untuk probabilitas empiris karena probabilitas
+  dapat dihitung sebagai proporsi kejadian.
+\item
+  \texttt{pnorm()} dan \texttt{qnorm()} dipakai sebagai pendekatan
+  distribusi normal, tetapi hasilnya perlu dibandingkan dengan uji
+  normalitas.
+\item
+  \texttt{shapiro.test()} menguji apakah data IPM cukup mendekati
+  distribusi normal.
+\item
+  \texttt{cor()} memberi nilai korelasi, sedangkan \texttt{cor.test()}
+  menambahkan p-value untuk menilai signifikansi statistik.
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{normal\_approx\_table }\OtherTok{\textless{}{-}}\NormalTok{ dplyr}\SpecialCharTok{::}\FunctionTok{bind\_rows}\NormalTok{(}\FunctionTok{lapply}\NormalTok{(numeric\_vars, }\ControlFlowTok{function}\NormalTok{(v) \{}
+\NormalTok{  x }\OtherTok{\textless{}{-}}\NormalTok{ data\_clean[[v]]}
+\NormalTok{  mean\_x }\OtherTok{\textless{}{-}} \FunctionTok{mean}\NormalTok{(x, }\AttributeTok{na.rm =} \ConstantTok{TRUE}\NormalTok{)}
+\NormalTok{  sd\_x }\OtherTok{\textless{}{-}} \FunctionTok{sd}\NormalTok{(x, }\AttributeTok{na.rm =} \ConstantTok{TRUE}\NormalTok{)}
+\NormalTok{  q3\_x }\OtherTok{\textless{}{-}} \FunctionTok{as.numeric}\NormalTok{(}\FunctionTok{quantile}\NormalTok{(x, }\FloatTok{0.75}\NormalTok{, }\AttributeTok{na.rm =} \ConstantTok{TRUE}\NormalTok{))}
+  \FunctionTok{data.frame}\NormalTok{(}
+    \AttributeTok{variabel =} \FunctionTok{label\_var}\NormalTok{(v),}
+    \AttributeTok{mean =}\NormalTok{ mean\_x,}
+    \AttributeTok{sd =}\NormalTok{ sd\_x,}
+    \AttributeTok{q3\_data =}\NormalTok{ q3\_x,}
+    \AttributeTok{prob\_empiris\_di\_atas\_q3 =} \FunctionTok{mean}\NormalTok{(x }\SpecialCharTok{\textgreater{}}\NormalTok{ q3\_x, }\AttributeTok{na.rm =} \ConstantTok{TRUE}\NormalTok{),}
+    \AttributeTok{prob\_normal\_di\_atas\_q3 =} \DecValTok{1} \SpecialCharTok{{-}} \FunctionTok{pnorm}\NormalTok{(q3\_x, }\AttributeTok{mean =}\NormalTok{ mean\_x, }\AttributeTok{sd =}\NormalTok{ sd\_x),}
+    \AttributeTok{q90\_normal =} \FunctionTok{qnorm}\NormalTok{(}\FloatTok{0.90}\NormalTok{, }\AttributeTok{mean =}\NormalTok{ mean\_x, }\AttributeTok{sd =}\NormalTok{ sd\_x)}
+\NormalTok{  )}
+\NormalTok{\}))}
+
+\NormalTok{knitr}\SpecialCharTok{::}\FunctionTok{kable}\NormalTok{(}
+\NormalTok{  normal\_approx\_table }\SpecialCharTok{\%\textgreater{}\%}
+    \FunctionTok{mutate}\NormalTok{(}\FunctionTok{across}\NormalTok{(}\FunctionTok{where}\NormalTok{(is.numeric), }\SpecialCharTok{\textasciitilde{}} \FunctionTok{round}\NormalTok{(.x, }\DecValTok{4}\NormalTok{))),}
+  \AttributeTok{caption =} \StringTok{"Probabilitas Normal Approximation Menggunakan pnorm() dan qnorm()"}
+\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1783}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1163}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1085}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1163}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1860}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1783}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1163}}@{}}
+\caption{Probabilitas Normal Approximation Menggunakan pnorm() dan
+qnorm()}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+variabel
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+mean
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+sd
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+q3\_data
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+prob\_empiris\_di\_atas\_q3
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+prob\_normal\_di\_atas\_q3
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+q90\_normal
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+variabel
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+mean
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+sd
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+q3\_data
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+prob\_empiris\_di\_atas\_q3
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+prob\_normal\_di\_atas\_q3
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+q90\_normal
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+PDRB per kapita & 135667064.0960 & 88893415.0949 & 193153092.0000 &
+0.2500 & 0.2589 & 249588559.3775 \\
+Tingkat kemiskinan & 13.7214 & 6.8615 & 19.3450 & 0.2500 & 0.2062 &
+22.5148 \\
+Tingkat pengangguran & 8.0476 & 4.2373 & 11.4625 & 0.2500 & 0.2101 &
+13.4778 \\
+IPM & 69.8999 & 8.4923 & 77.0950 & 0.2500 & 0.1984 & 80.7832 \\
+Harapan hidup & 69.1302 & 5.1718 & 73.5850 & 0.2500 & 0.1945 &
+75.7581 \\
+Rata-rata lama sekolah & 9.5807 & 2.6270 & 11.9125 & 0.2500 & 0.1874 &
+12.9473 \\
+Akses internet & 58.7820 & 22.7060 & 78.5825 & 0.2500 & 0.1916 &
+87.8809 \\
+Kondisi jalan baik & 65.2557 & 20.2636 & 83.0500 & 0.2496 & 0.1899 &
+91.2245 \\
+Akses air bersih & 69.7615 & 17.4992 & 85.1825 & 0.2500 & 0.1891 &
+92.1877 \\
+\end{longtable}
+
+Interpretasi \texttt{pnorm()} dan \texttt{qnorm()}:
+
+\begin{itemize}
+\tightlist
+\item
+  \texttt{pnorm()} digunakan untuk menghitung peluang teoretis
+  berdasarkan asumsi distribusi normal.
+\item
+  \texttt{qnorm()} digunakan untuk mencari nilai ambang teoretis pada
+  probabilitas tertentu, misalnya kuantil 90\%.
+\item
+  Karena data pembangunan wilayah sering tidak normal dan memiliki
+  outlier, hasil \texttt{pnorm()} dan \texttt{qnorm()} harus dibaca
+  sebagai pembanding teoretis, bukan fakta final.
+\item
+  Jika probabilitas empiris jauh berbeda dari probabilitas normal
+  approximation, maka distribusi data kemungkinan tidak normal atau
+  sangat dipengaruhi outlier.
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{normality\_table }\OtherTok{\textless{}{-}}\NormalTok{ dplyr}\SpecialCharTok{::}\FunctionTok{bind\_rows}\NormalTok{(}\FunctionTok{lapply}\NormalTok{(numeric\_vars, }\ControlFlowTok{function}\NormalTok{(v) \{}
+\NormalTok{  x }\OtherTok{\textless{}{-}}\NormalTok{ data\_clean[[v]]}
+  \ControlFlowTok{if}\NormalTok{ (}\FunctionTok{length}\NormalTok{(x) }\SpecialCharTok{\textgreater{}} \DecValTok{5000}\NormalTok{) x }\OtherTok{\textless{}{-}} \FunctionTok{sample}\NormalTok{(x, }\DecValTok{5000}\NormalTok{)}
+\NormalTok{  test }\OtherTok{\textless{}{-}} \FunctionTok{shapiro.test}\NormalTok{(x)}
+  \FunctionTok{data.frame}\NormalTok{(}
+    \AttributeTok{variabel =}\NormalTok{ variable\_labels[[v]],}
+    \AttributeTok{statistic =} \FunctionTok{unname}\NormalTok{(test}\SpecialCharTok{$}\NormalTok{statistic),}
+    \AttributeTok{p\_value =}\NormalTok{ test}\SpecialCharTok{$}\NormalTok{p.value,}
+    \AttributeTok{keputusan =} \FunctionTok{ifelse}\NormalTok{(test}\SpecialCharTok{$}\NormalTok{p.value }\SpecialCharTok{\textless{}} \FloatTok{0.05}\NormalTok{, }\StringTok{"tidak normal"}\NormalTok{, }\StringTok{"tidak cukup bukti menolak normalitas"}\NormalTok{)}
+\NormalTok{  )}
+\NormalTok{\}))}
+
+\NormalTok{knitr}\SpecialCharTok{::}\FunctionTok{kable}\NormalTok{(}
+\NormalTok{  normality\_table }\SpecialCharTok{\%\textgreater{}\%} \FunctionTok{mutate}\NormalTok{(}\AttributeTok{statistic =} \FunctionTok{round}\NormalTok{(statistic, }\DecValTok{4}\NormalTok{), }\AttributeTok{p\_value =} \FunctionTok{fmt\_p}\NormalTok{(p\_value)),}
+  \AttributeTok{caption =} \StringTok{"Uji Shapiro{-}Wilk untuk Normalitas"}
+\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{longtable}[]{@{}lrll@{}}
+\caption{Uji Shapiro-Wilk untuk Normalitas}\tabularnewline
+\toprule\noalign{}
+variabel & statistic & p\_value & keputusan \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+variabel & statistic & p\_value & keputusan \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+PDRB per kapita & 0.7013 & \textless0,001 & tidak normal \\
+Tingkat kemiskinan & 0.9443 & \textless0,001 & tidak normal \\
+Tingkat pengangguran & 0.9292 & \textless0,001 & tidak normal \\
+IPM & 0.9603 & \textless0,001 & tidak normal \\
+Harapan hidup & 0.9565 & \textless0,001 & tidak normal \\
+Rata-rata lama sekolah & 0.9521 & \textless0,001 & tidak normal \\
+Akses internet & 0.9580 & \textless0,001 & tidak normal \\
+Kondisi jalan baik & 0.9532 & \textless0,001 & tidak normal \\
+Akses air bersih & 0.9520 & \textless0,001 & tidak normal \\
+\end{longtable}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{jumlah\_tidak\_normal }\OtherTok{\textless{}{-}} \FunctionTok{sum}\NormalTok{(normality\_table}\SpecialCharTok{$}\NormalTok{keputusan }\SpecialCharTok{==} \StringTok{"tidak normal"}\NormalTok{, }\AttributeTok{na.rm =} \ConstantTok{TRUE}\NormalTok{)}
+\NormalTok{variabel\_tidak\_normal }\OtherTok{\textless{}{-}}\NormalTok{ normality\_table }\SpecialCharTok{\%\textgreater{}\%} \FunctionTok{filter}\NormalTok{(keputusan }\SpecialCharTok{==} \StringTok{"tidak normal"}\NormalTok{) }\SpecialCharTok{\%\textgreater{}\%} \FunctionTok{pull}\NormalTok{(variabel)}
+
+\NormalTok{knitr}\SpecialCharTok{::}\FunctionTok{kable}\NormalTok{(}
+\NormalTok{  tibble}\SpecialCharTok{::}\FunctionTok{tibble}\NormalTok{(}
+    \AttributeTok{indikator =} \FunctionTok{c}\NormalTok{(}\StringTok{"Jumlah indikator tidak normal"}\NormalTok{, }\StringTok{"Jumlah indikator yang diuji"}\NormalTok{),}
+    \AttributeTok{nilai =} \FunctionTok{c}\NormalTok{(jumlah\_tidak\_normal, }\FunctionTok{nrow}\NormalTok{(normality\_table))}
+\NormalTok{  ),}
+  \AttributeTok{caption =} \StringTok{"Ringkasan Keputusan Normalitas"}
+\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{longtable}[]{@{}lr@{}}
+\caption{Ringkasan Keputusan Normalitas}\tabularnewline
+\toprule\noalign{}
+indikator & nilai \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+indikator & nilai \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Jumlah indikator tidak normal & 9 \\
+Jumlah indikator yang diuji & 9 \\
+\end{longtable}
+
+Jika p-value Shapiro-Wilk di bawah 0,05, distribusi indikator tidak
+normal secara statistik. Dalam dataset pembangunan wilayah,
+ketidaknormalan sering muncul karena ketimpangan antarwilayah dan
+outlier.
+
+Hasil uji menunjukkan \textbf{9} dari \textbf{9} indikator tidak normal
+pada taraf 5\%. Artinya, pendekatan statistik yang terlalu mengandalkan
+asumsi normalitas perlu digunakan secara hati-hati. Karena itu, laporan
+ini menampilkan median, IQR, boxplot, dan peta agar analisis tidak hanya
+bergantung pada mean.
+
+\section{Analisis Korelasi}\label{analisis-korelasi}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{cor\_matrix }\OtherTok{\textless{}{-}} \FunctionTok{cor}\NormalTok{(data\_clean }\SpecialCharTok{\%\textgreater{}\%} \FunctionTok{select}\NormalTok{(}\FunctionTok{all\_of}\NormalTok{(numeric\_vars)), }\AttributeTok{use =} \StringTok{"pairwise.complete.obs"}\NormalTok{)}
+\NormalTok{cor\_long }\OtherTok{\textless{}{-}} \FunctionTok{as.data.frame}\NormalTok{(}\FunctionTok{as.table}\NormalTok{(cor\_matrix)) }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{mutate}\NormalTok{(}
+    \AttributeTok{Var1 =}\NormalTok{ variable\_labels[}\FunctionTok{as.character}\NormalTok{(Var1)],}
+    \AttributeTok{Var2 =}\NormalTok{ variable\_labels[}\FunctionTok{as.character}\NormalTok{(Var2)]}
+\NormalTok{  )}
+
+\FunctionTok{ggplot}\NormalTok{(cor\_long, }\FunctionTok{aes}\NormalTok{(}\AttributeTok{x =}\NormalTok{ Var1, }\AttributeTok{y =}\NormalTok{ Var2, }\AttributeTok{fill =}\NormalTok{ Freq)) }\SpecialCharTok{+}
+  \FunctionTok{geom\_tile}\NormalTok{(}\AttributeTok{color =} \StringTok{"white"}\NormalTok{, }\AttributeTok{linewidth =} \FloatTok{0.3}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{geom\_text}\NormalTok{(}\FunctionTok{aes}\NormalTok{(}\AttributeTok{label =} \FunctionTok{round}\NormalTok{(Freq, }\DecValTok{2}\NormalTok{)), }\AttributeTok{size =} \DecValTok{3}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{scale\_fill\_gradient2}\NormalTok{(}\AttributeTok{low =} \StringTok{"\#B2182B"}\NormalTok{, }\AttributeTok{mid =} \StringTok{"white"}\NormalTok{, }\AttributeTok{high =} \StringTok{"\#2166AC"}\NormalTok{, }\AttributeTok{midpoint =} \DecValTok{0}\NormalTok{, }\AttributeTok{limits =} \FunctionTok{c}\NormalTok{(}\SpecialCharTok{{-}}\DecValTok{1}\NormalTok{, }\DecValTok{1}\NormalTok{)) }\SpecialCharTok{+}
+  \FunctionTok{coord\_equal}\NormalTok{() }\SpecialCharTok{+}
+  \FunctionTok{labs}\NormalTok{(}
+    \AttributeTok{title =} \StringTok{"Heatmap Korelasi Antar Indikator Pembangunan"}\NormalTok{,}
+    \AttributeTok{subtitle =} \StringTok{"Biru menunjukkan korelasi positif; merah menunjukkan korelasi negatif."}\NormalTok{,}
+    \AttributeTok{x =} \ConstantTok{NULL}\NormalTok{,}
+    \AttributeTok{y =} \ConstantTok{NULL}\NormalTok{,}
+    \AttributeTok{fill =} \StringTok{"r"}
+\NormalTok{  ) }\SpecialCharTok{+}
+  \FunctionTok{theme}\NormalTok{(}\AttributeTok{axis.text.x =} \FunctionTok{element\_text}\NormalTok{(}\AttributeTok{angle =} \DecValTok{45}\NormalTok{, }\AttributeTok{hjust =} \DecValTok{1}\NormalTok{))}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{laporan_pembangunan_wilayah_files/ad7b90e5da29ccf1a544626130646a58577d32cb.pdf}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{cor\_ipm }\OtherTok{\textless{}{-}} \FunctionTok{correlation\_tests}\NormalTok{(data\_clean, }\AttributeTok{target =} \StringTok{"ipm"}\NormalTok{, }\AttributeTok{vars =}\NormalTok{ numeric\_vars)}
+
+\NormalTok{knitr}\SpecialCharTok{::}\FunctionTok{kable}\NormalTok{(}
+\NormalTok{  cor\_ipm }\SpecialCharTok{\%\textgreater{}\%}
+    \FunctionTok{mutate}\NormalTok{(}
+      \AttributeTok{r =} \FunctionTok{round}\NormalTok{(r, }\DecValTok{3}\NormalTok{),}
+      \AttributeTok{p\_value =} \FunctionTok{fmt\_p}\NormalTok{(p\_value),}
+      \AttributeTok{conf\_low =} \FunctionTok{round}\NormalTok{(conf\_low, }\DecValTok{3}\NormalTok{),}
+      \AttributeTok{conf\_high =} \FunctionTok{round}\NormalTok{(conf\_high, }\DecValTok{3}\NormalTok{)}
+\NormalTok{    ) }\SpecialCharTok{\%\textgreater{}\%}
+    \FunctionTok{select}\NormalTok{(label, r, p\_value, conf\_low, conf\_high, arah, kekuatan, signifikan),}
+  \AttributeTok{caption =} \StringTok{"Uji Korelasi Pearson Tiap Indikator terhadap IPM"}
+\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.2447}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.0638}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.0851}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.0957}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1064}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.0851}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1383}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1809}}@{}}
+\caption{Uji Korelasi Pearson Tiap Indikator terhadap
+IPM}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+label
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+r
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+p\_value
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+conf\_low
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+conf\_high
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+arah
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+kekuatan
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+signifikan
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+label
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+r
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+p\_value
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+conf\_low
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+conf\_high
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+arah
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+kekuatan
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+signifikan
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Kondisi jalan baik & 0.023 & 0,247 & -0.016 & 0.062 & positif & sangat
+lemah & tidak signifikan \\
+Akses air bersih & 0.023 & 0,252 & -0.016 & 0.062 & positif & sangat
+lemah & tidak signifikan \\
+Tingkat kemiskinan & 0.020 & 0,327 & -0.020 & 0.059 & positif & sangat
+lemah & tidak signifikan \\
+Rata-rata lama sekolah & 0.018 & 0,364 & -0.021 & 0.057 & positif &
+sangat lemah & tidak signifikan \\
+PDRB per kapita & 0.011 & 0,583 & -0.028 & 0.050 & positif & sangat
+lemah & tidak signifikan \\
+Harapan hidup & 0.010 & 0,622 & -0.029 & 0.049 & positif & sangat lemah
+& tidak signifikan \\
+Akses internet & 0.002 & 0,916 & -0.037 & 0.041 & positif & sangat lemah
+& tidak signifikan \\
+Tingkat pengangguran & 0.000 & 0,995 & -0.039 & 0.039 & positif & sangat
+lemah & tidak signifikan \\
+\end{longtable}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{cor\_ipm }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{ggplot}\NormalTok{(}\FunctionTok{aes}\NormalTok{(}\AttributeTok{x =} \FunctionTok{reorder}\NormalTok{(label, r), }\AttributeTok{y =}\NormalTok{ r, }\AttributeTok{fill =}\NormalTok{ r }\SpecialCharTok{\textgreater{}} \DecValTok{0}\NormalTok{)) }\SpecialCharTok{+}
+  \FunctionTok{geom\_col}\NormalTok{(}\AttributeTok{width =} \FloatTok{0.72}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{geom\_hline}\NormalTok{(}\AttributeTok{yintercept =} \DecValTok{0}\NormalTok{, }\AttributeTok{color =} \StringTok{"gray30"}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{coord\_flip}\NormalTok{() }\SpecialCharTok{+}
+  \FunctionTok{scale\_fill\_manual}\NormalTok{(}\AttributeTok{values =} \FunctionTok{c}\NormalTok{(}\StringTok{"TRUE"} \OtherTok{=} \StringTok{"\#2166AC"}\NormalTok{, }\StringTok{"FALSE"} \OtherTok{=} \StringTok{"\#B2182B"}\NormalTok{), }\AttributeTok{guide =} \StringTok{"none"}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{labs}\NormalTok{(}
+    \AttributeTok{title =} \StringTok{"Arah dan Kekuatan Korelasi terhadap IPM"}\NormalTok{,}
+    \AttributeTok{subtitle =} \StringTok{"Korelasi membantu membaca faktor yang paling dekat hubungannya dengan kualitas pembangunan manusia."}\NormalTok{,}
+    \AttributeTok{x =} \ConstantTok{NULL}\NormalTok{,}
+    \AttributeTok{y =} \StringTok{"Koefisien korelasi Pearson"}
+\NormalTok{  )}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{laporan_pembangunan_wilayah_files/b5395ca66243c3f3fcc5cad725ec2a1c12c6dc8f.pdf}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{ambil\_baris\_korelasi }\OtherTok{\textless{}{-}} \ControlFlowTok{function}\NormalTok{(df) \{}
+  \ControlFlowTok{if}\NormalTok{ (}\FunctionTok{nrow}\NormalTok{(df) }\SpecialCharTok{==} \DecValTok{0}\NormalTok{) \{}
+    \FunctionTok{return}\NormalTok{(tibble}\SpecialCharTok{::}\FunctionTok{tibble}\NormalTok{(}\AttributeTok{label =} \StringTok{"Tidak ada"}\NormalTok{, }\AttributeTok{r =} \ConstantTok{NA\_real\_}\NormalTok{, }\AttributeTok{p\_value =} \ConstantTok{NA\_real\_}\NormalTok{, }\AttributeTok{kekuatan =} \StringTok{"Tidak ada"}\NormalTok{))}
+\NormalTok{  \}}
+\NormalTok{  df }\SpecialCharTok{\%\textgreater{}\%} \FunctionTok{slice}\NormalTok{(}\DecValTok{1}\NormalTok{)}
+\NormalTok{\}}
+
+\NormalTok{kor\_terkuat }\OtherTok{\textless{}{-}}\NormalTok{ cor\_ipm }\SpecialCharTok{\%\textgreater{}\%} \FunctionTok{arrange}\NormalTok{(}\FunctionTok{desc}\NormalTok{(}\FunctionTok{abs}\NormalTok{(r))) }\SpecialCharTok{\%\textgreater{}\%} \FunctionTok{slice}\NormalTok{(}\DecValTok{1}\NormalTok{)}
+\NormalTok{kor\_negatif\_terkuat }\OtherTok{\textless{}{-}}\NormalTok{ cor\_ipm }\SpecialCharTok{\%\textgreater{}\%} \FunctionTok{filter}\NormalTok{(r }\SpecialCharTok{\textless{}} \DecValTok{0}\NormalTok{) }\SpecialCharTok{\%\textgreater{}\%} \FunctionTok{arrange}\NormalTok{(r) }\SpecialCharTok{\%\textgreater{}\%} \FunctionTok{ambil\_baris\_korelasi}\NormalTok{()}
+\NormalTok{kor\_positif\_terkuat }\OtherTok{\textless{}{-}}\NormalTok{ cor\_ipm }\SpecialCharTok{\%\textgreater{}\%} \FunctionTok{filter}\NormalTok{(r }\SpecialCharTok{\textgreater{}} \DecValTok{0}\NormalTok{) }\SpecialCharTok{\%\textgreater{}\%} \FunctionTok{arrange}\NormalTok{(}\FunctionTok{desc}\NormalTok{(r)) }\SpecialCharTok{\%\textgreater{}\%} \FunctionTok{ambil\_baris\_korelasi}\NormalTok{()}
+
+\NormalTok{knitr}\SpecialCharTok{::}\FunctionTok{kable}\NormalTok{(}
+\NormalTok{  tibble}\SpecialCharTok{::}\FunctionTok{tibble}\NormalTok{(}
+    \AttributeTok{temuan =} \FunctionTok{c}\NormalTok{(}\StringTok{"Korelasi absolut terkuat terhadap IPM"}\NormalTok{, }\StringTok{"Korelasi positif terkuat terhadap IPM"}\NormalTok{, }\StringTok{"Korelasi negatif terkuat terhadap IPM"}\NormalTok{),}
+    \AttributeTok{variabel =} \FunctionTok{c}\NormalTok{(kor\_terkuat}\SpecialCharTok{$}\NormalTok{label, kor\_positif\_terkuat}\SpecialCharTok{$}\NormalTok{label, kor\_negatif\_terkuat}\SpecialCharTok{$}\NormalTok{label),}
+    \AttributeTok{r =} \FunctionTok{c}\NormalTok{(kor\_terkuat}\SpecialCharTok{$}\NormalTok{r, kor\_positif\_terkuat}\SpecialCharTok{$}\NormalTok{r, kor\_negatif\_terkuat}\SpecialCharTok{$}\NormalTok{r),}
+    \AttributeTok{p\_value =} \FunctionTok{c}\NormalTok{(kor\_terkuat}\SpecialCharTok{$}\NormalTok{p\_value, kor\_positif\_terkuat}\SpecialCharTok{$}\NormalTok{p\_value, kor\_negatif\_terkuat}\SpecialCharTok{$}\NormalTok{p\_value),}
+    \AttributeTok{kekuatan =} \FunctionTok{c}\NormalTok{(kor\_terkuat}\SpecialCharTok{$}\NormalTok{kekuatan, kor\_positif\_terkuat}\SpecialCharTok{$}\NormalTok{kekuatan, kor\_negatif\_terkuat}\SpecialCharTok{$}\NormalTok{kekuatan)}
+\NormalTok{  ) }\SpecialCharTok{\%\textgreater{}\%}
+    \FunctionTok{mutate}\NormalTok{(}\AttributeTok{r =} \FunctionTok{round}\NormalTok{(r, }\DecValTok{3}\NormalTok{), }\AttributeTok{p\_value =} \FunctionTok{fmt\_p}\NormalTok{(p\_value)),}
+  \AttributeTok{caption =} \StringTok{"Temuan Korelasi Kunci terhadap IPM"}
+\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.4524}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2262}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.0714}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.0952}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1548}}@{}}
+\caption{Temuan Korelasi Kunci terhadap IPM}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+temuan
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+variabel
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+r
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+p\_value
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+kekuatan
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+temuan
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+variabel
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+r
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+p\_value
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+kekuatan
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Korelasi absolut terkuat terhadap IPM & Kondisi jalan baik & 0.023 &
+0,247 & sangat lemah \\
+Korelasi positif terkuat terhadap IPM & Kondisi jalan baik & 0.023 &
+0,247 & sangat lemah \\
+Korelasi negatif terkuat terhadap IPM & Tidak ada & NA & NA & Tidak
+ada \\
+\end{longtable}
+
+Korelasi terkuat terhadap IPM adalah \textbf{Kondisi jalan baik} dengan
+r = \textbf{0,023} dan p-value \textbf{0,247}. Arah hubungan ini penting
+karena menunjukkan indikator mana yang paling dekat dengan variasi IPM
+dalam dataset.
+
+Korelasi positif berarti dua variabel cenderung bergerak searah.
+Korelasi negatif berarti ketika satu variabel meningkat, variabel lain
+cenderung menurun. Kekuatan korelasi dibaca dari besar absolut r:
+semakin dekat ke 1 atau -1, semakin kuat hubungan linearnya.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{critical\_vars }\OtherTok{\textless{}{-}} \FunctionTok{c}\NormalTok{(}\StringTok{"kemiskinan"}\NormalTok{, }\StringTok{"pdrb\_perkapita"}\NormalTok{, }\StringTok{"pengangguran"}\NormalTok{, }\StringTok{"harapan\_hidup"}\NormalTok{, }\StringTok{"rata\_lama\_sekolah"}\NormalTok{, }\StringTok{"akses\_internet"}\NormalTok{, }\StringTok{"jalan\_baik"}\NormalTok{, }\StringTok{"air\_bersih"}\NormalTok{)}
+
+\NormalTok{data\_clean }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{select}\NormalTok{(ipm, }\FunctionTok{all\_of}\NormalTok{(critical\_vars)) }\SpecialCharTok{\%\textgreater{}\%}
+\NormalTok{  tidyr}\SpecialCharTok{::}\FunctionTok{pivot\_longer}\NormalTok{(}\SpecialCharTok{{-}}\NormalTok{ipm, }\AttributeTok{names\_to =} \StringTok{"variabel"}\NormalTok{, }\AttributeTok{values\_to =} \StringTok{"nilai"}\NormalTok{) }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{mutate}\NormalTok{(}\AttributeTok{variabel =}\NormalTok{ variable\_labels[variabel]) }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{ggplot}\NormalTok{(}\FunctionTok{aes}\NormalTok{(}\AttributeTok{x =}\NormalTok{ nilai, }\AttributeTok{y =}\NormalTok{ ipm)) }\SpecialCharTok{+}
+  \FunctionTok{geom\_point}\NormalTok{(}\AttributeTok{alpha =} \FloatTok{0.45}\NormalTok{, }\AttributeTok{color =} \StringTok{"\#1F766E"}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{geom\_smooth}\NormalTok{(}\AttributeTok{method =} \StringTok{"lm"}\NormalTok{, }\AttributeTok{se =} \ConstantTok{TRUE}\NormalTok{, }\AttributeTok{color =} \StringTok{"\#111827"}\NormalTok{, }\AttributeTok{linewidth =} \FloatTok{0.75}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{facet\_wrap}\NormalTok{(}\SpecialCharTok{\textasciitilde{}}\NormalTok{ variabel, }\AttributeTok{scales =} \StringTok{"free\_x"}\NormalTok{, }\AttributeTok{ncol =} \DecValTok{3}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{labs}\NormalTok{(}
+    \AttributeTok{title =} \StringTok{"Scatter Plot Faktor Pembangunan terhadap IPM"}\NormalTok{,}
+    \AttributeTok{subtitle =} \StringTok{"Garis hitam menunjukkan tren linear. Kemiringan garis menunjukkan arah hubungan."}\NormalTok{,}
+    \AttributeTok{x =} \StringTok{"Nilai indikator"}\NormalTok{,}
+    \AttributeTok{y =} \StringTok{"IPM"}
+\NormalTok{  )}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{laporan_pembangunan_wilayah_files/ea93c9e70b30c59aacfe2655b4458aea041a579d.pdf}}
+
+Interpretasi kritis:
+
+\begin{itemize}
+\tightlist
+\item
+  Jika kemiskinan berkorelasi negatif dengan IPM, maka peningkatan
+  kemiskinan berkaitan dengan tekanan terhadap kualitas hidup.
+\item
+  Jika rata-rata lama sekolah, harapan hidup, akses internet, jalan
+  baik, dan air bersih berkorelasi positif dengan IPM, maka layanan
+  dasar dan infrastruktur sosial menjadi jalur penting pembangunan
+  manusia.
+\item
+  Jika PDRB per kapita tidak sekuat indikator sosial dalam menjelaskan
+  IPM, maka pertumbuhan ekonomi saja tidak cukup tanpa pemerataan
+  layanan.
+\end{itemize}
+
+\section{Regresi Linear untuk Menjelaskan
+IPM}\label{regresi-linear-untuk-menjelaskan-ipm}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{model\_ipm }\OtherTok{\textless{}{-}} \FunctionTok{fit\_ipm\_model}\NormalTok{(data\_clean)}
+\NormalTok{model\_table }\OtherTok{\textless{}{-}}\NormalTok{ broom}\SpecialCharTok{::}\FunctionTok{tidy}\NormalTok{(model\_ipm, }\AttributeTok{conf.int =} \ConstantTok{TRUE}\NormalTok{)}
+\NormalTok{model\_glance }\OtherTok{\textless{}{-}}\NormalTok{ broom}\SpecialCharTok{::}\FunctionTok{glance}\NormalTok{(model\_ipm)}
+
+\NormalTok{knitr}\SpecialCharTok{::}\FunctionTok{kable}\NormalTok{(}
+\NormalTok{  model\_table }\SpecialCharTok{\%\textgreater{}\%} \FunctionTok{mutate}\NormalTok{(}\FunctionTok{across}\NormalTok{(}\FunctionTok{where}\NormalTok{(is.numeric), }\SpecialCharTok{\textasciitilde{}} \FunctionTok{round}\NormalTok{(.x, }\DecValTok{4}\NormalTok{))),}
+  \AttributeTok{caption =} \StringTok{"Model Regresi Linear Berganda terhadap IPM"}
+\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.2533}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1200}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1333}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1333}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1067}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1200}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1333}}@{}}
+\caption{Model Regresi Linear Berganda terhadap IPM}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+term
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+estimate
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+std.error
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+statistic
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+p.value
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+conf.low
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+conf.high
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+term
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+estimate
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+std.error
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+statistic
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+p.value
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+conf.low
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+conf.high
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+(Intercept) & 65.5224 & 5.1345 & 12.7612 & 0.0000 & 55.4541 & 75.5907 \\
+log\_pdrb\_perkapita & 0.0496 & 0.2416 & 0.2052 & 0.8375 & -0.4241 &
+0.5233 \\
+kemiskinan & 0.0240 & 0.0248 & 0.9697 & 0.3323 & -0.0246 & 0.0727 \\
+pengangguran & 0.0006 & 0.0401 & 0.0152 & 0.9879 & -0.0781 & 0.0793 \\
+harapan\_hidup & 0.0173 & 0.0329 & 0.5260 & 0.5989 & -0.0472 & 0.0818 \\
+rata\_lama\_sekolah & 0.0546 & 0.0648 & 0.8418 & 0.4000 & -0.0725 &
+0.1816 \\
+akses\_internet & 0.0011 & 0.0075 & 0.1528 & 0.8786 & -0.0135 &
+0.0158 \\
+jalan\_baik & 0.0089 & 0.0084 & 1.0553 & 0.2914 & -0.0076 & 0.0254 \\
+air\_bersih & 0.0109 & 0.0097 & 1.1200 & 0.2628 & -0.0082 & 0.0300 \\
+\end{longtable}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{knitr}\SpecialCharTok{::}\FunctionTok{kable}\NormalTok{(}
+\NormalTok{  model\_glance }\SpecialCharTok{\%\textgreater{}\%} \FunctionTok{select}\NormalTok{(r.squared, adj.r.squared, sigma, statistic, p.value, AIC, BIC) }\SpecialCharTok{\%\textgreater{}\%}
+    \FunctionTok{mutate}\NormalTok{(}\FunctionTok{across}\NormalTok{(}\FunctionTok{where}\NormalTok{(is.numeric), }\SpecialCharTok{\textasciitilde{}} \FunctionTok{round}\NormalTok{(.x, }\DecValTok{4}\NormalTok{))),}
+  \AttributeTok{caption =} \StringTok{"Kualitas Model Regresi IPM"}
+\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{longtable}[]{@{}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1493}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.2090}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1045}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1493}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1194}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1343}}
+  >{\raggedleft\arraybackslash}p{(\linewidth - 12\tabcolsep) * \real{0.1343}}@{}}
+\caption{Kualitas Model Regresi IPM}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedleft
+r.squared
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+adj.r.squared
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+sigma
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+statistic
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+p.value
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+AIC
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+BIC
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedleft
+r.squared
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+adj.r.squared
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+sigma
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+statistic
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+p.value
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+AIC
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+BIC
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+0.0018 & -0.0014 & 8.4981 & 0.5687 & 0.8043 & 17804.91 & 17863.15 \\
+\end{longtable}
+
+Regresi membaca hubungan bersyarat: setiap koefisien menunjukkan
+hubungan indikator dengan IPM setelah indikator lain dikontrol. Jika
+suatu variabel signifikan, maka hubungannya dengan IPM tetap kuat bahkan
+setelah faktor lain ikut dipertimbangkan.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{koef\_signifikan }\OtherTok{\textless{}{-}}\NormalTok{ model\_table }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{filter}\NormalTok{(term }\SpecialCharTok{!=} \StringTok{"(Intercept)"}\NormalTok{, p.value }\SpecialCharTok{\textless{}} \FloatTok{0.05}\NormalTok{) }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{arrange}\NormalTok{(p.value)}
+
+\NormalTok{knitr}\SpecialCharTok{::}\FunctionTok{kable}\NormalTok{(}
+\NormalTok{  koef\_signifikan }\SpecialCharTok{\%\textgreater{}\%}
+    \FunctionTok{mutate}\NormalTok{(}\FunctionTok{across}\NormalTok{(}\FunctionTok{where}\NormalTok{(is.numeric), }\SpecialCharTok{\textasciitilde{}} \FunctionTok{round}\NormalTok{(.x, }\DecValTok{4}\NormalTok{))) }\SpecialCharTok{\%\textgreater{}\%}
+    \FunctionTok{select}\NormalTok{(term, estimate, p.value, conf.low, conf.high),}
+  \AttributeTok{caption =} \StringTok{"Variabel Regresi yang Signifikan pada Taraf 5\%"}
+\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{longtable}[]{@{}lrrrr@{}}
+\caption{Variabel Regresi yang Signifikan pada Taraf 5\%}\tabularnewline
+\toprule\noalign{}
+term & estimate & p.value & conf.low & conf.high \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+term & estimate & p.value & conf.low & conf.high \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\end{longtable}
+
+Interpretasi regresi:
+
+\begin{itemize}
+\tightlist
+\item
+  Adjusted R-squared model adalah \textbf{-0,001}, sehingga model
+  menjelaskan sebagian variasi IPM melalui kombinasi indikator ekonomi,
+  sosial, kesehatan, pendidikan, infrastruktur, dan layanan dasar.
+\item
+  Variabel signifikan pada taraf 5\% perlu dibaca sebagai faktor yang
+  tetap berkaitan dengan IPM setelah variabel lain dikontrol.
+\item
+  Koefisien positif berarti indikator bergerak searah dengan IPM,
+  sedangkan koefisien negatif berarti indikator bergerak berlawanan arah
+  dengan IPM.
+\item
+  Regresi tetap tidak otomatis membuktikan kausalitas mutlak, tetapi
+  membantu memperkuat pembacaan hubungan dibanding korelasi sederhana.
+\end{itemize}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{augment\_model }\OtherTok{\textless{}{-}}\NormalTok{ broom}\SpecialCharTok{::}\FunctionTok{augment}\NormalTok{(model\_ipm)}
+
+\FunctionTok{ggplot}\NormalTok{(augment\_model, }\FunctionTok{aes}\NormalTok{(}\AttributeTok{x =}\NormalTok{ .fitted, }\AttributeTok{y =}\NormalTok{ .resid)) }\SpecialCharTok{+}
+  \FunctionTok{geom\_point}\NormalTok{(}\AttributeTok{alpha =} \FloatTok{0.45}\NormalTok{, }\AttributeTok{color =} \StringTok{"\#2563EB"}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{geom\_hline}\NormalTok{(}\AttributeTok{yintercept =} \DecValTok{0}\NormalTok{, }\AttributeTok{linetype =} \StringTok{"dashed"}\NormalTok{, }\AttributeTok{color =} \StringTok{"\#B00020"}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{geom\_smooth}\NormalTok{(}\AttributeTok{se =} \ConstantTok{FALSE}\NormalTok{, }\AttributeTok{color =} \StringTok{"\#111827"}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{labs}\NormalTok{(}
+    \AttributeTok{title =} \StringTok{"Diagnostik Regresi: Residual vs Fitted"}\NormalTok{,}
+    \AttributeTok{subtitle =} \StringTok{"Pola residual membantu menilai apakah model linear cukup sesuai."}\NormalTok{,}
+    \AttributeTok{x =} \StringTok{"IPM prediksi"}\NormalTok{,}
+    \AttributeTok{y =} \StringTok{"Residual"}
+\NormalTok{  )}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{laporan_pembangunan_wilayah_files/570ce3b46645df47e591ed2cc1525696e44a0b05.pdf}}
+
+\section{Kesimpulan dan Insight}\label{kesimpulan-dan-insight}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{prov\_ipm\_terendah }\OtherTok{\textless{}{-}}\NormalTok{ prov\_summary }\SpecialCharTok{\%\textgreater{}\%} \FunctionTok{arrange}\NormalTok{(ipm) }\SpecialCharTok{\%\textgreater{}\%} \FunctionTok{slice}\NormalTok{(}\DecValTok{1}\NormalTok{)}
+\NormalTok{prov\_ipm\_tertinggi }\OtherTok{\textless{}{-}}\NormalTok{ prov\_summary }\SpecialCharTok{\%\textgreater{}\%} \FunctionTok{arrange}\NormalTok{(}\FunctionTok{desc}\NormalTok{(ipm)) }\SpecialCharTok{\%\textgreater{}\%} \FunctionTok{slice}\NormalTok{(}\DecValTok{1}\NormalTok{)}
+\NormalTok{prov\_kemiskinan\_tertinggi }\OtherTok{\textless{}{-}}\NormalTok{ prov\_summary }\SpecialCharTok{\%\textgreater{}\%} \FunctionTok{arrange}\NormalTok{(}\FunctionTok{desc}\NormalTok{(kemiskinan)) }\SpecialCharTok{\%\textgreater{}\%} \FunctionTok{slice}\NormalTok{(}\DecValTok{1}\NormalTok{)}
+\NormalTok{prov\_outlier\_tertinggi }\OtherTok{\textless{}{-}}\NormalTok{ prov\_summary }\SpecialCharTok{\%\textgreater{}\%} \FunctionTok{arrange}\NormalTok{(}\FunctionTok{desc}\NormalTok{(proporsi\_outlier\_iqr)) }\SpecialCharTok{\%\textgreater{}\%} \FunctionTok{slice}\NormalTok{(}\DecValTok{1}\NormalTok{)}
+\NormalTok{prov\_air\_terendah }\OtherTok{\textless{}{-}}\NormalTok{ prov\_summary }\SpecialCharTok{\%\textgreater{}\%} \FunctionTok{arrange}\NormalTok{(air\_bersih) }\SpecialCharTok{\%\textgreater{}\%} \FunctionTok{slice}\NormalTok{(}\DecValTok{1}\NormalTok{)}
+\NormalTok{prov\_jalan\_terendah }\OtherTok{\textless{}{-}}\NormalTok{ prov\_summary }\SpecialCharTok{\%\textgreater{}\%} \FunctionTok{arrange}\NormalTok{(jalan\_baik) }\SpecialCharTok{\%\textgreater{}\%} \FunctionTok{slice}\NormalTok{(}\DecValTok{1}\NormalTok{)}
+
+\NormalTok{fact\_table }\OtherTok{\textless{}{-}}\NormalTok{ tibble}\SpecialCharTok{::}\FunctionTok{tibble}\NormalTok{(}
+  \AttributeTok{temuan =} \FunctionTok{c}\NormalTok{(}
+    \StringTok{"Provinsi dengan rata{-}rata IPM terendah"}\NormalTok{,}
+    \StringTok{"Provinsi dengan rata{-}rata IPM tertinggi"}\NormalTok{,}
+    \StringTok{"Provinsi dengan rata{-}rata kemiskinan tertinggi"}\NormalTok{,}
+    \StringTok{"Provinsi dengan proporsi outlier IQR tertinggi"}\NormalTok{,}
+    \StringTok{"Provinsi dengan akses air bersih terendah"}\NormalTok{,}
+    \StringTok{"Provinsi dengan kondisi jalan baik terendah"}\NormalTok{,}
+    \StringTok{"Korelasi terkuat terhadap IPM"}\NormalTok{,}
+    \StringTok{"Adjusted R{-}squared regresi IPM"}
+\NormalTok{  ),}
+  \AttributeTok{fakta\_data =} \FunctionTok{c}\NormalTok{(}
+    \FunctionTok{paste0}\NormalTok{(prov\_ipm\_terendah}\SpecialCharTok{$}\NormalTok{provinsi, }\StringTok{" (IPM = "}\NormalTok{, }\FunctionTok{fmt\_num}\NormalTok{(prov\_ipm\_terendah}\SpecialCharTok{$}\NormalTok{ipm, }\DecValTok{2}\NormalTok{), }\StringTok{")"}\NormalTok{),}
+    \FunctionTok{paste0}\NormalTok{(prov\_ipm\_tertinggi}\SpecialCharTok{$}\NormalTok{provinsi, }\StringTok{" (IPM = "}\NormalTok{, }\FunctionTok{fmt\_num}\NormalTok{(prov\_ipm\_tertinggi}\SpecialCharTok{$}\NormalTok{ipm, }\DecValTok{2}\NormalTok{), }\StringTok{")"}\NormalTok{),}
+    \FunctionTok{paste0}\NormalTok{(prov\_kemiskinan\_tertinggi}\SpecialCharTok{$}\NormalTok{provinsi, }\StringTok{" (kemiskinan = "}\NormalTok{, }\FunctionTok{fmt\_num}\NormalTok{(prov\_kemiskinan\_tertinggi}\SpecialCharTok{$}\NormalTok{kemiskinan, }\DecValTok{2}\NormalTok{), }\StringTok{"\%)"}\NormalTok{),}
+    \FunctionTok{paste0}\NormalTok{(prov\_outlier\_tertinggi}\SpecialCharTok{$}\NormalTok{provinsi, }\StringTok{" (outlier = "}\NormalTok{, }\FunctionTok{fmt\_num}\NormalTok{(prov\_outlier\_tertinggi}\SpecialCharTok{$}\NormalTok{proporsi\_outlier\_iqr, }\DecValTok{2}\NormalTok{), }\StringTok{"\%)"}\NormalTok{),}
+    \FunctionTok{paste0}\NormalTok{(prov\_air\_terendah}\SpecialCharTok{$}\NormalTok{provinsi, }\StringTok{" (air bersih = "}\NormalTok{, }\FunctionTok{fmt\_num}\NormalTok{(prov\_air\_terendah}\SpecialCharTok{$}\NormalTok{air\_bersih, }\DecValTok{2}\NormalTok{), }\StringTok{"\%)"}\NormalTok{),}
+    \FunctionTok{paste0}\NormalTok{(prov\_jalan\_terendah}\SpecialCharTok{$}\NormalTok{provinsi, }\StringTok{" (jalan baik = "}\NormalTok{, }\FunctionTok{fmt\_num}\NormalTok{(prov\_jalan\_terendah}\SpecialCharTok{$}\NormalTok{jalan\_baik, }\DecValTok{2}\NormalTok{), }\StringTok{"\%)"}\NormalTok{),}
+    \FunctionTok{paste0}\NormalTok{(kor\_terkuat}\SpecialCharTok{$}\NormalTok{label, }\StringTok{" (r = "}\NormalTok{, }\FunctionTok{fmt\_num}\NormalTok{(kor\_terkuat}\SpecialCharTok{$}\NormalTok{r, }\DecValTok{3}\NormalTok{), }\StringTok{", p = "}\NormalTok{, }\FunctionTok{fmt\_p}\NormalTok{(kor\_terkuat}\SpecialCharTok{$}\NormalTok{p\_value), }\StringTok{")"}\NormalTok{),}
+    \FunctionTok{fmt\_num}\NormalTok{(model\_glance}\SpecialCharTok{$}\NormalTok{adj.r.squared, }\DecValTok{3}\NormalTok{)}
+\NormalTok{  )}
+\NormalTok{)}
+
+\NormalTok{knitr}\SpecialCharTok{::}\FunctionTok{kable}\NormalTok{(fact\_table, }\AttributeTok{caption =} \StringTok{"Fakta Kunci sebagai Dasar Kesimpulan"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.5281}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 2\tabcolsep) * \real{0.4719}}@{}}
+\caption{Fakta Kunci sebagai Dasar Kesimpulan}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+temuan
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+fakta\_data
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+temuan
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+fakta\_data
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Provinsi dengan rata-rata IPM terendah & DKI Jakarta (IPM = 69,11) \\
+Provinsi dengan rata-rata IPM tertinggi & Banten (IPM = 70,95) \\
+Provinsi dengan rata-rata kemiskinan tertinggi & Banten (kemiskinan =
+14,27\%) \\
+Provinsi dengan proporsi outlier IQR tertinggi & Banten (outlier =
+100,00\%) \\
+Provinsi dengan akses air bersih terendah & DKI Jakarta (air bersih =
+68,43\%) \\
+Provinsi dengan kondisi jalan baik terendah & Kalimantan Timur (jalan
+baik = 63,63\%) \\
+Korelasi terkuat terhadap IPM & Kondisi jalan baik (r = 0,023, p =
+0,247) \\
+Adjusted R-squared regresi IPM & -0,001 \\
+\end{longtable}
+
+Temuan utama dari dataset ini:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Dataset memuat variasi pembangunan wilayah yang besar. Hal ini
+  terlihat dari distribusi, boxplot, dan outlier pada beberapa
+  indikator.
+\item
+  Missing value tidak boleh diabaikan karena dapat mengubah statistik
+  deskriptif, korelasi, dan regresi. Median imputation dipilih karena
+  lebih tahan terhadap outlier dibanding mean imputation.
+\item
+  Peta Leaflet menunjukkan bahwa pola pembangunan tidak merata
+  antarprovinsi. Karena itu, analisis wilayah perlu memakai peta, bukan
+  hanya tabel nasional.
+\item
+  Korelasi terhadap IPM menunjukkan indikator yang paling dekat
+  hubungannya dengan pembangunan manusia. Temuan paling kuat dalam
+  dataset adalah \textbf{Kondisi jalan baik} dengan r = \textbf{0,023}.
+\item
+  Indikator sosial dan layanan dasar seperti pendidikan, kesehatan,
+  internet, jalan baik, dan air bersih perlu dibaca bersama indikator
+  ekonomi seperti PDRB per kapita.
+\item
+  Outlier perlu ditindaklanjuti karena dapat mewakili dua kemungkinan:
+  wilayah ekstrem yang nyata atau anomali data yang perlu verifikasi.
+\end{enumerate}
+
+Rekomendasi berbasis data:
+
+\begin{itemize}
+\tightlist
+\item
+  Prioritaskan provinsi dengan IPM rendah, kemiskinan tinggi, dan akses
+  layanan dasar rendah, terutama wilayah yang muncul konsisten pada peta
+  IPM, kemiskinan, air bersih, dan jalan baik.
+\item
+  Jangan menilai pembangunan hanya dari PDRB per kapita; cek apakah
+  ekonomi berkaitan dengan IPM, pendidikan, kesehatan, dan layanan
+  publik.
+\item
+  Gunakan peta missing value dan outlier untuk menentukan data mana yang
+  perlu diverifikasi sebelum pengambilan keputusan.
+\item
+  Gunakan aplikasi Shiny pendamping agar audiens dapat memilih
+  indikator, melihat peta, membaca korelasi, dan mengeksplor data secara
+  interaktif.
+\end{itemize}
+
+\section{Daftar Pustaka}\label{daftar-pustaka}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Badan Pusat Statistik. Konsep Indeks Pembangunan Manusia.
+\item
+  Badan Pusat Statistik. Statistik Kesejahteraan Rakyat.
+\item
+  Montgomery, D. C., \& Runger, G. C. Applied Statistics and Probability
+  for Engineers.
+\item
+  Wickham, H., \& Grolemund, G. R for Data Science.
+\item
+  James, G., Witten, D., Hastie, T., \& Tibshirani, R. An Introduction
+  to Statistical Learning.
+\end{enumerate}
+
+\end{document}

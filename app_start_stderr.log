@@ -1,0 +1,33 @@
+Loading required package: shiny
+
+Attaching package: 'dplyr'
+
+The following objects are masked from 'package:stats':
+
+    filter, lag
+
+The following objects are masked from 'package:base':
+
+    intersect, setdiff, setequal, union
+
+
+Attaching package: 'scales'
+
+The following object is masked from 'package:readr':
+
+    col_factor
+
+Linking to GEOS 3.14.1, GDAL 3.12.1, PROJ 9.7.1; sf_use_s2() is TRUE
+
+Attaching package: 'bslib'
+
+The following object is masked from 'package:broom':
+
+    bootstrap
+
+The following object is masked from 'package:utils':
+
+    page
+
+
+Listening on http://127.0.0.1:3838

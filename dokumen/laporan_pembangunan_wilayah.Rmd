@@ -1,0 +1,1223 @@
+---
+title: "Laporan Analisis Data Pembangunan Wilayah Indonesia"
+author: "Misael Christopher Haryanto"
+date: "`r format(Sys.Date(), '%d %B %Y')`"
+output:
+  html_document:
+    toc: true
+    toc_depth: 3
+    number_sections: true
+    theme: cosmo
+    df_print: paged
+  pdf_document:
+    toc: true
+    toc_depth: '3'
+    number_sections: true
+    latex_engine: xelatex
+header-includes:
+  - \usepackage{fontspec}
+  - \setmainfont{Georgia}
+  - \usepackage{titlesec}
+  - \titleformat{\section}{\normalfont\Large\bfseries}{\thesection}{1em}{}
+  - \titleformat{\subsection}{\normalfont\large\bfseries}{\thesubsection}{1em}{}
+  - \titleformat{\subsubsection}{\normalfont\normalsize\bfseries}{\thesubsubsection}{1em}{}
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(
+  echo = TRUE,
+  warning = FALSE,
+  message = FALSE,
+  fig.width = 11,
+  fig.height = 6.5,
+  dpi = 120
+)
+
+root_dir <- normalizePath(file.path(getwd(), ".."), winslash = "/", mustWork = FALSE)
+if (!file.exists(file.path(root_dir, "script", "analisis_pembangunan_wilayah.R"))) {
+  root_dir <- normalizePath("C:/Users/LENOVO/Downloads/probstat_J0403251052", winslash = "/", mustWork = TRUE)
+}
+
+source(file.path(root_dir, "script", "analisis_pembangunan_wilayah.R"), encoding = "UTF-8")
+
+knitr::opts_chunk$set(fig.path = file.path(root_dir, "gambar", "laporan-"))
+
+data_path <- file.path(root_dir, "dataset", "pembangunan_wilayah_missing_outlier.csv")
+map_path <- file.path(root_dir, "dataset", "peta_indonesia_38_provinsi.geojson")
+
+analysis <- prepare_analysis_data(data_path)
+data_raw <- analysis$raw
+data_clean <- analysis$clean
+missing_report <- analysis$missing_report
+outlier_thresholds <- analysis$outlier_thresholds
+
+prov_summary <- province_summary(data_clean)
+indo_map <- load_indonesia_map(map_path)
+map_joined <- indo_map %>% left_join(prov_summary, by = "prov_key")
+
+theme_set(
+  theme_minimal(base_size = 12) +
+    theme(
+      plot.title = element_text(face = "bold", size = 15),
+      plot.subtitle = element_text(color = "gray30"),
+      axis.title = element_text(face = "bold"),
+      panel.grid.minor = element_blank(),
+      legend.position = "bottom"
+    )
+)
+
+leaflet_numeric_map <- function(summary_data, var, title, subtitle = NULL) {
+  map_data <- indo_map %>% left_join(summary_data, by = "prov_key")
+  fill_values <- map_data[[var]]
+  pal <- leaflet::colorNumeric(
+    palette = make_numeric_palette(var),
+    domain = fill_values,
+    na.color = "#E5E7EB"
+  )
+
+  popup <- paste0(
+    "<b>", map_data$provinsi_peta, "</b><br/>",
+    "Indikator: ", ifelse(var %in% names(variable_labels), variable_labels[[var]], var), "<br/>",
+    "Nilai: ", ifelse(is.na(map_data[[var]]), "Tidak ada data", fmt_num(map_data[[var]], 2)), "<br/>",
+    "Jumlah wilayah: ", ifelse(is.na(map_data$n_wilayah), "Tidak ada data", map_data$n_wilayah)
+  )
+
+  leaflet::leaflet(map_data, height = 560) %>%
+    leaflet::addProviderTiles(leaflet::providers$CartoDB.Positron) %>%
+    leaflet::addPolygons(
+      fillColor = pal(fill_values),
+      fillOpacity = 0.82,
+      color = "white",
+      weight = 0.7,
+      opacity = 1,
+      popup = popup,
+      highlightOptions = leaflet::highlightOptions(weight = 2, color = "#111827", bringToFront = TRUE)
+    ) %>%
+    leaflet::addLegend(
+      pal = pal,
+      values = map_data[[var]],
+      title = ifelse(var %in% names(variable_labels), variable_labels[[var]], var),
+      opacity = 0.85
+    )
+}
+
+label_var <- function(v) {
+  ifelse(v %in% names(variable_labels), variable_labels[[v]], v)
+}
+
+static_map_plot <- function(summary_data, var, title, subtitle = NULL) {
+  map_data <- indo_map %>% left_join(summary_data, by = "prov_key")
+  ggplot(map_data) +
+    geom_sf(aes(fill = .data[[var]]), color = "white", linewidth = 0.15) +
+    scale_fill_gradientn(
+      colors = make_numeric_palette(var),
+      na.value = "#E5E7EB",
+      labels = scales::label_number(big.mark = ".", decimal.mark = ","),
+      name = ifelse(var %in% names(variable_labels), variable_labels[[var]], var)
+    ) +
+    labs(
+      title = title,
+      subtitle = subtitle
+    ) +
+    theme_void(base_size = 10) +
+    theme(
+      plot.title = element_text(face = "bold"),
+      plot.subtitle = element_text(color = "gray30"),
+      legend.position = "right"
+    )
+}
+
+render_map_output <- function(summary_data, var, title, subtitle = NULL) {
+  if (knitr::is_html_output()) {
+    leaflet_numeric_map(summary_data, var, title, subtitle)
+  } else {
+    static_map_plot(summary_data, var, title, subtitle)
+  }
+}
+
+mode_value <- function(x) {
+  x <- x[!is.na(x)]
+  if (length(x) == 0) return(NA)
+  ux <- unique(x)
+  ux[which.max(tabulate(match(x, ux)))]
+}
+
+distribution_shape <- function(mean_value, median_value) {
+  dplyr::case_when(
+    mean_value > median_value ~ "condong ke kanan (right-skewed)",
+    mean_value < median_value ~ "condong ke kiri (left-skewed)",
+    TRUE ~ "relatif simetris"
+  )
+}
+
+kawasan_indonesia <- function(provinsi) {
+  dplyr::case_when(
+    provinsi %in% c("DKI Jakarta", "Jawa Barat", "Jawa Tengah", "Jawa Timur", "Banten") ~ "Jawa-Banten-DKI",
+    provinsi %in% c("Sumatera Utara", "Sumatera Barat") ~ "Sumatera",
+    provinsi %in% c("Kalimantan Timur") ~ "Kalimantan",
+    provinsi %in% c("Sulawesi Selatan") ~ "Sulawesi",
+    provinsi %in% c("Papua") ~ "Papua",
+    TRUE ~ "Kawasan lain"
+  )
+}
+```
+
+```{r cover-page, echo=FALSE, results='asis'}
+if (knitr::is_html_output()) {
+  cat(
+    "<div style='page-break-after: always; min-height: 90vh; display:flex; align-items:center; justify-content:center; text-align:center; font-family: Georgia, Cambria, serif;'>",
+    "<div style='max-width: 920px; padding: 48px 32px;'>",
+    "<div style='font-size: 30px; font-weight: 700; line-height: 1.25; margin-bottom: 14px;'>Analisis Data Pembangunan Wilayah Menggunakan R</div>",
+    "<div style='font-size: 19px; font-weight: 600; margin-bottom: 34px;'>Proyek Akhir Mata Kuliah Probabilitas dan Statistika</div>",
+    "<div style='font-size: 18px; line-height: 1.8;'><b>Disusun oleh:</b><br/>",
+    "Misael Christopher Haryanto<br/>",
+    "NIM: J0403251052<br/>",
+    "Program Studi: Teknologi Rekayasa Perangkat Lunak<br/>",
+    "Mata Kuliah: Probabilitas dan Statistika<br/>",
+    "Tahun Akademik: 2025/2026<br/>",
+    "Tanggal: 23 Juni 2026</div>",
+    "</div></div>",
+    sep = ""
+  )
+} else if (knitr::is_latex_output()) {
+  cat(
+    "\\begin{titlepage}\n\\centering\n",
+    "\\vspace*{2cm}\n",
+    "{\\Huge\\bfseries Analisis Data Pembangunan Wilayah Menggunakan R\\\\[0.4cm]}\n",
+    "{\\Large Proyek Akhir Mata Kuliah Probabilitas dan Statistika\\\\[2.0cm]}\n",
+    "{\\large\\bfseries Disusun oleh:}\\\\[0.4cm]\n",
+    "Misael Christopher Haryanto\\\\\n",
+    "NIM: J0403251052\\\\\n",
+    "Program Studi: Teknologi Rekayasa Perangkat Lunak\\\\\n",
+    "Mata Kuliah: Probabilitas dan Statistika\\\\\n",
+    "Tahun Akademik: 2025/2026\\\\\n",
+    "Tanggal: 23 Juni 2026\\\\\n",
+    "\\vfill\n\\end{titlepage}\n",
+    sep = ""
+  )
+}
+```
+
+# Ringkasan Eksekutif
+
+Laporan ini menganalisis dataset `pembangunan_wilayah_missing_outlier.csv` yang berisi `r nrow(data_raw)` observasi wilayah/kabupaten/kota pada `r dplyr::n_distinct(data_clean$provinsi)` provinsi dan periode tahun `r min(data_clean$tahun, na.rm = TRUE)` sampai `r max(data_clean$tahun, na.rm = TRUE)`. Dataset sengaja memuat missing value dan outlier sehingga analisis tidak hanya menampilkan angka, tetapi juga menilai kualitas data, risiko bias, dan hubungan antar indikator pembangunan.
+
+Fokus analisis:
+
+1.  Memahami struktur data wilayah, provinsi, dan tahun pengamatan.
+2.  Menghitung statistika deskriptif setiap indikator pembangunan.
+3.  Mengidentifikasi dan menangani missing value secara metodologis.
+4.  Mendeteksi outlier dengan metode IQR.
+5.  Membuat visualisasi lengkap untuk distribusi, perbandingan provinsi, tren tahun, dan hubungan antar variabel.
+6.  Membuat peta Leaflet Indonesia untuk setiap indikator utama.
+7.  Menguji probabilitas sederhana dan normalitas distribusi.
+8.  Menguji korelasi kritis antar indikator, terutama faktor yang berkaitan dengan IPM.
+9.  Menarik kesimpulan berbasis data, bukan opini.
+
+Catatan kritis: korelasi menunjukkan hubungan statistik, bukan bukti sebab-akibat mutlak. Namun, korelasi yang konsisten, signifikan, dan masuk akal secara teori dapat dipakai sebagai dasar insight awal untuk menentukan wilayah dan indikator prioritas.
+
+# Struktur Dataset dan Arti Variabel
+
+```{r struktur-data}
+data_base <- read.csv(data_path)
+
+dimension_table <- tibble::tibble(
+  aspek = c("Jumlah observasi", "Jumlah variabel", "Jumlah provinsi", "Tahun awal", "Tahun akhir"),
+  nilai = c(
+    nrow(data_raw),
+    ncol(data_raw),
+    dplyr::n_distinct(data_clean$provinsi),
+    min(data_clean$tahun, na.rm = TRUE),
+    max(data_clean$tahun, na.rm = TRUE)
+  )
+)
+
+knitr::kable(dimension_table, caption = "Dimensi Dataset")
+
+dim(data_base)
+str(data_base)
+summary(data_base)
+
+knitr::kable(
+  head(data_raw, 10),
+  caption = "Contoh 10 Baris Awal Dataset"
+)
+```
+
+Secara eksplisit sesuai instruksi proyek, dataset dibaca dengan `read.csv()`, lalu diperiksa menggunakan `dim()`, `str()`, dan `summary()`. Hasil `dim()` menunjukkan jumlah observasi dan jumlah variabel. Hasil `str()` menjelaskan tipe data setiap kolom, sedangkan `summary()` memberi gambaran awal nilai minimum, maksimum, dan pusat data.
+
+```{r tipe-data}
+type_table <- tibble::tibble(
+  variabel = names(data_base),
+  tipe_data = sapply(data_base, function(x) paste(class(x), collapse = ", ")),
+  jumlah_missing = sapply(data_base, function(x) sum(is.na(x))),
+  contoh_nilai = sapply(data_base, function(x) {
+    idx <- which(!is.na(x))[1]
+    if (is.na(idx)) NA_character_ else as.character(x[idx])
+  })
+)
+
+knitr::kable(type_table, caption = "Tipe Data, Missing Value, dan Contoh Nilai Setiap Variabel")
+```
+
+Interpretasi struktur data:
+
+-   `wilayah`, `provinsi`, dan `catatan_data` bersifat kategorik/teks sehingga dipakai untuk pengelompokan dan identifikasi kualitas data.
+-   `tahun` bersifat numerik diskrit dan dipakai untuk membaca perubahan pengamatan antarwaktu.
+-   Variabel pembangunan seperti PDRB per kapita, kemiskinan, pengangguran, IPM, harapan hidup, rata-rata lama sekolah, akses internet, jalan baik, dan air bersih bersifat numerik sehingga dapat dianalisis dengan statistik deskriptif, outlier, distribusi, probabilitas, korelasi, dan regresi.
+-   `catatan_data` penting karena dataset memang sengaja memuat penanda missing value dan outlier; kolom ini dipakai sebagai alarm awal, sedangkan deteksi statistik tetap dihitung ulang dengan metode IQR.
+
+```{r kamus-data}
+data_dictionary <- tibble::tibble(
+  variabel = c("wilayah", "provinsi", "tahun", names(variable_labels), "catatan_data"),
+  arti = c(
+    "Nama wilayah/kabupaten/kota dalam dataset.",
+    "Nama provinsi tempat wilayah berada.",
+    "Tahun pengamatan indikator pembangunan.",
+    unname(variable_explain[names(variable_labels)]),
+    "Catatan kualitas data: normal, missing value, atau outlier sesuai penanda dataset."
+  )
+)
+
+knitr::kable(data_dictionary, caption = "Kamus Data dan Makna Variabel")
+```
+
+# Karakteristik Data dan Cerita Besar Pembangunan
+
+Bagian ini menjawab pertanyaan yang lebih substantif: **apa cerita utama yang muncul dari data?** Dataset tidak boleh hanya dibaca sebagai kumpulan angka. Setiap indikator pembangunan perlu dilihat sebagai bagian dari pola ketimpangan antarprovinsi dan antarkawasan.
+
+```{r karakteristik-provinsi}
+provinsi_aktif <- sort(unique(data_clean$provinsi))
+
+province_extreme <- dplyr::bind_rows(lapply(numeric_vars, function(v) {
+  top <- prov_summary %>% arrange(desc(.data[[v]])) %>% slice(1)
+  bottom <- prov_summary %>% arrange(.data[[v]]) %>% slice(1)
+  tibble::tibble(
+    indikator = label_var(v),
+    provinsi_tertinggi = top$provinsi,
+    nilai_tertinggi = top[[v]],
+    provinsi_terendah = bottom$provinsi,
+    nilai_terendah = bottom[[v]],
+    selisih = top[[v]] - bottom[[v]]
+  )
+}))
+
+knitr::kable(
+  province_extreme %>%
+    mutate(across(where(is.numeric), ~ round(.x, 2))),
+  caption = "Provinsi Tertinggi dan Terendah pada Setiap Indikator"
+)
+```
+
+Interpretasi karakteristik provinsi:
+
+-   Dataset berisi observasi dari **`r length(provinsi_aktif)`** provinsi, yaitu `r paste(provinsi_aktif, collapse = ", ")`.
+-   Tabel ekstrem menunjukkan bahwa setiap indikator memiliki provinsi tertinggi dan terendah yang tidak selalu sama. Artinya, pembangunan wilayah bersifat multidimensi.
+-   Jika satu provinsi tinggi pada PDRB tetapi tidak tinggi pada IPM, maka kapasitas ekonomi belum tentu sepenuhnya berubah menjadi kualitas hidup.
+-   Jika satu provinsi rendah pada air bersih, jalan baik, atau akses internet, maka persoalan pembangunan kemungkinan berada pada layanan dasar dan infrastruktur.
+
+```{r kawasan-summary}
+data_kawasan <- data_clean %>%
+  mutate(kawasan = kawasan_indonesia(provinsi))
+
+kawasan_summary <- data_kawasan %>%
+  group_by(kawasan) %>%
+  summarise(
+    n_observasi = n(),
+    n_provinsi = n_distinct(provinsi),
+    across(all_of(numeric_vars), ~ mean(.x, na.rm = TRUE)),
+    .groups = "drop"
+  )
+
+knitr::kable(
+  kawasan_summary %>%
+    select(kawasan, n_observasi, n_provinsi, ipm, pdrb_perkapita, kemiskinan, pengangguran, akses_internet, jalan_baik, air_bersih) %>%
+    mutate(across(where(is.numeric), ~ round(.x, 2))),
+  caption = "Rata-Rata Indikator Menurut Kawasan dalam Dataset"
+)
+
+kawasan_summary %>%
+  select(kawasan, ipm, kemiskinan, pengangguran, akses_internet, jalan_baik, air_bersih) %>%
+  tidyr::pivot_longer(-kawasan, names_to = "indikator", values_to = "nilai") %>%
+  mutate(indikator = variable_labels[indikator]) %>%
+  ggplot(aes(x = reorder(kawasan, nilai), y = nilai, fill = kawasan)) +
+  geom_col(width = 0.72, show.legend = FALSE) +
+  coord_flip() +
+  facet_wrap(~ indikator, scales = "free_x", ncol = 2) +
+  labs(
+    title = "Perbandingan Indikator Utama antar Kawasan",
+    subtitle = "Grafik ini mengubah data provinsi menjadi cerita wilayah yang lebih mudah dibaca audiens.",
+    x = NULL,
+    y = "Rata-rata indikator"
+  )
+```
+
+Cerita besar dari data:
+
+-   Ketimpangan pembangunan tidak bisa dibaca dari satu indikator saja. PDRB per kapita menggambarkan kapasitas ekonomi, sedangkan IPM, harapan hidup, pendidikan, internet, jalan, dan air bersih menggambarkan kualitas hidup dan layanan dasar.
+-   Perbandingan kawasan menunjukkan apakah wilayah dengan ekonomi tinggi juga memiliki layanan dasar yang tinggi. Jika tidak, maka masalahnya bukan hanya pertumbuhan ekonomi, tetapi juga distribusi manfaat pembangunan.
+-   Kawasan dengan kemiskinan atau pengangguran lebih tinggi perlu dibaca sebagai wilayah dengan risiko sosial ekonomi lebih besar.
+-   Kawasan dengan akses internet, jalan baik, atau air bersih lebih rendah memiliki risiko hambatan layanan publik, mobilitas ekonomi, dan kualitas hidup.
+
+Dengan demikian, **cerita utama laporan ini adalah ketimpangan pembangunan multidimensi**: ekonomi, layanan dasar, infrastruktur, dan kualitas manusia tidak selalu bergerak bersamaan.
+
+# Missing Value: Deteksi, Dampak, dan Penanganan
+
+```{r missing-value}
+missing_report %>%
+  ggplot(aes(x = reorder(variabel, jumlah_missing), y = jumlah_missing)) +
+  geom_col(fill = "#8B1E3F", width = 0.72) +
+  coord_flip() +
+  labs(
+    title = "Jumlah Missing Value per Variabel",
+    subtitle = "Missing value dapat menggeser mean, mengecilkan sampel, dan membuat korelasi bias.",
+    x = NULL,
+    y = "Jumlah missing value"
+  )
+
+knitr::kable(missing_report, caption = "Tabel Missing Value per Variabel")
+```
+
+```{r missing-insight}
+total_missing <- sum(missing_report$jumlah_missing)
+variabel_missing <- missing_report %>% filter(jumlah_missing > 0)
+baris_missing <- data_raw %>% mutate(jumlah_missing_baris = rowSums(is.na(.))) %>% filter(jumlah_missing_baris > 0)
+
+missing_insight <- tibble::tibble(
+  indikator = c(
+    "Total missing value",
+    "Jumlah variabel yang memiliki missing value",
+    "Jumlah baris yang memiliki minimal satu missing value",
+    "Persentase baris terdampak missing value"
+  ),
+  nilai = c(
+    total_missing,
+    nrow(variabel_missing),
+    nrow(baris_missing),
+    100 * nrow(baris_missing) / nrow(data_raw)
+  )
+)
+
+knitr::kable(
+  missing_insight %>% mutate(nilai = round(nilai, 2)),
+  caption = "Ringkasan Dampak Missing Value"
+)
+```
+
+Interpretasi missing value:
+
+-   Total missing value dalam dataset adalah **`r total_missing`**.
+-   Ada **`r nrow(variabel_missing)`** variabel yang memiliki missing value.
+-   Ada **`r nrow(baris_missing)`** baris yang memiliki minimal satu missing value, atau sekitar **`r fmt_num(100 * nrow(baris_missing) / nrow(data_raw), 2)`%** dari seluruh observasi.
+-   Missing value berbahaya karena dapat mengurangi ukuran sampel, mengubah rata-rata, melemahkan validitas korelasi, dan membuat visualisasi tampak lebih bersih daripada kondisi data sebenarnya.
+
+Metode penanganan yang dipilih adalah **median imputation** untuk variabel numerik. Median dipilih karena dataset memiliki outlier; jika mean digunakan, nilai imputasi dapat terlalu dipengaruhi oleh nilai ekstrem. Akibatnya, median lebih stabil untuk menjaga pusat distribusi.
+
+Alasan akademik:
+
+-   Menghapus seluruh baris missing dapat mengurangi sampel dan membuang informasi wilayah yang masih berguna.
+-   Mean imputation rentan terhadap outlier, terutama pada PDRB per kapita dan indikator pembangunan yang sangat timpang.
+-   Median imputation lebih robust sehingga cocok untuk dataset yang memang sengaja memuat outlier.
+-   Kelemahannya, imputasi median dapat mengecilkan variasi data; karena itu laporan tetap menampilkan peta dan tabel missing value agar proses pembersihan transparan.
+
+```{r peta-missing}
+raw_missing_by_prov <- data_raw %>%
+  mutate(
+    provinsi = stringr::str_squish(as.character(provinsi)),
+    prov_key = normalisasi_provinsi(provinsi),
+    jumlah_missing_baris = rowSums(is.na(.))
+  ) %>%
+  group_by(provinsi, prov_key) %>%
+  summarise(
+    n_wilayah = n(),
+    jumlah_missing = sum(jumlah_missing_baris),
+    proporsi_baris_missing = 100 * mean(jumlah_missing_baris > 0),
+    .groups = "drop"
+  )
+
+render_map_output(
+  raw_missing_by_prov,
+  "proporsi_baris_missing",
+  "Peta Proporsi Baris dengan Missing Value per Provinsi"
+)
+```
+
+Peta di atas menunjukkan provinsi yang lebih rentan terhadap masalah kelengkapan data. Wilayah dengan proporsi missing tinggi harus dibaca hati-hati karena statistik rata-rata dan korelasi dapat berubah setelah imputasi.
+
+# Statistika Deskriptif Semua Indikator
+
+```{r statistik-deskriptif}
+summary_stats <- dplyr::bind_rows(lapply(numeric_vars, function(v) {
+  x <- data_clean[[v]]
+  data.frame(
+    variabel = label_var(v),
+    mean = mean(x, na.rm = TRUE),
+    median = median(x, na.rm = TRUE),
+    modus = mode_value(x),
+    minimum = min(x, na.rm = TRUE),
+    maximum = max(x, na.rm = TRUE),
+    sd = sd(x, na.rm = TRUE),
+    varians = var(x, na.rm = TRUE),
+    q1 = as.numeric(quantile(x, 0.25, na.rm = TRUE)),
+    q3 = as.numeric(quantile(x, 0.75, na.rm = TRUE)),
+    bentuk_distribusi = distribution_shape(mean(x, na.rm = TRUE), median(x, na.rm = TRUE))
+  )
+}))
+
+knitr::kable(
+  summary_stats %>% mutate(across(where(is.numeric), ~ round(.x, 2))),
+  caption = "Statistika Deskriptif Variabel Numerik"
+)
+```
+
+```{r insight-statistik}
+insight_statistik <- summary_stats %>%
+  mutate(
+    rentang = maximum - minimum,
+    cv = sd / abs(mean)
+  )
+
+variabel_sd_terbesar <- insight_statistik %>% arrange(desc(sd)) %>% slice(1)
+variabel_rentang_terbesar <- insight_statistik %>% arrange(desc(rentang)) %>% slice(1)
+variabel_cv_terbesar <- insight_statistik %>% arrange(desc(cv)) %>% slice(1)
+
+knitr::kable(
+  insight_statistik %>%
+    select(variabel, mean, median, minimum, maximum, sd, rentang, cv, bentuk_distribusi) %>%
+    mutate(across(where(is.numeric), ~ round(.x, 2))),
+  caption = "Insight Deskriptif: Sebaran, Rentang, dan Bentuk Distribusi"
+)
+```
+
+Interpretasi statistik deskriptif:
+
+-   Variabel dengan standar deviasi terbesar adalah **`r variabel_sd_terbesar$variabel`** dengan SD `r fmt_num(variabel_sd_terbesar$sd, 2)`. Ini berarti indikator tersebut memiliki penyebaran antarwilayah paling besar secara absolut.
+-   Variabel dengan rentang minimum-maksimum terbesar adalah **`r variabel_rentang_terbesar$variabel`** dengan rentang `r fmt_num(variabel_rentang_terbesar$rentang, 2)`. Rentang besar menunjukkan adanya jarak ekstrem antara wilayah terendah dan tertinggi.
+-   Variabel dengan koefisien variasi terbesar adalah **`r variabel_cv_terbesar$variabel`** dengan CV `r fmt_num(variabel_cv_terbesar$cv, 2)`. CV membantu membandingkan ketimpangan relatif antarvariabel yang satuannya berbeda.
+-   Jika mean lebih besar daripada median, distribusi cenderung right-skewed; ini biasanya menandakan sebagian kecil wilayah memiliki nilai sangat tinggi.
+-   Jika mean lebih kecil daripada median, distribusi cenderung left-skewed; ini menandakan sebagian kecil wilayah memiliki nilai sangat rendah.
+
+Variabel dengan standar deviasi besar menunjukkan ketimpangan antarwilayah yang lebih tinggi. Dalam konteks pembangunan, penyebaran besar bukan sekadar variasi teknis; ia dapat menunjukkan jurang layanan, infrastruktur, atau kondisi ekonomi antarwilayah.
+
+```{r distribusi-semua}
+data_clean %>%
+  select(all_of(numeric_vars)) %>%
+  tidyr::pivot_longer(everything(), names_to = "variabel", values_to = "nilai") %>%
+  mutate(variabel = variable_labels[variabel]) %>%
+  ggplot(aes(x = nilai)) +
+  geom_histogram(bins = 32, fill = "#2F5D62", color = "white", linewidth = 0.2) +
+  geom_vline(
+    data = data_clean %>%
+      select(all_of(numeric_vars)) %>%
+      tidyr::pivot_longer(everything(), names_to = "variabel", values_to = "nilai") %>%
+      group_by(variabel) %>%
+      summarise(median = median(nilai, na.rm = TRUE), .groups = "drop") %>%
+      mutate(variabel = variable_labels[variabel]),
+    aes(xintercept = median),
+    color = "#B00020",
+    linetype = "dashed",
+    linewidth = 0.7
+  ) +
+  facet_wrap(~ variabel, scales = "free", ncol = 3) +
+  labs(
+    title = "Distribusi Setiap Indikator Pembangunan",
+    subtitle = "Garis merah putus-putus menunjukkan median. Distribusi miring mengindikasikan ketimpangan atau nilai ekstrem.",
+    x = "Nilai indikator",
+    y = "Jumlah wilayah"
+  )
+```
+
+Interpretasi visual distribusi:
+
+-   Histogram memperlihatkan apakah mayoritas wilayah terkonsentrasi pada nilai rendah, sedang, atau tinggi.
+-   Distribusi yang miring menunjukkan bahwa pembangunan tidak merata; sebagian kecil wilayah dapat memiliki nilai sangat ekstrem.
+-   Garis median dipakai sebagai pembanding karena lebih tahan terhadap outlier dibanding mean.
+-   Jika histogram memiliki ekor panjang, maka mean saja tidak cukup untuk menggambarkan kondisi umum wilayah.
+
+```{r boxplot-semua}
+data_clean %>%
+  select(all_of(numeric_vars)) %>%
+  tidyr::pivot_longer(everything(), names_to = "variabel", values_to = "nilai") %>%
+  mutate(variabel = variable_labels[variabel]) %>%
+  ggplot(aes(x = variabel, y = nilai)) +
+  geom_boxplot(fill = "#4C78A8", alpha = 0.78, outlier.color = "#B00020") +
+  coord_flip() +
+  facet_wrap(~ variabel, scales = "free", ncol = 3) +
+  labs(
+    title = "Boxplot Semua Indikator",
+    subtitle = "Titik merah menunjukkan outlier potensial berdasarkan sebaran tiap indikator.",
+    x = NULL,
+    y = "Nilai"
+  )
+```
+
+Interpretasi boxplot:
+
+-   Garis tengah boxplot menunjukkan median.
+-   Kotak menunjukkan rentang kuartil Q1 sampai Q3.
+-   Titik di luar whisker menunjukkan outlier potensial.
+-   Variabel dengan banyak outlier perlu dianalisis hati-hati karena dapat memengaruhi mean, standar deviasi, korelasi, dan regresi.
+
+# Visualisasi Wilayah, Provinsi, dan Tahun
+
+```{r bar-provinsi}
+prov_summary %>%
+  arrange(desc(n_wilayah)) %>%
+  ggplot(aes(x = reorder(provinsi, n_wilayah), y = n_wilayah)) +
+  geom_col(fill = "#2563EB") +
+  coord_flip() +
+  labs(
+    title = "Jumlah Observasi Wilayah per Provinsi",
+    subtitle = "Provinsi dengan observasi lebih banyak memiliki bobot lebih besar dalam analisis agregat.",
+    x = NULL,
+    y = "Jumlah wilayah/observasi"
+  )
+```
+
+```{r visual-tahun}
+data_clean %>%
+  count(tahun, name = "jumlah_observasi") %>%
+  ggplot(aes(x = tahun, y = jumlah_observasi)) +
+  geom_line(color = "#1F766E", linewidth = 1) +
+  geom_point(color = "#1F766E", size = 2.5) +
+  scale_x_continuous(breaks = sort(unique(data_clean$tahun))) +
+  labs(
+    title = "Jumlah Observasi per Tahun Pengamatan",
+    subtitle = "Distribusi tahun perlu diperiksa karena perbedaan jumlah observasi dapat memengaruhi tren.",
+    x = "Tahun",
+    y = "Jumlah observasi"
+  )
+```
+
+```{r tren-indikator}
+data_clean %>%
+  group_by(tahun) %>%
+  summarise(across(all_of(numeric_vars), ~ mean(.x, na.rm = TRUE)), .groups = "drop") %>%
+  tidyr::pivot_longer(-tahun, names_to = "variabel", values_to = "nilai") %>%
+  mutate(variabel = variable_labels[variabel]) %>%
+  ggplot(aes(x = tahun, y = nilai, color = variabel)) +
+  geom_line(linewidth = 0.9) +
+  geom_point(size = 1.8) +
+  facet_wrap(~ variabel, scales = "free_y", ncol = 3) +
+  theme(legend.position = "none") +
+  labs(
+    title = "Tren Rata-Rata Indikator per Tahun",
+    subtitle = "Tren membantu melihat apakah indikator membaik, memburuk, atau fluktuatif dari waktu ke waktu.",
+    x = "Tahun",
+    y = "Rata-rata indikator"
+  )
+```
+
+# Peta Leaflet Indonesia untuk Setiap Indikator
+
+Seluruh peta berikut dibuat pada level provinsi dengan cara menghitung rata-rata indikator dari wilayah/kabupaten/kota yang berada di provinsi tersebut. Peta menggunakan GeoJSON 38 provinsi Indonesia sehingga provinsi baru di Papua tetap terwakili.
+
+## Peta Jumlah Wilayah/Observasi
+
+```{r peta-jumlah-wilayah}
+render_map_output(prov_summary, "n_wilayah", "Peta Jumlah Observasi Wilayah per Provinsi")
+```
+
+## Peta PDRB per Kapita
+
+```{r peta-pdrb}
+render_map_output(prov_summary, "pdrb_perkapita", "Peta Rata-Rata PDRB per Kapita per Provinsi")
+```
+
+PDRB per kapita tinggi menunjukkan kapasitas ekonomi, tetapi tidak otomatis berarti kemiskinan rendah atau IPM tinggi. Karena itu, peta PDRB perlu dibandingkan dengan peta IPM, kemiskinan, air bersih, dan infrastruktur.
+
+## Peta Tingkat Kemiskinan
+
+```{r peta-kemiskinan}
+render_map_output(prov_summary, "kemiskinan", "Peta Rata-Rata Tingkat Kemiskinan per Provinsi")
+```
+
+Kemiskinan tinggi dapat menekan kualitas hidup melalui daya beli, pendidikan, kesehatan, dan akses layanan dasar. Wilayah dengan warna lebih kuat perlu diprioritaskan dalam analisis kebijakan.
+
+## Peta Tingkat Pengangguran
+
+```{r peta-pengangguran}
+render_map_output(prov_summary, "pengangguran", "Peta Rata-Rata Tingkat Pengangguran per Provinsi")
+```
+
+Pengangguran tinggi dapat berdampak pada pendapatan rumah tangga. Namun, interpretasi perlu hati-hati karena wilayah dengan sektor informal besar kadang mencatat pengangguran terbuka lebih rendah.
+
+## Peta IPM
+
+```{r peta-ipm}
+render_map_output(prov_summary, "ipm", "Peta Rata-Rata IPM per Provinsi")
+```
+
+IPM adalah indikator kunci kualitas pembangunan manusia. Peta IPM perlu dibaca bersama faktor penyebab seperti pendidikan, kesehatan, akses digital, infrastruktur jalan, dan air bersih.
+
+## Peta Harapan Hidup
+
+```{r peta-harapan-hidup}
+render_map_output(prov_summary, "harapan_hidup", "Peta Rata-Rata Harapan Hidup per Provinsi")
+```
+
+Harapan hidup rendah dapat menandakan tantangan kesehatan, sanitasi, gizi, atau akses layanan medis. Hubungannya dengan air bersih dan kemiskinan perlu diuji lewat korelasi.
+
+## Peta Rata-Rata Lama Sekolah
+
+```{r peta-sekolah}
+render_map_output(prov_summary, "rata_lama_sekolah", "Peta Rata-Rata Lama Sekolah per Provinsi")
+```
+
+Rata-rata lama sekolah adalah indikator pendidikan. Jika nilainya rendah dan IPM juga rendah, pendidikan menjadi salah satu jalur intervensi paling logis.
+
+## Peta Akses Internet
+
+```{r peta-internet}
+render_map_output(prov_summary, "akses_internet", "Peta Rata-Rata Akses Internet per Provinsi")
+```
+
+Akses internet dapat memperluas pendidikan, informasi kesehatan, layanan publik digital, dan peluang ekonomi. Namun, dampaknya bergantung pada kualitas penggunaan dan literasi digital.
+
+## Peta Kondisi Jalan Baik
+
+```{r peta-jalan}
+render_map_output(prov_summary, "jalan_baik", "Peta Rata-Rata Kondisi Jalan Baik per Provinsi")
+```
+
+Kondisi jalan baik berkaitan dengan mobilitas, distribusi barang, akses sekolah, akses kesehatan, dan integrasi pasar. Infrastruktur yang buruk dapat memperkuat ketertinggalan wilayah.
+
+## Peta Akses Air Bersih
+
+```{r peta-air}
+render_map_output(prov_summary, "air_bersih", "Peta Rata-Rata Akses Air Bersih per Provinsi")
+```
+
+Akses air bersih adalah layanan dasar. Nilai rendah berpotensi berdampak pada kesehatan, harapan hidup, dan produktivitas masyarakat.
+
+## Peta Outlier IQR
+
+```{r peta-outlier}
+render_map_output(prov_summary, "proporsi_outlier_iqr", "Peta Proporsi Wilayah Outlier IQR per Provinsi")
+```
+
+Provinsi dengan proporsi outlier tinggi tidak boleh langsung dianggap salah. Itu dapat berarti kondisi wilayah sangat ekstrem atau ada masalah input data. Keduanya perlu ditelusuri.
+
+# Ketimpangan Wilayah Indonesia
+
+Bagian ini menyatukan peta dan statistik menjadi cerita kebijakan. Tujuannya bukan hanya mengetahui provinsi mana yang tinggi atau rendah, tetapi menentukan **provinsi mana yang perlu diprioritaskan** karena mengalami kombinasi masalah pembangunan.
+
+```{r indeks-risiko-wilayah}
+scale_01 <- function(x) {
+  if (max(x, na.rm = TRUE) == min(x, na.rm = TRUE)) return(rep(0, length(x)))
+  (x - min(x, na.rm = TRUE)) / (max(x, na.rm = TRUE) - min(x, na.rm = TRUE))
+}
+
+risk_summary <- prov_summary %>%
+  mutate(
+    risiko_ipm_rendah = 1 - scale_01(ipm),
+    risiko_kemiskinan = scale_01(kemiskinan),
+    risiko_pengangguran = scale_01(pengangguran),
+    risiko_internet_rendah = 1 - scale_01(akses_internet),
+    risiko_jalan_rendah = 1 - scale_01(jalan_baik),
+    risiko_air_rendah = 1 - scale_01(air_bersih),
+    skor_risiko = rowMeans(
+      across(c(
+        risiko_ipm_rendah,
+        risiko_kemiskinan,
+        risiko_pengangguran,
+        risiko_internet_rendah,
+        risiko_jalan_rendah,
+        risiko_air_rendah
+      )),
+      na.rm = TRUE
+    ),
+    kategori_prioritas = case_when(
+      skor_risiko >= quantile(skor_risiko, 0.75, na.rm = TRUE) ~ "Prioritas tinggi",
+      skor_risiko >= quantile(skor_risiko, 0.50, na.rm = TRUE) ~ "Prioritas sedang",
+      TRUE ~ "Prioritas pemantauan"
+    )
+  ) %>%
+  arrange(desc(skor_risiko))
+
+knitr::kable(
+  risk_summary %>%
+    select(provinsi, skor_risiko, kategori_prioritas, ipm, kemiskinan, pengangguran, akses_internet, jalan_baik, air_bersih) %>%
+    mutate(across(where(is.numeric), ~ round(.x, 3))),
+  caption = "Skor Risiko Ketimpangan Pembangunan per Provinsi"
+)
+
+risk_summary %>%
+  ggplot(aes(x = reorder(provinsi, skor_risiko), y = skor_risiko, fill = kategori_prioritas)) +
+  geom_col(width = 0.72) +
+  coord_flip() +
+  scale_fill_manual(values = c(
+    "Prioritas tinggi" = "#B2182B",
+    "Prioritas sedang" = "#EF8A62",
+    "Prioritas pemantauan" = "#2166AC"
+  )) +
+  labs(
+    title = "Provinsi Prioritas Berdasarkan Skor Risiko Ketimpangan",
+    subtitle = "Skor menggabungkan IPM rendah, kemiskinan, pengangguran, serta akses internet, jalan, dan air bersih yang rendah.",
+    x = NULL,
+    y = "Skor risiko",
+    fill = "Kategori"
+  )
+```
+
+```{r narasi-ketimpangan}
+prov_prioritas_1 <- risk_summary %>% slice(1)
+prov_prioritas_2 <- risk_summary %>% slice(2)
+prov_prioritas_3 <- risk_summary %>% slice(3)
+
+ketimpangan_facts <- tibble::tibble(
+  fokus = c(
+    "Provinsi prioritas tertinggi",
+    "Provinsi prioritas kedua",
+    "Provinsi prioritas ketiga",
+    "Provinsi IPM tertinggi",
+    "Provinsi IPM terendah",
+    "Provinsi kemiskinan tertinggi",
+    "Provinsi akses air bersih terendah"
+  ),
+  fakta = c(
+    paste0(prov_prioritas_1$provinsi, " (skor risiko = ", fmt_num(prov_prioritas_1$skor_risiko, 3), ")"),
+    paste0(prov_prioritas_2$provinsi, " (skor risiko = ", fmt_num(prov_prioritas_2$skor_risiko, 3), ")"),
+    paste0(prov_prioritas_3$provinsi, " (skor risiko = ", fmt_num(prov_prioritas_3$skor_risiko, 3), ")"),
+    paste0((prov_summary %>% arrange(desc(ipm)) %>% slice(1))$provinsi, " (IPM = ", fmt_num((prov_summary %>% arrange(desc(ipm)) %>% slice(1))$ipm, 2), ")"),
+    paste0((prov_summary %>% arrange(ipm) %>% slice(1))$provinsi, " (IPM = ", fmt_num((prov_summary %>% arrange(ipm) %>% slice(1))$ipm, 2), ")"),
+    paste0((prov_summary %>% arrange(desc(kemiskinan)) %>% slice(1))$provinsi, " (kemiskinan = ", fmt_num((prov_summary %>% arrange(desc(kemiskinan)) %>% slice(1))$kemiskinan, 2), "%)"),
+    paste0((prov_summary %>% arrange(air_bersih) %>% slice(1))$provinsi, " (air bersih = ", fmt_num((prov_summary %>% arrange(air_bersih) %>% slice(1))$air_bersih, 2), "%)")
+  )
+)
+
+knitr::kable(ketimpangan_facts, caption = "Fakta Kunci untuk Cerita Ketimpangan Wilayah")
+```
+
+Cerita ketimpangan wilayah:
+
+-   Provinsi dengan skor risiko tertinggi adalah **`r prov_prioritas_1$provinsi`**, diikuti **`r prov_prioritas_2$provinsi`** dan **`r prov_prioritas_3$provinsi`**. Ketiganya perlu dibaca sebagai wilayah prioritas karena masalahnya tidak hanya satu indikator.
+-   Jika suatu provinsi memiliki IPM relatif rendah dan pada saat yang sama memiliki kemiskinan/pengangguran tinggi atau layanan dasar rendah, maka risiko pembangunannya bersifat multidimensi.
+-   Provinsi dengan PDRB tinggi tetapi IPM tidak setara perlu dianalisis sebagai kasus potensi ketimpangan distribusi manfaat ekonomi.
+-   Provinsi dengan air bersih, jalan baik, dan akses internet rendah menghadapi hambatan pembangunan yang lebih mendasar karena layanan dasar tersebut memengaruhi kesehatan, mobilitas, pendidikan, dan peluang ekonomi.
+
+Implikasi kebijakan:
+
+-   Intervensi tidak cukup hanya menaikkan pertumbuhan ekonomi; harus ada investasi layanan dasar.
+-   Wilayah prioritas tinggi membutuhkan kombinasi kebijakan: pengurangan kemiskinan, perluasan air bersih, perbaikan jalan, peningkatan internet, dan penguatan pendidikan/kesehatan.
+-   Peta Leaflet membantu audiens melihat lokasi masalah; skor risiko membantu menentukan urutan prioritas.
+
+# Analisis Outlier
+
+```{r outlier-threshold}
+knitr::kable(
+  outlier_thresholds %>%
+    mutate(variabel = variable_labels[variabel]) %>%
+    mutate(across(where(is.numeric), ~ round(.x, 2))),
+  caption = "Batas Outlier IQR per Variabel"
+)
+```
+
+Metode outlier yang digunakan adalah **IQR Method** dengan rumus:
+
+-   Q1 = kuartil pertama
+-   Q3 = kuartil ketiga
+-   IQR = Q3 - Q1
+-   Batas bawah = Q1 - 1,5 x IQR
+-   Batas atas = Q3 + 1,5 x IQR
+
+Nilai di bawah batas bawah atau di atas batas atas dikategorikan sebagai outlier. Metode ini dipilih karena tidak mensyaratkan data berdistribusi normal dan lebih cocok untuk data pembangunan wilayah yang sering tidak simetris.
+
+```{r outlier-count}
+outlier_count <- tibble::tibble(
+  variabel = numeric_vars,
+  label = variable_labels[numeric_vars],
+  jumlah_outlier = sapply(paste0("outlier_", numeric_vars), function(v) sum(data_clean[[v]], na.rm = TRUE)),
+  proporsi_outlier = 100 * sapply(paste0("outlier_", numeric_vars), function(v) mean(data_clean[[v]], na.rm = TRUE))
+) %>%
+  arrange(desc(jumlah_outlier))
+
+knitr::kable(
+  outlier_count %>% mutate(proporsi_outlier = round(proporsi_outlier, 2)),
+  caption = "Jumlah dan Proporsi Outlier IQR per Variabel"
+)
+
+outlier_count %>%
+  ggplot(aes(x = reorder(label, jumlah_outlier), y = jumlah_outlier)) +
+  geom_col(fill = "#B2182B", width = 0.72) +
+  coord_flip() +
+  labs(
+    title = "Jumlah Outlier IQR per Variabel",
+    subtitle = "Semakin tinggi batang, semakin besar risiko nilai ekstrem memengaruhi mean, SD, korelasi, dan regresi.",
+    x = NULL,
+    y = "Jumlah outlier"
+  )
+```
+
+Interpretasi outlier:
+
+-   Variabel dengan outlier terbanyak adalah **`r outlier_count$label[1]`** dengan **`r outlier_count$jumlah_outlier[1]`** outlier.
+-   Outlier pada PDRB per kapita dapat membuat rata-rata ekonomi terlihat lebih tinggi daripada kondisi umum.
+-   Outlier pada kemiskinan atau pengangguran dapat menunjukkan wilayah dengan tekanan sosial ekonomi ekstrem.
+-   Outlier pada IPM, harapan hidup, pendidikan, internet, jalan baik, dan air bersih perlu dibaca sebagai sinyal ketimpangan layanan dasar.
+-   Outlier tidak langsung dihapus karena dapat memuat informasi substantif tentang wilayah yang sangat maju atau sangat tertinggal.
+
+```{r outlier-table}
+outlier_table <- data_clean %>%
+  filter(jumlah_outlier_iqr > 0) %>%
+  select(wilayah, provinsi, tahun, all_of(numeric_vars), jumlah_outlier_iqr, catatan_data) %>%
+  arrange(desc(jumlah_outlier_iqr))
+
+knitr::kable(
+  head(outlier_table, 30) %>% mutate(across(all_of(numeric_vars), ~ round(.x, 2))),
+  caption = "30 Observasi dengan Jumlah Outlier IQR Terbanyak"
+)
+```
+
+Outlier memengaruhi mean, standar deviasi, korelasi, dan regresi. Karena itu, laporan memakai median imputation untuk missing value dan menampilkan outlier secara eksplisit, bukan menyembunyikannya.
+
+# Probabilitas dan Distribusi Data
+
+```{r probabilitas}
+prob_table <- probability_summary(data_clean)
+
+prob_table %>%
+  ggplot(aes(x = reorder(kejadian, persen), y = persen)) +
+  geom_col(fill = "#6D28D9", width = 0.72) +
+  coord_flip() +
+  labs(
+    title = "Probabilitas Empiris Beberapa Kejadian Pembangunan",
+    subtitle = "Probabilitas dihitung sebagai proporsi observasi yang memenuhi kondisi tertentu.",
+    x = NULL,
+    y = "Probabilitas (%)"
+  )
+
+knitr::kable(prob_table %>% mutate(persen = round(persen, 2)), caption = "Probabilitas Empiris")
+```
+
+Probabilitas empiris dihitung langsung dari proporsi data. Misalnya, probabilitas kemiskinan di atas rata-rata berarti jumlah wilayah dengan kemiskinan lebih tinggi dari rata-rata dibagi jumlah seluruh wilayah. Ini berbeda dari probabilitas teoretis yang mengasumsikan bentuk distribusi tertentu.
+
+```{r fungsi-statistik-eksplisit}
+# Contoh eksplisit fungsi statistik yang diminta dalam proyek
+prob_kemiskinan_di_atas_rata <- mean(data_clean$kemiskinan > mean(data_clean$kemiskinan, na.rm = TRUE), na.rm = TRUE)
+prob_ipm_tinggi_normal <- 1 - pnorm(75, mean = mean(data_clean$ipm, na.rm = TRUE), sd = sd(data_clean$ipm, na.rm = TRUE))
+ambang_90_ipm_normal <- qnorm(0.90, mean = mean(data_clean$ipm, na.rm = TRUE), sd = sd(data_clean$ipm, na.rm = TRUE))
+uji_normalitas_ipm <- shapiro.test(data_clean$ipm)
+korelasi_ipm_kemiskinan <- cor(data_clean$ipm, data_clean$kemiskinan, use = "complete.obs")
+uji_korelasi_ipm_kemiskinan <- cor.test(data_clean$ipm, data_clean$kemiskinan)
+
+contoh_fungsi_statistik <- tibble::tibble(
+  fungsi = c("mean()", "pnorm()", "qnorm()", "shapiro.test()", "cor()", "cor.test()"),
+  tujuan = c(
+    "Menghitung probabilitas empiris kemiskinan di atas rata-rata",
+    "Menghitung peluang teoretis IPM di atas 75 jika diasumsikan normal",
+    "Menentukan ambang IPM kuantil 90% jika diasumsikan normal",
+    "Menguji apakah IPM mendekati distribusi normal",
+    "Menghitung korelasi Pearson IPM dan kemiskinan",
+    "Menguji signifikansi korelasi IPM dan kemiskinan"
+  ),
+  hasil = c(
+    fmt_num(prob_kemiskinan_di_atas_rata, 4),
+    fmt_num(prob_ipm_tinggi_normal, 4),
+    fmt_num(ambang_90_ipm_normal, 2),
+    paste0("W = ", fmt_num(unname(uji_normalitas_ipm$statistic), 4), ", p = ", fmt_p(uji_normalitas_ipm$p.value)),
+    fmt_num(korelasi_ipm_kemiskinan, 4),
+    paste0("r = ", fmt_num(unname(uji_korelasi_ipm_kemiskinan$estimate), 4), ", p = ", fmt_p(uji_korelasi_ipm_kemiskinan$p.value))
+  )
+)
+
+knitr::kable(contoh_fungsi_statistik, caption = "Contoh Eksplisit Penggunaan Fungsi Probabilitas, Normalitas, dan Korelasi")
+```
+
+Interpretasi fungsi eksplisit:
+
+-   `mean()` dipakai untuk probabilitas empiris karena probabilitas dapat dihitung sebagai proporsi kejadian.
+-   `pnorm()` dan `qnorm()` dipakai sebagai pendekatan distribusi normal, tetapi hasilnya perlu dibandingkan dengan uji normalitas.
+-   `shapiro.test()` menguji apakah data IPM cukup mendekati distribusi normal.
+-   `cor()` memberi nilai korelasi, sedangkan `cor.test()` menambahkan p-value untuk menilai signifikansi statistik.
+
+```{r pnorm-qnorm}
+normal_approx_table <- dplyr::bind_rows(lapply(numeric_vars, function(v) {
+  x <- data_clean[[v]]
+  mean_x <- mean(x, na.rm = TRUE)
+  sd_x <- sd(x, na.rm = TRUE)
+  q3_x <- as.numeric(quantile(x, 0.75, na.rm = TRUE))
+  data.frame(
+    variabel = label_var(v),
+    mean = mean_x,
+    sd = sd_x,
+    q3_data = q3_x,
+    prob_empiris_di_atas_q3 = mean(x > q3_x, na.rm = TRUE),
+    prob_normal_di_atas_q3 = 1 - pnorm(q3_x, mean = mean_x, sd = sd_x),
+    q90_normal = qnorm(0.90, mean = mean_x, sd = sd_x)
+  )
+}))
+
+knitr::kable(
+  normal_approx_table %>%
+    mutate(across(where(is.numeric), ~ round(.x, 4))),
+  caption = "Probabilitas Normal Approximation Menggunakan pnorm() dan qnorm()"
+)
+```
+
+Interpretasi `pnorm()` dan `qnorm()`:
+
+-   `pnorm()` digunakan untuk menghitung peluang teoretis berdasarkan asumsi distribusi normal.
+-   `qnorm()` digunakan untuk mencari nilai ambang teoretis pada probabilitas tertentu, misalnya kuantil 90%.
+-   Karena data pembangunan wilayah sering tidak normal dan memiliki outlier, hasil `pnorm()` dan `qnorm()` harus dibaca sebagai pembanding teoretis, bukan fakta final.
+-   Jika probabilitas empiris jauh berbeda dari probabilitas normal approximation, maka distribusi data kemungkinan tidak normal atau sangat dipengaruhi outlier.
+
+```{r normalitas}
+normality_table <- dplyr::bind_rows(lapply(numeric_vars, function(v) {
+  x <- data_clean[[v]]
+  if (length(x) > 5000) x <- sample(x, 5000)
+  test <- shapiro.test(x)
+  data.frame(
+    variabel = variable_labels[[v]],
+    statistic = unname(test$statistic),
+    p_value = test$p.value,
+    keputusan = ifelse(test$p.value < 0.05, "tidak normal", "tidak cukup bukti menolak normalitas")
+  )
+}))
+
+knitr::kable(
+  normality_table %>% mutate(statistic = round(statistic, 4), p_value = fmt_p(p_value)),
+  caption = "Uji Shapiro-Wilk untuk Normalitas"
+)
+```
+
+```{r normalitas-insight}
+jumlah_tidak_normal <- sum(normality_table$keputusan == "tidak normal", na.rm = TRUE)
+variabel_tidak_normal <- normality_table %>% filter(keputusan == "tidak normal") %>% pull(variabel)
+
+knitr::kable(
+  tibble::tibble(
+    indikator = c("Jumlah indikator tidak normal", "Jumlah indikator yang diuji"),
+    nilai = c(jumlah_tidak_normal, nrow(normality_table))
+  ),
+  caption = "Ringkasan Keputusan Normalitas"
+)
+```
+
+Jika p-value Shapiro-Wilk di bawah 0,05, distribusi indikator tidak normal secara statistik. Dalam dataset pembangunan wilayah, ketidaknormalan sering muncul karena ketimpangan antarwilayah dan outlier.
+
+Hasil uji menunjukkan **`r jumlah_tidak_normal`** dari **`r nrow(normality_table)`** indikator tidak normal pada taraf 5%. Artinya, pendekatan statistik yang terlalu mengandalkan asumsi normalitas perlu digunakan secara hati-hati. Karena itu, laporan ini menampilkan median, IQR, boxplot, dan peta agar analisis tidak hanya bergantung pada mean.
+
+# Analisis Korelasi
+
+```{r korelasi-matrix}
+cor_matrix <- cor(data_clean %>% select(all_of(numeric_vars)), use = "pairwise.complete.obs")
+cor_long <- as.data.frame(as.table(cor_matrix)) %>%
+  mutate(
+    Var1 = variable_labels[as.character(Var1)],
+    Var2 = variable_labels[as.character(Var2)]
+  )
+
+ggplot(cor_long, aes(x = Var1, y = Var2, fill = Freq)) +
+  geom_tile(color = "white", linewidth = 0.3) +
+  geom_text(aes(label = round(Freq, 2)), size = 3) +
+  scale_fill_gradient2(low = "#B2182B", mid = "white", high = "#2166AC", midpoint = 0, limits = c(-1, 1)) +
+  coord_equal() +
+  labs(
+    title = "Heatmap Korelasi Antar Indikator Pembangunan",
+    subtitle = "Biru menunjukkan korelasi positif; merah menunjukkan korelasi negatif.",
+    x = NULL,
+    y = NULL,
+    fill = "r"
+  ) +
+  theme(axis.text.x = element_text(angle = 45, hjust = 1))
+```
+
+```{r korelasi-ipm}
+cor_ipm <- correlation_tests(data_clean, target = "ipm", vars = numeric_vars)
+
+knitr::kable(
+  cor_ipm %>%
+    mutate(
+      r = round(r, 3),
+      p_value = fmt_p(p_value),
+      conf_low = round(conf_low, 3),
+      conf_high = round(conf_high, 3)
+    ) %>%
+    select(label, r, p_value, conf_low, conf_high, arah, kekuatan, signifikan),
+  caption = "Uji Korelasi Pearson Tiap Indikator terhadap IPM"
+)
+
+cor_ipm %>%
+  ggplot(aes(x = reorder(label, r), y = r, fill = r > 0)) +
+  geom_col(width = 0.72) +
+  geom_hline(yintercept = 0, color = "gray30") +
+  coord_flip() +
+  scale_fill_manual(values = c("TRUE" = "#2166AC", "FALSE" = "#B2182B"), guide = "none") +
+  labs(
+    title = "Arah dan Kekuatan Korelasi terhadap IPM",
+    subtitle = "Korelasi membantu membaca faktor yang paling dekat hubungannya dengan kualitas pembangunan manusia.",
+    x = NULL,
+    y = "Koefisien korelasi Pearson"
+  )
+```
+
+```{r korelasi-insight}
+ambil_baris_korelasi <- function(df) {
+  if (nrow(df) == 0) {
+    return(tibble::tibble(label = "Tidak ada", r = NA_real_, p_value = NA_real_, kekuatan = "Tidak ada"))
+  }
+  df %>% slice(1)
+}
+
+kor_terkuat <- cor_ipm %>% arrange(desc(abs(r))) %>% slice(1)
+kor_negatif_terkuat <- cor_ipm %>% filter(r < 0) %>% arrange(r) %>% ambil_baris_korelasi()
+kor_positif_terkuat <- cor_ipm %>% filter(r > 0) %>% arrange(desc(r)) %>% ambil_baris_korelasi()
+
+knitr::kable(
+  tibble::tibble(
+    temuan = c("Korelasi absolut terkuat terhadap IPM", "Korelasi positif terkuat terhadap IPM", "Korelasi negatif terkuat terhadap IPM"),
+    variabel = c(kor_terkuat$label, kor_positif_terkuat$label, kor_negatif_terkuat$label),
+    r = c(kor_terkuat$r, kor_positif_terkuat$r, kor_negatif_terkuat$r),
+    p_value = c(kor_terkuat$p_value, kor_positif_terkuat$p_value, kor_negatif_terkuat$p_value),
+    kekuatan = c(kor_terkuat$kekuatan, kor_positif_terkuat$kekuatan, kor_negatif_terkuat$kekuatan)
+  ) %>%
+    mutate(r = round(r, 3), p_value = fmt_p(p_value)),
+  caption = "Temuan Korelasi Kunci terhadap IPM"
+)
+```
+
+Korelasi terkuat terhadap IPM adalah **`r kor_terkuat$label`** dengan r = **`r fmt_num(kor_terkuat$r, 3)`** dan p-value **`r fmt_p(kor_terkuat$p_value)`**. Arah hubungan ini penting karena menunjukkan indikator mana yang paling dekat dengan variasi IPM dalam dataset.
+
+Korelasi positif berarti dua variabel cenderung bergerak searah. Korelasi negatif berarti ketika satu variabel meningkat, variabel lain cenderung menurun. Kekuatan korelasi dibaca dari besar absolut r: semakin dekat ke 1 atau -1, semakin kuat hubungan linearnya.
+
+```{r scatter-kritis}
+critical_vars <- c("kemiskinan", "pdrb_perkapita", "pengangguran", "harapan_hidup", "rata_lama_sekolah", "akses_internet", "jalan_baik", "air_bersih")
+
+data_clean %>%
+  select(ipm, all_of(critical_vars)) %>%
+  tidyr::pivot_longer(-ipm, names_to = "variabel", values_to = "nilai") %>%
+  mutate(variabel = variable_labels[variabel]) %>%
+  ggplot(aes(x = nilai, y = ipm)) +
+  geom_point(alpha = 0.45, color = "#1F766E") +
+  geom_smooth(method = "lm", se = TRUE, color = "#111827", linewidth = 0.75) +
+  facet_wrap(~ variabel, scales = "free_x", ncol = 3) +
+  labs(
+    title = "Scatter Plot Faktor Pembangunan terhadap IPM",
+    subtitle = "Garis hitam menunjukkan tren linear. Kemiringan garis menunjukkan arah hubungan.",
+    x = "Nilai indikator",
+    y = "IPM"
+  )
+```
+
+Interpretasi kritis:
+
+-   Jika kemiskinan berkorelasi negatif dengan IPM, maka peningkatan kemiskinan berkaitan dengan tekanan terhadap kualitas hidup.
+-   Jika rata-rata lama sekolah, harapan hidup, akses internet, jalan baik, dan air bersih berkorelasi positif dengan IPM, maka layanan dasar dan infrastruktur sosial menjadi jalur penting pembangunan manusia.
+-   Jika PDRB per kapita tidak sekuat indikator sosial dalam menjelaskan IPM, maka pertumbuhan ekonomi saja tidak cukup tanpa pemerataan layanan.
+
+# Regresi Linear untuk Menjelaskan IPM
+
+```{r regresi-ipm}
+model_ipm <- fit_ipm_model(data_clean)
+model_table <- broom::tidy(model_ipm, conf.int = TRUE)
+model_glance <- broom::glance(model_ipm)
+
+knitr::kable(
+  model_table %>% mutate(across(where(is.numeric), ~ round(.x, 4))),
+  caption = "Model Regresi Linear Berganda terhadap IPM"
+)
+
+knitr::kable(
+  model_glance %>% select(r.squared, adj.r.squared, sigma, statistic, p.value, AIC, BIC) %>%
+    mutate(across(where(is.numeric), ~ round(.x, 4))),
+  caption = "Kualitas Model Regresi IPM"
+)
+```
+
+Regresi membaca hubungan bersyarat: setiap koefisien menunjukkan hubungan indikator dengan IPM setelah indikator lain dikontrol. Jika suatu variabel signifikan, maka hubungannya dengan IPM tetap kuat bahkan setelah faktor lain ikut dipertimbangkan.
+
+```{r regresi-insight}
+koef_signifikan <- model_table %>%
+  filter(term != "(Intercept)", p.value < 0.05) %>%
+  arrange(p.value)
+
+knitr::kable(
+  koef_signifikan %>%
+    mutate(across(where(is.numeric), ~ round(.x, 4))) %>%
+    select(term, estimate, p.value, conf.low, conf.high),
+  caption = "Variabel Regresi yang Signifikan pada Taraf 5%"
+)
+```
+
+Interpretasi regresi:
+
+-   Adjusted R-squared model adalah **`r fmt_num(model_glance$adj.r.squared, 3)`**, sehingga model menjelaskan sebagian variasi IPM melalui kombinasi indikator ekonomi, sosial, kesehatan, pendidikan, infrastruktur, dan layanan dasar.
+-   Variabel signifikan pada taraf 5% perlu dibaca sebagai faktor yang tetap berkaitan dengan IPM setelah variabel lain dikontrol.
+-   Koefisien positif berarti indikator bergerak searah dengan IPM, sedangkan koefisien negatif berarti indikator bergerak berlawanan arah dengan IPM.
+-   Regresi tetap tidak otomatis membuktikan kausalitas mutlak, tetapi membantu memperkuat pembacaan hubungan dibanding korelasi sederhana.
+
+```{r diagnostik-regresi}
+augment_model <- broom::augment(model_ipm)
+
+ggplot(augment_model, aes(x = .fitted, y = .resid)) +
+  geom_point(alpha = 0.45, color = "#2563EB") +
+  geom_hline(yintercept = 0, linetype = "dashed", color = "#B00020") +
+  geom_smooth(se = FALSE, color = "#111827") +
+  labs(
+    title = "Diagnostik Regresi: Residual vs Fitted",
+    subtitle = "Pola residual membantu menilai apakah model linear cukup sesuai.",
+    x = "IPM prediksi",
+    y = "Residual"
+  )
+```
+
+# Kesimpulan dan Insight
+
+```{r kesimpulan-berbasis-data}
+prov_ipm_terendah <- prov_summary %>% arrange(ipm) %>% slice(1)
+prov_ipm_tertinggi <- prov_summary %>% arrange(desc(ipm)) %>% slice(1)
+prov_kemiskinan_tertinggi <- prov_summary %>% arrange(desc(kemiskinan)) %>% slice(1)
+prov_outlier_tertinggi <- prov_summary %>% arrange(desc(proporsi_outlier_iqr)) %>% slice(1)
+prov_air_terendah <- prov_summary %>% arrange(air_bersih) %>% slice(1)
+prov_jalan_terendah <- prov_summary %>% arrange(jalan_baik) %>% slice(1)
+
+fact_table <- tibble::tibble(
+  temuan = c(
+    "Provinsi dengan rata-rata IPM terendah",
+    "Provinsi dengan rata-rata IPM tertinggi",
+    "Provinsi dengan rata-rata kemiskinan tertinggi",
+    "Provinsi dengan proporsi outlier IQR tertinggi",
+    "Provinsi dengan akses air bersih terendah",
+    "Provinsi dengan kondisi jalan baik terendah",
+    "Korelasi terkuat terhadap IPM",
+    "Adjusted R-squared regresi IPM"
+  ),
+  fakta_data = c(
+    paste0(prov_ipm_terendah$provinsi, " (IPM = ", fmt_num(prov_ipm_terendah$ipm, 2), ")"),
+    paste0(prov_ipm_tertinggi$provinsi, " (IPM = ", fmt_num(prov_ipm_tertinggi$ipm, 2), ")"),
+    paste0(prov_kemiskinan_tertinggi$provinsi, " (kemiskinan = ", fmt_num(prov_kemiskinan_tertinggi$kemiskinan, 2), "%)"),
+    paste0(prov_outlier_tertinggi$provinsi, " (outlier = ", fmt_num(prov_outlier_tertinggi$proporsi_outlier_iqr, 2), "%)"),
+    paste0(prov_air_terendah$provinsi, " (air bersih = ", fmt_num(prov_air_terendah$air_bersih, 2), "%)"),
+    paste0(prov_jalan_terendah$provinsi, " (jalan baik = ", fmt_num(prov_jalan_terendah$jalan_baik, 2), "%)"),
+    paste0(kor_terkuat$label, " (r = ", fmt_num(kor_terkuat$r, 3), ", p = ", fmt_p(kor_terkuat$p_value), ")"),
+    fmt_num(model_glance$adj.r.squared, 3)
+  )
+)
+
+knitr::kable(fact_table, caption = "Fakta Kunci sebagai Dasar Kesimpulan")
+```
+
+Temuan utama dari dataset ini:
+
+1.  Dataset memuat variasi pembangunan wilayah yang besar. Hal ini terlihat dari distribusi, boxplot, dan outlier pada beberapa indikator.
+2.  Missing value tidak boleh diabaikan karena dapat mengubah statistik deskriptif, korelasi, dan regresi. Median imputation dipilih karena lebih tahan terhadap outlier dibanding mean imputation.
+3.  Peta Leaflet menunjukkan bahwa pola pembangunan tidak merata antarprovinsi. Karena itu, analisis wilayah perlu memakai peta, bukan hanya tabel nasional.
+4.  Korelasi terhadap IPM menunjukkan indikator yang paling dekat hubungannya dengan pembangunan manusia. Temuan paling kuat dalam dataset adalah **`r kor_terkuat$label`** dengan r = **`r fmt_num(kor_terkuat$r, 3)`**.
+5.  Indikator sosial dan layanan dasar seperti pendidikan, kesehatan, internet, jalan baik, dan air bersih perlu dibaca bersama indikator ekonomi seperti PDRB per kapita.
+6.  Outlier perlu ditindaklanjuti karena dapat mewakili dua kemungkinan: wilayah ekstrem yang nyata atau anomali data yang perlu verifikasi.
+
+Rekomendasi berbasis data:
+
+-   Prioritaskan provinsi dengan IPM rendah, kemiskinan tinggi, dan akses layanan dasar rendah, terutama wilayah yang muncul konsisten pada peta IPM, kemiskinan, air bersih, dan jalan baik.
+-   Jangan menilai pembangunan hanya dari PDRB per kapita; cek apakah ekonomi berkaitan dengan IPM, pendidikan, kesehatan, dan layanan publik.
+-   Gunakan peta missing value dan outlier untuk menentukan data mana yang perlu diverifikasi sebelum pengambilan keputusan.
+-   Gunakan aplikasi Shiny pendamping agar audiens dapat memilih indikator, melihat peta, membaca korelasi, dan mengeksplor data secara interaktif.
+
+# Daftar Pustaka
+
+1.  Badan Pusat Statistik. Konsep Indeks Pembangunan Manusia.
+2.  Badan Pusat Statistik. Statistik Kesejahteraan Rakyat.
+3.  Montgomery, D. C., & Runger, G. C. Applied Statistics and Probability for Engineers.
+4.  Wickham, H., & Grolemund, G. R for Data Science.
+5.  James, G., Witten, D., Hastie, T., & Tibshirani, R. An Introduction to Statistical Learning.
